@@ -189,6 +189,10 @@
     </div>
     <p class="qtext" id="q-text"></p>
     <div id="q-options"></div>
+    <div id="q-hint-area" style="margin-top:10px">
+      <button type="button" class="btn-secondary" id="btn-hint-q">See a hint</button>
+      <div class="hint-text hidden" id="hint-text-q" style="margin-top:8px"></div>
+    </div>
     <div id="q-feedback"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
       <button id="btn-next" class="btn-primary hidden">Next &rarr;</button>
@@ -571,6 +575,10 @@ function renderQuestion(){
     box.appendChild(b);
   });
   $("q-feedback").innerHTML = "";
+  var htQ = $("hint-text-q");
+  if(htQ){ htQ.classList.add("hidden"); htQ.textContent = ""; }
+  var hbQ = $("btn-hint-q");
+  if(hbQ){ hbQ.disabled = false; }
   $("btn-next").classList.add("hidden");
   if(state.seatExpired) setSeatExpired(true);
 }
@@ -829,6 +837,15 @@ $("novi-form").addEventListener("submit", function(e){
       }
       renderNoviMsgs();
     });
+});
+
+/* ---------- Question-screen hint ---------- */
+
+$("btn-hint-q").addEventListener("click", function(){
+  var q = currentQ();
+  var ht = $("hint-text-q");
+  if(q && ht){ ht.textContent = q.hint || "No hint available for this question."; ht.classList.remove("hidden"); }
+  $("btn-hint-q").disabled = true;
 });
 
 /* ---------- Boot ---------- */
