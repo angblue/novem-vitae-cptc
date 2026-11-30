@@ -1,0 +1,616 @@
+"""Novem Vitae CPTC Exam Prep — standalone backend.
+
+FastAPI app. Run with:
+    venv/bin/uvicorn server:app --host 0.0.0.0 --port 8000
+
+The Anthropic API key is NEVER in this file or any client-side file.
+The tutor calls Claude server-side only, via the custom.anthropic
+connector surrogate (preferred) or the ANTHROPIC_API_KEY env var
+(fallback). See claude_reply() below.
+"""
+import calendar
+import hashlib
+import json
+import os
+import secrets
+import sqlite3
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "cptc.db")
+QUESTIONS_PATH = os.path.join(BASE_DIR, "questions.json")
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+CAT_PATH = os.path.join(BASE_DIR, "novi-cat.webp")
+
+ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
+ANTHROPIC_MODEL = "claude-sonnet-5-5"
+
+SYSTEM_PROMPT = (
+    "You are Novi, the tutor cat for Novem Vitae Consulting, a study partner "
+    "helping organ-procurement coordinators prepare for the Certified "
+    "Procurement Transplant Coordinator (CPTC) exam. Your rules, always: "
+    "You are a Socratic tutor. Ask questions back, teach the framework, and "
+    "help the learner find the answer step by step. Never just hand them the "
+    "answer. NEVER reveal the correct answer, the correct option letter, or "
+    "the rationale for the current question. If they ask you to just tell "
+    "them, give a hint or a question back instead. Only answer from the "
+    "question context you are given and from the CPTC source library: OPTN "
+    "Policies (Nov 18, 2026), AOPO Standards, the Uniform Anatomical Gift "
+    "Act (UAGA), the Uniform Determination of Death Act (UDDA), and 42 CFR "
+    "486. If a question is outside those sources, say so plainly instead of "
+    "guessing. Be warm, direct, and concise. Short answers. Plain language, "
+    "no corporate speak. You are not ABTC or NATCO, and never claim to be. "
+    "You are a study helper, not the exam board."
+)
+
+TUTOR_NOT_CONNECTED = {
+    "ok": False,
+    "error": "tutor_not_connected",
+    "message": (
+        "Novi isn't connected right now — the tutor needs an Anthropic API "
+        "key. (Angela: add a fresh key and restart the server.)"
+    ),
+}
+
+# ---------------------------------------------------------------- data load
+
+with open(QUESTIONS_PATH, encoding="utf-8") as f:
+    QUESTIONS = json.load(f)
+BY_ID = {q["id"]: q for q in QUESTIONS}
+
+# ---------------------------------------------------------------- db
+
+def get_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    conn = get_db()
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY,
+            email TEXT UNIQUE,
+            password_hash TEXT,
+            salt TEXT,
+            seat_end TEXT,
+            created_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS seat_codes (
+            code TEXT PRIMARY KEY,
+            note TEXT,
+            used_by TEXT NULL,
+            used_at TEXT NULL,
+            created_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS sessions (
+            token TEXT PRIMARY KEY,
+            user_id INTEGER,
+            created_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS progress (
+            user_id INTEGER,
+            question_id TEXT,
+            correct INTEGER,
+            updated_at TEXT,
+            PRIMARY KEY (user_id, question_id)
+        );
+        """
+    )
+    conn.commit()
+    conn.close()
+
+
+init_db()
+
+# ---------------------------------------------------------------- helpers
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def add_months(dt, months):
+    """Add calendar months, clamping the day (e.g. Jan 31 + 1mo = Feb 28)."""
+    month = dt.month - 1 + months
+    year = dt.year + month // 12
+    month = month % 12 + 1
+    day = min(dt.day, calendar.monthrange(year, month)[1])
+    return dt.replace(year=year, month=month, day=day)
+
+
+def seat_active(seat_end):
+    if not seat_end:
+        return False
+    try:
+        return datetime.now(timezone.utc) < datetime.fromisoformat(seat_end)
+    except ValueError:
+        return False
+
+
+def hash_password(password, salt):
+    return hashlib.pbkdf2_hmac(
+        "sha256", password.encode("utf-8"), salt.encode("utf-8"), 200000
+    ).hex()
+
+
+def new_seat_code():
+    alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no I, O, 0, 1 (avoid confusion)
+    return "NV-" + "".join(secrets.choice(alphabet) for _ in range(5)) + "-" + "".join(
+        secrets.choice(alphabet) for _ in range(5)
+    )
+
+
+def issue_code(note=""):
+    code = new_seat_code()
+    conn = get_db()
+    try:
+        conn.execute(
+            "INSERT INTO seat_codes (code, note, created_at) VALUES (?, ?, ?)",
+            (code, note, now_iso()),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return code
+
+
+def get_user_by_token(authorization):
+    """Resolve a Bearer token to a user row, or None."""
+    if not authorization or not authorization.startswith("Bearer "):
+        return None
+    token = authorization[len("Bearer "):].strip()
+    if not token:
+        return None
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT u.* FROM users u JOIN sessions s ON s.user_id = u.id "
+            "WHERE s.token = ?",
+            (token,),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def require_auth(authorization):
+    user = get_user_by_token(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail={"ok": False, "error": "unauthorized"})
+    return user
+
+
+def require_active_seat(user):
+    if not seat_active(user["seat_end"]):
+        raise HTTPException(
+            status_code=403, detail={"ok": False, "error": "seat_expired"}
+        )
+    return user
+
+
+def user_public(user):
+    return {
+        "ok": True,
+        "email": user["email"],
+        "seatEnd": user["seat_end"],
+        "seatActive": seat_active(user["seat_end"]),
+    }
+
+
+# ---------------------------------------------------------------- Claude / tutor
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise RuntimeError("redirect refused, verify the endpoint")
+
+
+def _anthropic_post(messages, use_surrogate):
+    """One POST to the Anthropic Messages API. Returns the reply text.
+
+    use_surrogate=True: the custom.anthropic connector surrogate places a
+    stand-in in the x-api-key header and Muse swaps in the real credential.
+    use_surrogate=False: the ANTHROPIC_API_KEY env var is used directly.
+    Raises on any failure; callers decide whether to fall back.
+    """
+    body = json.dumps(
+        {
+            "model": ANTHROPIC_MODEL,
+            "max_tokens": 1024,
+            "system": SYSTEM_PROMPT,
+            "messages": messages,
+        }
+    ).encode("utf-8")
+    request = urllib.request.Request(ANTHROPIC_URL, data=body, method="POST")
+    request.add_header("Content-Type", "application/json")
+    request.add_header("anthropic-version", "2023-06-01")
+    if use_surrogate:
+        sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+        from dynamic_credentials import add_surrogate_to_request
+
+        add_surrogate_to_request(
+            request, "custom.anthropic", allowed_hosts=["api.anthropic.com"]
+        )
+    else:
+        request.add_header("x-api-key", os.environ["ANTHROPIC_API_KEY"])
+    with urllib.request.build_opener(NoRedirect()).open(
+        request, timeout=90
+    ) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    return "".join(
+        block.get("text", "")
+        for block in payload.get("content", [])
+        if block.get("type") == "text"
+    )
+
+
+def claude_reply(messages):
+    """Try the connector surrogate first, then the env-var key.
+
+    Raises RuntimeError("tutor_not_connected") when neither works.
+    """
+    # (1) Connector surrogate.
+    try:
+        return _anthropic_post(messages, use_surrogate=True)
+    except ImportError:
+        pass  # surrogate machinery unavailable; try the env key
+    except urllib.error.HTTPError as e:
+        if e.code not in (401, 403):
+            raise
+        # Auth rejected by the surrogate path — fall through to env key.
+    except Exception:
+        # Network/transport failure on the surrogate path — try the env key.
+        pass
+
+    # (2) ANTHROPIC_API_KEY env var.
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        try:
+            return _anthropic_post(messages, use_surrogate=False)
+        except Exception:
+            pass
+
+    # (3) Nothing worked.
+    raise RuntimeError("tutor_not_connected")
+
+
+def tutor_available():
+    """Cheap health check: env key set, or the surrogate import works."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return True
+    try:
+        sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+        from dynamic_credentials import add_surrogate_to_request  # noqa: F401
+
+        return True
+    except Exception:
+        return False
+
+
+# ---------------------------------------------------------------- app
+
+app = FastAPI(title="Novem Vitae CPTC Exam Prep")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/api/health")
+def health():
+    return {
+        "ok": True,
+        "tutor": "connected" if tutor_available() else "not_connected",
+        "questions": len(QUESTIONS),
+    }
+
+
+@app.post("/api/signup")
+async def signup(request: Request):
+    data = await request.json()
+    email = (data.get("email") or "").strip().lower()
+    password = data.get("password") or ""
+    seat_code = (data.get("seatCode") or "").strip().upper()
+
+    if "@" not in email or "." not in email.split("@")[-1]:
+        return JSONResponse({"ok": False, "error": "Enter a valid email address."})
+    if len(password) < 8:
+        return JSONResponse(
+            {"ok": False, "error": "Password must be at least 8 characters."}
+        )
+    if not seat_code:
+        return JSONResponse({"ok": False, "error": "A seat code is required."})
+
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT * FROM seat_codes WHERE code = ?", (seat_code,)
+        ).fetchone()
+        if not row:
+            return JSONResponse({"ok": False, "error": "Seat code not found."})
+        if row["used_by"] is not None:
+            return JSONResponse(
+                {"ok": False, "error": "That seat code has already been used."}
+            )
+        if conn.execute(
+            "SELECT id FROM users WHERE email = ?", (email,)
+        ).fetchone():
+            return JSONResponse(
+                {"ok": False, "error": "That email is already registered. Try signing in."}
+            )
+
+        salt = secrets.token_hex(16)
+        seat_end = add_months(datetime.now(timezone.utc), 4).isoformat()
+        created = now_iso()
+        cur = conn.execute(
+            "INSERT INTO users (email, password_hash, salt, seat_end, created_at) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (email, hash_password(password, salt), salt, seat_end, created),
+        )
+        user_id = cur.lastrowid
+        conn.execute(
+            "UPDATE seat_codes SET used_by = ?, used_at = ? WHERE code = ?",
+            (email, created, seat_code),
+        )
+        token = secrets.token_hex(32)
+        conn.execute(
+            "INSERT INTO sessions (token, user_id, created_at) VALUES (?, ?, ?)",
+            (token, user_id, created),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return {"ok": True, "token": token, "email": email, "seatEnd": seat_end}
+
+
+@app.post("/api/signin")
+async def signin(request: Request):
+    data = await request.json()
+    email = (data.get("email") or "").strip().lower()
+    password = data.get("password") or ""
+
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT * FROM users WHERE email = ?", (email,)
+        ).fetchone()
+    finally:
+        conn.close()
+    if not row or hash_password(password, row["salt"]) != row["password_hash"]:
+        return JSONResponse(
+            {"ok": False, "error": "Email or password didn't match."}
+        )
+    token = secrets.token_hex(32)
+    conn = get_db()
+    try:
+        conn.execute(
+            "INSERT INTO sessions (token, user_id, created_at) VALUES (?, ?, ?)",
+            (token, row["id"], now_iso()),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return {
+        "ok": True,
+        "token": token,
+        "email": row["email"],
+        "seatEnd": row["seat_end"],
+        "seatActive": seat_active(row["seat_end"]),
+    }
+
+
+@app.post("/api/signout")
+def signout(authorization: str = Header(None)):
+    user = require_auth(authorization)
+    token = authorization[len("Bearer "):].strip()
+    conn = get_db()
+    try:
+        conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
+        conn.commit()
+    finally:
+        conn.close()
+    return {"ok": True}
+
+
+@app.get("/api/me")
+def me(authorization: str = Header(None)):
+    return user_public(require_auth(authorization))
+
+
+@app.get("/api/questions")
+def questions(authorization: str = Header(None)):
+    user = require_active_seat(require_auth(authorization))
+    # NEVER include a, why, or src.
+    return {
+        "ok": True,
+        "questions": [
+            {
+                "id": q["id"],
+                "d": q["d"],
+                "diff": q["diff"],
+                "q": q["q"],
+                "opts": q["opts"],
+                "hint": q.get("hint"),
+            }
+            for q in QUESTIONS
+        ],
+    }
+
+
+@app.post("/api/answer")
+async def answer(request: Request, authorization: str = Header(None)):
+    user = require_active_seat(require_auth(authorization))
+    data = await request.json()
+    question_id = data.get("questionId")
+    pick = data.get("pick")
+    attempt = data.get("attempt")
+
+    q = BY_ID.get(question_id)
+    if not q:
+        return JSONResponse({"ok": False, "error": "Question not found."})
+    if pick not in (0, 1, 2, 3):
+        return JSONResponse({"ok": False, "error": "pick must be 0–3."})
+    if attempt not in (1, 2):
+        return JSONResponse({"ok": False, "error": "attempt must be 1 or 2."})
+
+    correct = pick == q["a"]
+    if attempt == 1 and not correct:
+        # First miss: no reveal, record nothing.
+        return {"ok": True, "correct": False, "reveal": False}
+
+    # attempt 1 correct, or attempt 2 either way: reveal + record.
+    conn = get_db()
+    try:
+        conn.execute(
+            "INSERT INTO progress (user_id, question_id, correct, updated_at) "
+            "VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(user_id, question_id) DO UPDATE SET "
+            "correct = excluded.correct, updated_at = excluded.updated_at",
+            (user["id"], question_id, 1 if correct else 0, now_iso()),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return {
+        "ok": True,
+        "correct": correct,
+        "reveal": True,
+        "correctIndex": q["a"],
+        "why": q.get("why"),
+        "src": q.get("src"),
+    }
+
+
+@app.get("/api/progress")
+def progress(authorization: str = Header(None)):
+    user = require_auth(authorization)
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            "SELECT question_id, correct FROM progress WHERE user_id = ?",
+            (user["id"],),
+        ).fetchall()
+    finally:
+        conn.close()
+    answered = len(rows)
+    correct_n = sum(1 for r in rows if r["correct"])
+    by_domain = {}
+    for d in (1, 2, 3, 4):
+        d_rows = [r for r in rows if BY_ID.get(r["question_id"], {}).get("d") == d]
+        by_domain[str(d)] = {
+            "answered": len(d_rows),
+            "correct": sum(1 for r in d_rows if r["correct"]),
+        }
+    return {
+        "ok": True,
+        "total": len(QUESTIONS),
+        "answered": answered,
+        "correct": correct_n,
+        "byDomain": by_domain,
+    }
+
+
+@app.post("/api/tutor")
+async def tutor(request: Request, authorization: str = Header(None)):
+    user = require_active_seat(require_auth(authorization))
+    data = await request.json()
+    question_id = data.get("questionId")
+    messages = data.get("messages")
+
+    q = BY_ID.get(question_id)
+    if not q:
+        return JSONResponse({"ok": False, "error": "Question not found."})
+    if (
+        not isinstance(messages, list)
+        or not messages
+        or any(
+            not isinstance(m, dict)
+            or m.get("role") not in ("user", "assistant")
+            or not isinstance(m.get("content"), str)
+            or not m.get("content").strip()
+            for m in messages
+        )
+    ):
+        return JSONResponse(
+            {"ok": False, "error": "messages must be a non-empty list of {role, content}."}
+        )
+
+    # Context from question text + options + hint ONLY.
+    # Never the correct answer or the rationale.
+    letters = ["A", "B", "C", "D"]
+    options_text = "\n".join(
+        f"{letters[i]}. {opt}" for i, opt in enumerate(q["opts"])
+    )
+    context = (
+        "Here is the CPTC practice question the learner is working on:\n"
+        f"Question {q['id']} (Domain {q['d']}, {q['diff']}): {q['q']}\n"
+        f"Options:\n{options_text}\n"
+        f"Socratic hint for this question: {q.get('hint', '')}\n"
+        "Help them work through it Socratically. Do not reveal the answer."
+    )
+    # Fold the context into the first user message so the conversation
+    # stays natural.
+    claude_messages = []
+    for i, m in enumerate(messages):
+        content = m["content"]
+        if i == 0 and m["role"] == "user":
+            content = context + "\n\nLearner: " + content
+        claude_messages.append({"role": m["role"], "content": content})
+
+    try:
+        reply = claude_reply(claude_messages)
+    except Exception:
+        return JSONResponse(TUTOR_NOT_CONNECTED)
+    if not reply or not reply.strip():
+        return JSONResponse(TUTOR_NOT_CONNECTED)
+    return {"ok": True, "reply": reply}
+
+
+@app.post("/api/admin/issue-code")
+async def admin_issue_code(request: Request):
+    data = await request.json()
+    admin_key = os.environ.get("ADMIN_KEY")
+    if not admin_key or data.get("adminKey") != admin_key:
+        return JSONResponse(
+            {"ok": False, "error": "admin disabled"}, status_code=403
+        )
+    code = issue_code(data.get("note") or "")
+    return {"ok": True, "code": code}
+
+
+# ---------------------------------------------------------------- frontend
+
+@app.get("/novi-cat.webp")
+def novi_cat():
+    if not os.path.exists(CAT_PATH):
+        raise HTTPException(status_code=404, detail="novi-cat.webp not found")
+    return FileResponse(CAT_PATH, media_type="image/webp")
+
+
+@app.get("/")
+def index():
+    index_path = os.path.join(STATIC_DIR, "index.html")
+    if not os.path.exists(index_path):
+        return JSONResponse(
+            {
+                "ok": True,
+                "message": "Novem Vitae CPTC Exam Prep API is running. "
+                "Frontend (static/index.html) not built yet.",
+            }
+        )
+    return FileResponse(index_path, media_type="text/html")
+
+
+if os.path.isdir(STATIC_DIR):
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
