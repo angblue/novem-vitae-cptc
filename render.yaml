@@ -1,0 +1,14 @@
+# Render Blueprint — one-click deploy of the Novem Vitae CPTC Exam Prep app.
+# In Render: New > Blueprint, point it at this repo/folder, and it creates the
+# web service below. Then set ANTHROPIC_API_KEY in the dashboard (see README).
+services:
+  - type: web
+    name: novem-vitae-cptc
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
