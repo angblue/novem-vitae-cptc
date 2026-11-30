@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novem Vitae CPTC Exam Prep</title>
+<style>
+  :root{
+    --navy:#16233D;
+    --steely:#5B7A99;
+    --sage:#7A8B7A;
+    --orange:#C65A2E;
+    --mist:#F4F6F7;
+    --ink:#1d2733;
+    --muted:#5a6b7d;
+    --line:#d7dee5;
+    --red:#a33a2a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--mist);color:var(--ink);line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+  header.top{background:var(--navy);color:#fff;padding:18px 0 14px}
+  header.top .wrap{padding-bottom:0}
+  header.top h1{margin:0;font-size:22px;letter-spacing:.2px}
+  header.top p{margin:4px 0 0;color:#c8d3de;font-size:14px}
+  h2{color:var(--navy);margin:24px 0 8px;font-size:20px}
+  h3{color:var(--navy);margin:0 0 6px;font-size:17px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+  .muted{color:var(--muted);font-size:14px}
+  .small{font-size:13px}
+  label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--navy)}
+  input[type=email],input[type=password],input[type=text]{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--steely);border-radius:8px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--steely);outline-offset:1px}
+  button{font-size:16px;border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid transparent}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .btn-primary{background:var(--orange);color:#fff;font-weight:700}
+  .btn-secondary{background:#fff;color:var(--navy);border-color:var(--steely);font-weight:600}
+  .btn-ghost{background:none;color:var(--navy);border:none;text-decoration:underline;padding:6px 4px}
+  .btn-block{width:100%;margin-top:14px}
+  .error{background:#fbeeea;color:var(--red);border:1px solid #e5b8ac;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:14px}
+  .error:empty{display:none}
+  .notice{background:#eef3ee;color:#33502f;border:1px solid #c3d2c3;border-radius:8px;padding:10px 12px;margin:12px 0;font-size:14px}
+  .notice:empty{display:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .domain-box{background:#fff;border:2px solid var(--steely);border-radius:12px;padding:18px;text-align:left;width:100%;cursor:pointer}
+  .domain-box:hover{border-color:var(--navy)}
+  .domain-box h3{font-size:18px}
+  .domain-box .count{font-size:14px;color:var(--muted)}
+  .domain-box .go{color:var(--orange);font-weight:700;margin-top:8px;display:block}
+  .fullrun{border-color:var(--navy);background:var(--navy);color:#fff}
+  .fullrun h3{color:#fff}
+  .fullrun .count{color:#c8d3de}
+  .fullrun .go{color:#f2b28f}
+  .progress-bar{height:12px;background:#e2e8ec;border-radius:6px;overflow:hidden;margin:8px 0}
+  .progress-fill{height:100%;background:var(--sage);width:0%}
+  .stat-row{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;flex:1;min-width:120px}
+  .stat b{display:block;font-size:20px;color:var(--navy)}
+  .stat span{font-size:13px;color:var(--muted)}
+  .qmeta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--steely);font-weight:600;font-size:14px;margin:20px 0 4px}
+  .qtext{font-size:18px;line-height:1.55;margin:10px 0 18px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--steely);border-radius:10px;padding:13px 14px;margin:10px 0;font-size:16px;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--navy)}
+  .opt .letter{font-weight:800;color:var(--navy);flex:0 0 auto}
+  .opt:disabled{opacity:.45}
+  .opt.picked-wrong{border-color:var(--red);opacity:1;background:#fdf3f1}
+  .feedback{border-radius:10px;padding:14px 16px;margin:16px 0;font-size:16px}
+  .feedback.correct{background:#eef3ee;border:1px solid var(--sage)}
+  .feedback.wrong{background:#fdf3f1;border:1px solid #e0a89c}
+  .feedback h3{margin:0 0 6px}
+  .feedback.correct h3{color:#33502f}
+  .feedback.wrong h3{color:var(--red)}
+  .feedback .why{margin:10px 0 4px}
+  .feedback .src{font-size:13px;color:var(--muted);margin:4px 0 0}
+  .feedback .hint-text{background:#fff;border:1px dashed var(--steely);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+  .feedback .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .review-list{list-style:none;margin:0;padding:0}
+  .review-list li{display:flex;gap:10px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--line);font-size:15px}
+  .review-list .mark{font-weight:800;flex:0 0 22px;text-align:center}
+  .review-list .mark.ok{color:var(--sage)}
+  .review-list .mark.no{color:var(--red)}
+  .review-list .qid{font-weight:700;color:var(--navy);flex:0 0 auto}
+  footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5}
+  .row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  /* Novi floating button + panel */
+  #novi-fab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:0;cursor:pointer}
+  #novi-fab .bubble{background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
+  #novi-fab img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.3);display:block}
+  #novi-panel{position:fixed;right:16px;bottom:96px;z-index:41;width:min(360px,calc(100vw - 32px));max-height:min(480px,70vh);background:#fff;border:1px solid var(--steely);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+  #novi-panel .novi-head{background:var(--navy);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  #novi-panel .novi-head b{font-size:16px}
+  #novi-panel .novi-head span{display:block;font-size:12.5px;color:#c8d3de}
+  #novi-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+  #novi-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+  .msg.novi{background:var(--mist);border:1px solid var(--line);align-self:flex-start}
+  .msg.user{background:var(--navy);color:#fff;align-self:flex-end}
+  .msg.typing{color:var(--muted);font-style:italic}
+  #novi-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  #novi-form input{flex:1}
+  #novi-form button{flex:0 0 auto}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Novem Vitae CPTC Exam Prep</h1>
+    <p>Certified Procurement Transplant Coordinator exam preparation</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ AUTH VIEW ============ -->
+  <section id="view-auth">
+    <h2>Sign in to start learning</h2>
+    <p class="muted">Your seat gives you access to all 175 practice questions, with hints and Novi, your Socratic tutor.</p>
+    <div id="auth-error" class="error" role="alert"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Sign in</h3>
+        <form id="form-signin">
+          <label for="signin-email">Email</label>
+          <input type="email" id="signin-email" required autocomplete="email">
+          <label for="signin-password">Password</label>
+          <input type="password" id="signin-password" required autocomplete="current-password">
+          <button type="submit" class="btn-primary btn-block">Sign in</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Create account</h3>
+        <form id="form-signup">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" required autocomplete="email">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required autocomplete="new-password">
+          <label for="signup-seat">Seat code</label>
+          <input type="text" id="signup-seat" required autocomplete="off" placeholder="Your seat code">
+          <button type="submit" class="btn-primary btn-block">Create account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOME VIEW ============ -->
+  <section id="view-home" class="hidden">
+    <div id="home-notice" class="notice"></div>
+    <div id="seat-expired-banner" class="error hidden">Your seat has ended. Your progress is saved — renew to keep learning.</div>
+
+    <div class="row-between">
+      <h2 id="home-welcome">Welcome</h2>
+      <button id="btn-signout" class="btn-secondary">Sign out</button>
+    </div>
+    <p class="muted" id="home-seat"></p>
+
+    <div class="card">
+      <h3>Your progress</h3>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <p id="progress-summary" class="muted">Loading progress…</p>
+      <div class="stat-row" id="domain-stats"></div>
+    </div>
+
+    <h2>Choose a domain</h2>
+    <div class="grid" id="domain-grid"></div>
+
+    <div class="card" style="padding:0;border:none;background:none">
+      <button class="domain-box fullrun" id="btn-fullrun" style="width:100%">
+        <h3>Full run — all 175</h3>
+        <div class="count">Every question, in a fresh random order. Timed like the real exam: 3 hours.</div>
+        <span class="go">Start full run &rarr;</span>
+      </button>
+    </div>
+
+    <footer>© 2026 Blue Cat Consulting LLC d/b/a Novem Vitae Consulting. All rights reserved. This content is proprietary. Your license is access, not ownership — no copying, redistribution, or extraction.</footer>
+  </section>
+
+  <!-- ============ QUESTION VIEW ============ -->
+  <section id="view-question" class="hidden">
+    <div id="q-error" class="error" role="alert"></div>
+    <div id="q-expired-banner" class="error hidden">Your seat has ended. Your progress is saved — renew to keep learning.</div>
+    <div class="qmeta">
+      <span id="q-counter">Question 1 of 175</span>
+      <span id="q-domain">Domain 1</span>
+    </div>
+    <p class="qtext" id="q-text"></p>
+    <div id="q-options"></div>
+    <div id="q-feedback"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button id="btn-next" class="btn-primary hidden">Next &rarr;</button>
+      <button id="btn-quit-run" class="btn-ghost">End run and see results</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS VIEW ============ -->
+  <section id="view-results" class="hidden">
+    <h2 id="results-title">Run complete</h2>
+    <div class="card">
+      <h3>Your score</h3>
+      <p id="results-score" style="font-size:20px;margin:6px 0"></p>
+      <p id="results-firsttry" class="muted"></p>
+      <div class="stat-row" id="results-domains"></div>
+    </div>
+    <div class="card">
+      <h3>Review</h3>
+      <ul class="review-list" id="results-review"></ul>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button id="btn-retry" class="btn-primary">Retry this run</button>
+      <button id="btn-home" class="btn-secondary">Back to home</button>
+    </div>
+    <footer>© 2026 Blue Cat Consulting LLC d/b/a Novem Vitae Consulting. All rights reserved. This content is proprietary. Your license is access, not ownership — no copying, redistribution, or extraction.</footer>
+  </section>
+
+</div>
+
+<!-- ============ NOVI ============ -->
+<button id="novi-fab" class="hidden" aria-label="Ask Novi">
+  <span class="bubble">Ask Novi</span>
+  <img src="/static/novi-cat.webp" alt="Novi the cat">
+</button>
+
+<div id="novi-panel" class="hidden" role="dialog" aria-label="Chat with Novi">
+  <div class="novi-head">
+    <div><b>Novi</b><span>Novi's hint for this question</span></div>
+    <button id="novi-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="novi-msgs"></div>
+  <form id="novi-form">
+    <input type="text" id="novi-input" placeholder="Ask Novi a question…" autocomplete="off">
+    <button type="submit" class="btn-primary" id="novi-send">Send</button>
+  </form>
+</div>
+
+<script>
+"use strict";
+
+var DOMAIN_COUNTS = {1: 11, 2: 47, 3: 65, 4: 52};
+var TOTAL = 175;
+var FOOTER = "";
+
+var state = {
+  token: localStorage.getItem("nv_token") || null,
+  me: null,
+  progress: null,
+  questions: null,      // full bank from /api/questions (no answers included)
+  run: null,            // {label, domain, list, idx, results:{id:{correct, firstTry}}}
+  attempt: 1,
+  wrongPicked: [],
+  revealed: false,
+  busy: false,
+  noviQid: null,
+  noviMsgs: [],
+  seatExpired: false
+};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function fmtDate(s){
+  if(!s) return "";
+  var d = new Date(s);
+  if(isNaN(d.getTime())) return s;
+  return d.toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+}
+function showView(name){
+  ["auth","home","question","results"].forEach(function(v){
+    $("view-" + v).classList.toggle("hidden", v !== name);
+  });
+  // Novi cat button only on question screens
+  $("novi-fab").classList.toggle("hidden", name !== "question");
+  if(name !== "question") closeNovi();
+  window.scrollTo(0, 0);
+}
+function setAuthError(msg){ $("auth-error").textContent = msg || ""; }
+function setQError(msg){ $("q-error").textContent = msg || ""; }
+
+function authHeaders(){
+  return {"Content-Type":"application/json", "Authorization":"Bearer " + state.token};
+}
+
+function api(path, opts){
+  opts = opts || {};
+  var headers = {"Content-Type":"application/json"};
+  if(state.token) headers["Authorization"] = "Bearer " + state.token;
+  return fetch(path, {
+    method: opts.method || "GET",
+    headers: headers,
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      data._status = res.status;
+      return data;
+    });
+  }).catch(function(){
+    return {ok:false, _status:0, error:"network", message:"Could not reach the server. Check your connection and try again."};
+  });
+}
+
+function handleAuthFailure(data){
+  if(data && data._status === 401){
+    signOutLocal("Your session expired — please sign in again.");
+    return true;
+  }
+  return false;
+}
+
+function handleSeatExpired(data){
+  if(!data) return false;
+  if(data._status === 403 && (data.error === "seat_expired" || /seat/i.test(data.error || "") || /seat/i.test(data.message || ""))){
+    setSeatExpired(true);
+    return true;
+  }
+  if(data.seatActive === false){
+    setSeatExpired(true);
+    return true;
+  }
+  return false;
+}
+
+function setSeatExpired(expired){
+  state.seatExpired = expired;
+  $("seat-expired-banner").classList.toggle("hidden", !expired);
+  $("q-expired-banner").classList.toggle("hidden", !expired);
+  renderDomainGrid();
+  if(expired){
+    // Lock question/tutor UI
+    document.querySelectorAll("#q-options .opt").forEach(function(b){ b.disabled = true; });
+    $("novi-send").disabled = true;
+    $("novi-input").disabled = true;
+  } else {
+    $("novi-send").disabled = false;
+    $("novi-input").disabled = false;
+  }
+}
+
+function signOutLocal(msg){
+  state.token = null;
+  state.me = null;
+  state.progress = null;
+  state.questions = null;
+  state.run = null;
+  localStorage.removeItem("nv_token");
+  setSeatExpired(false);
+  showView("auth");
+  setAuthError(msg || "");
+}
+
+function afterLogin(data){
+  state.token = data.token;
+  localStorage.setItem("nv_token", data.token);
+  setAuthError("");
+  state.me = {email: data.email, seatEnd: data.seatEnd, seatActive: data.seatActive};
+  loadHome();
+}
+
+/* ---------- Auth ---------- */
+
+$("form-signin").addEventListener("submit", function(e){
+  e.preventDefault();
+  setAuthError("");
+  var email = $("signin-email").value.trim();
+  var password = $("signin-password").value;
+  api("/api/signin", {method:"POST", body:{email:email, password:password}})
+    .then(function(data){
+      if(data.ok){ afterLogin(data); }
+      else if(handleSeatExpired(data)){ afterLogin(data); }
+      else { setAuthError(data.error || data.message || "Sign-in failed. Check your email and password and try again."); }
+    });
+});
+
+$("form-signup").addEventListener("submit", function(e){
+  e.preventDefault();
+  setAuthError("");
+  var email = $("signup-email").value.trim();
+  var password = $("signup-password").value;
+  var seatCode = $("signup-seat").value.trim();
+  api("/api/signup", {method:"POST", body:{email:email, password:password, seatCode:seatCode}})
+    .then(function(data){
+      if(data.ok){ afterLogin(data); }
+      else { setAuthError(data.error || data.message || "Could not create your account. Check your seat code and try again."); }
+    });
+});
+
+$("btn-signout").addEventListener("click", function(){
+  var t = state.token;
+  state.token = null;
+  localStorage.removeItem("nv_token");
+  if(t){
+    fetch("/api/signout", {method:"POST", headers:{"Authorization":"Bearer " + t}})
+      .catch(function(){ /* sign-out is best-effort; local session is already cleared */ });
+  }
+  signOutLocal("");
+});
+
+/* ---------- Home ---------- */
+
+function loadHome(){
+  showView("home");
+  $("home-notice").textContent = "";
+  api("/api/me").then(function(data){
+    if(handleAuthFailure(data)) return;
+    if(data.ok){
+      state.me = {email:data.email, seatEnd:data.seatEnd, seatActive:data.seatActive};
+      if(data.seatActive === false) setSeatExpired(true);
+      renderMe();
+    } else if(handleSeatExpired(data)){
+      renderMe();
+    } else {
+      $("home-notice").textContent = data.message || data.error || "Could not load your account details.";
+    }
+  });
+  api("/api/progress").then(function(data){
+    if(handleAuthFailure(data)) return;
+    if(data.ok){
+      state.progress = data;
+      renderProgress();
+    } else if(handleSeatExpired(data)){
+      if(data.total) { state.progress = data; renderProgress(); }
+    } else {
+      $("progress-summary").textContent = data.message || data.error || "Could not load progress.";
+    }
+  });
+}
+
+function renderMe(){
+  var me = state.me || {};
+  $("home-welcome").textContent = me.email ? ("Welcome, " + me.email) : "Welcome";
+  $("home-seat").textContent = me.seatEnd
+    ? ("Your seat runs through " + fmtDate(me.seatEnd) + ".")
+    : "";
+}
+
+function renderProgress(){
+  var p = state.progress;
+  if(!p) return;
+  var answered = p.answered || 0;
+  var correct = p.correct || 0;
+  $("progress-summary").textContent =
+    answered + " of " + (p.total || TOTAL) + " answered · " + correct + " correct" +
+    (answered ? (" (" + Math.round(100 * correct / answered) + "% correct)") : "");
+  $("progress-fill").style.width = ((p.total || TOTAL) ? Math.round(100 * answered / (p.total || TOTAL)) : 0) + "%";
+  var html = "";
+  [1,2,3,4].forEach(function(d){
+    var bd = (p.byDomain && p.byDomain[String(d)]) || {answered:0, correct:0};
+    html += '<div class="stat"><b>' + (bd.correct || 0) + " / " + (bd.answered || 0) +
+      '</b><span>Domain ' + d + " correct / answered</span></div>";
+  });
+  $("domain-stats").innerHTML = html;
+}
+
+function renderDomainGrid(){
+  var grid = $("domain-grid");
+  var html = "";
+  [1,2,3,4].forEach(function(d){
+    html += '<button class="domain-box" data-domain="' + d + '"' +
+      (state.seatExpired ? " disabled" : "") + '>' +
+      "<h3>Domain " + d + "</h3>" +
+      '<div class="count">' + DOMAIN_COUNTS[d] + " questions</div>" +
+      '<span class="go">Start &rarr;</span></button>';
+  });
+  grid.innerHTML = html;
+  grid.querySelectorAll(".domain-box").forEach(function(b){
+    b.addEventListener("click", function(){
+      startRun(parseInt(b.getAttribute("data-domain"), 10));
+    });
+  });
+  $("btn-fullrun").disabled = !!state.seatExpired;
+}
+
+$("btn-fullrun").addEventListener("click", function(){ startRun(null); });
+
+/* ---------- Runs & questions ---------- */
+
+function shuffle(arr){
+  // Fisher-Yates
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function ensureQuestions(){
+  if(state.questions) return Promise.resolve(state.questions);
+  return api("/api/questions").then(function(data){
+    if(handleAuthFailure(data)) return Promise.reject(new Error("auth"));
+    if(handleSeatExpired(data)) return Promise.reject(new Error("seat_expired"));
+    if(data.ok && Array.isArray(data.questions)){
+      state.questions = data.questions;
+      return state.questions;
+    }
+    return Promise.reject(new Error(data.message || data.error || "Could not load questions."));
+  });
+}
+
+function startRun(domain){
+  if(state.seatExpired){
+    setSeatExpired(true);
+    return;
+  }
+  setQError("");
+  ensureQuestions().then(function(qs){
+    var list = domain ? qs.filter(function(q){ return q.d === domain; }) : qs.slice();
+    if(!list.length){
+      setQError("No questions found for this run. Please try again.");
+      return;
+    }
+    state.run = {
+      label: domain ? ("Domain " + domain) : "Full run — all 175",
+      domain: domain,
+      list: shuffle(list),
+      idx: 0,
+      results: {}
+    };
+    showView("question");
+    renderQuestion();
+  }).catch(function(err){
+    if(err && err.message === "seat_expired"){
+      showView("home");
+      setSeatExpired(true);
+    } else if(err && err.message === "auth"){
+      // already redirected to auth
+    } else {
+      showView("home");
+      $("home-notice").textContent = (err && err.message) || "Could not start the run. Please try again.";
+    }
+  });
+}
+
+function currentQ(){
+  if(!state.run) return null;
+  return state.run.list[state.run.idx];
+}
+
+function renderQuestion(){
+  var q = currentQ();
+  if(!q){ showResults(); return; }
+  state.attempt = 1;
+  state.wrongPicked = [];
+  state.revealed = false;
+  state.busy = false;
+  setQError("");
+  $("q-counter").textContent = "Question " + (state.run.idx + 1) + " of " + state.run.list.length;
+  $("q-domain").textContent = "Domain " + q.d + (q.diff ? (" · " + q.diff) : "");
+  $("q-text").textContent = q.q;
+  var box = $("q-options");
+  box.innerHTML = "";
+  var letters = ["A","B","C","D"];
+  q.opts.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.setAttribute("data-idx", String(i));
+    var l = document.createElement("span");
+    l.className = "letter";
+    l.textContent = letters[i] + ".";
+    var t = document.createElement("span");
+    t.textContent = opt;
+    b.appendChild(l);
+    b.appendChild(t);
+    b.addEventListener("click", function(){ pickOption(i); });
+    box.appendChild(b);
+  });
+  $("q-feedback").innerHTML = "";
+  $("btn-next").classList.add("hidden");
+  if(state.seatExpired) setSeatExpired(true);
+}
+
+function optionButtons(){
+  return Array.prototype.slice.call(document.querySelectorAll("#q-options .opt"));
+}
+
+function pickOption(i){
+  var q = currentQ();
+  if(!q || state.revealed || state.busy) return;
+  if(state.wrongPicked.indexOf(i) !== -1) return;
+  if(state.seatExpired){ setSeatExpired(true); return; }
+  state.busy = true;
+  optionButtons().forEach(function(b){ b.disabled = true; });
+  api("/api/answer", {method:"POST", body:{questionId:q.id, pick:i, attempt:state.attempt}})
+    .then(function(data){
+      state.busy = false;
+      if(handleAuthFailure(data)) return;
+      if(handleSeatExpired(data)){ renderQuestion(); return; }
+      if(!data.ok){
+        setQError(data.message || data.error || "Could not check your answer. Please try again.");
+        optionButtons().forEach(function(b){
+          b.disabled = state.wrongPicked.indexOf(parseInt(b.getAttribute("data-idx"),10)) !== -1;
+        });
+        return;
+      }
+      handleAnswerResult(q, i, data);
+    });
+}
+
+function handleAnswerResult(q, picked, data){
+  var letters = ["A","B","C","D"];
+  var fb = $("q-feedback");
+  var res = state.run.results[q.id] || {correct:false, firstTry:false};
+
+  if(data.correct && state.attempt === 1){
+    res.correct = true; res.firstTry = true;
+    state.run.results[q.id] = res;
+    state.revealed = true;
+    var html = '<div class="feedback correct"><h3>Correct.</h3>';
+    if(data.reveal){
+      if(data.why) html += '<p class="why">' + esc(data.why) + "</p>";
+      if(data.src) html += '<p class="src">Source: ' + esc(data.src) + "</p>";
+    }
+    html += "</div>";
+    fb.innerHTML = html;
+    markOptions(picked, data.reveal ? data.correctIndex : null);
+    $("btn-next").classList.remove("hidden");
+    return;
+  }
+
+  if(!data.correct && state.attempt === 1){
+    // First miss: keep the question open, disable only the wrong option.
+    res.correct = false; res.firstTry = false;
+    state.run.results[q.id] = res;
+    state.wrongPicked.push(picked);
+    state.attempt = 2;
+    var wrongBtn = optionButtons()[picked];
+    if(wrongBtn) wrongBtn.classList.add("picked-wrong");
+    optionButtons().forEach(function(b, idx){
+      b.disabled = (idx === picked);
+    });
+    fb.innerHTML =
+      '<div class="feedback wrong"><h3>Not quite.</h3>' +
+      '<p>That one isn\u2019t it — try again from the remaining options.</p>' +
+      '<div class="hint-text hidden" id="hint-text">' + esc(q.hint || "No hint available for this question.") + "</div>" +
+      '<div class="actions">' +
+      '<button type="button" class="btn-secondary" id="btn-hint">See a hint</button>' +
+      '<button type="button" class="btn-secondary" id="btn-ask-novi">Ask Novi</button>' +
+      "</div></div>";
+    $("btn-hint").addEventListener("click", function(){
+      $("hint-text").classList.remove("hidden");
+      $("btn-hint").disabled = true;
+    });
+    $("btn-ask-novi").addEventListener("click", function(){ openNovi(); });
+    return;
+  }
+
+  // Second attempt: always reveal.
+  state.revealed = true;
+  if(data.correct){
+    res.correct = true; res.firstTry = false;
+    state.run.results[q.id] = res;
+    var html2 = '<div class="feedback correct"><h3>That\u2019s it — got it on the second try.</h3>';
+    if(data.reveal){
+      if(data.why) html2 += '<p class="why">' + esc(data.why) + "</p>";
+      if(data.src) html2 += '<p class="src">Source: ' + esc(data.src) + "</p>";
+    }
+    html2 += "</div>";
+    fb.innerHTML = html2;
+  } else {
+    res.correct = false; res.firstTry = false;
+    state.run.results[q.id] = res;
+    var html3 = '<div class="feedback wrong"><h3>Not quite — the correct answer is ' +
+      (data.reveal && typeof data.correctIndex === "number"
+        ? esc(letters[data.correctIndex] + ". " + q.opts[data.correctIndex])
+        : "shown below") + ".</h3>";
+    if(data.reveal){
+      if(data.why) html3 += '<p class="why">' + esc(data.why) + "</p>";
+      if(data.src) html3 += '<p class="src">Source: ' + esc(data.src) + "</p>";
+    }
+    html3 += "</div>";
+    fb.innerHTML = html3;
+  }
+  markOptions(picked, data.reveal ? data.correctIndex : null);
+  $("btn-next").classList.remove("hidden");
+}
+
+function markOptions(picked, correctIndex){
+  optionButtons().forEach(function(b, idx){
+    b.disabled = true;
+    if(typeof correctIndex === "number" && idx === correctIndex){
+      b.style.borderColor = "var(--sage)";
+      b.style.background = "#eef3ee";
+      b.style.opacity = "1";
+    }
+  });
+}
+
+$("btn-next").addEventListener("click", function(){
+  if(!state.run) return;
+  state.run.idx += 1;
+  if(state.run.idx >= state.run.list.length){ showResults(); }
+  else { renderQuestion(); }
+});
+
+$("btn-quit-run").addEventListener("click", function(){
+  if(state.run) showResults();
+});
+
+/* ---------- Results ---------- */
+
+function showResults(){
+  var run = state.run;
+  if(!run){ loadHome(); return; }
+  var answered = 0, correct = 0, firstTry = 0;
+  var byDomain = {};
+  run.list.forEach(function(q){
+    var r = run.results[q.id];
+    if(!r) return;
+    answered += 1;
+    if(r.correct) correct += 1;
+    if(r.firstTry) firstTry += 1;
+    var d = String(q.d);
+    byDomain[d] = byDomain[d] || {answered:0, correct:0};
+    byDomain[d].answered += 1;
+    if(r.correct) byDomain[d].correct += 1;
+  });
+  $("results-title").textContent = run.label + " — complete";
+  $("results-score").textContent = "You got " + correct + " of " + answered + " correct.";
+  $("results-firsttry").textContent = firstTry + " on the first try.";
+  var dh = "";
+  [1,2,3,4].forEach(function(d){
+    var bd = byDomain[String(d)];
+    if(!bd) return;
+    dh += '<div class="stat"><b>' + bd.correct + " / " + bd.answered +
+      '</b><span>Domain ' + d + " correct / answered</span></div>";
+  });
+  $("results-domains").innerHTML = dh || '<p class="muted">No questions answered in this run.</p>';
+  var rh = "";
+  run.list.forEach(function(q){
+    var r = run.results[q.id];
+    if(!r){
+      rh += '<li><span class="mark no">–</span><span class="qid">' + esc(q.id) +
+        '</span><span class="muted">not answered</span></li>';
+    } else {
+      rh += '<li><span class="mark ' + (r.correct ? "ok" : "no") + '">' +
+        (r.correct ? "✓" : "✗") + '</span><span class="qid">' + esc(q.id) + "</span>" +
+        '<span class="muted">' + (r.correct ? (r.firstTry ? "correct, first try" : "correct, second try") : "incorrect") + "</span></li>";
+    }
+  });
+  $("results-review").innerHTML = rh;
+  showView("results");
+  // Refresh saved progress in the background (best effort).
+  api("/api/progress").then(function(data){
+    if(data.ok){ state.progress = data; }
+  });
+}
+
+$("btn-retry").addEventListener("click", function(){
+  if(!state.run) { loadHome(); return; }
+  var domain = state.run.domain;
+  state.run = null;
+  startRun(domain);
+});
+
+$("btn-home").addEventListener("click", function(){
+  state.run = null;
+  loadHome();
+});
+
+/* ---------- Novi chat ---------- */
+
+function openNovi(){
+  var q = currentQ();
+  if(!q) return;
+  if(state.noviQid !== q.id){
+    state.noviQid = q.id;
+    state.noviMsgs = [{role:"assistant", content: q.hint || "Think through what this question is really asking — what would you rule in or out first, and why?"}];
+  }
+  renderNoviMsgs();
+  $("novi-panel").classList.remove("hidden");
+  $("novi-input").focus();
+}
+
+function closeNovi(){
+  $("novi-panel").classList.add("hidden");
+}
+
+function renderNoviMsgs(){
+  var box = $("novi-msgs");
+  box.innerHTML = "";
+  state.noviMsgs.forEach(function(m){
+    var div = document.createElement("div");
+    div.className = "msg " + (m.role === "user" ? "user" : "novi");
+    div.textContent = m.content;
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+$("novi-fab").addEventListener("click", function(){
+  if($("novi-panel").classList.contains("hidden")) openNovi();
+  else closeNovi();
+});
+$("novi-close").addEventListener("click", closeNovi);
+
+$("novi-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var q = currentQ();
+  var text = $("novi-input").value.trim();
+  if(!text || !q) return;
+  if(state.seatExpired){ setSeatExpired(true); return; }
+  $("novi-input").value = "";
+  state.noviMsgs.push({role:"user", content:text});
+  renderNoviMsgs();
+  var typing = document.createElement("div");
+  typing.className = "msg novi typing";
+  typing.textContent = "Novi is thinking…";
+  $("novi-msgs").appendChild(typing);
+  $("novi-msgs").scrollTop = $("novi-msgs").scrollHeight;
+  $("novi-send").disabled = true;
+  // Send only the conversation — never an answer or rationale (the client has none).
+  api("/api/tutor", {method:"POST", body:{questionId:q.id, messages:state.noviMsgs}})
+    .then(function(data){
+      $("novi-send").disabled = false;
+      if(handleAuthFailure(data)) return;
+      if(handleSeatExpired(data)) return;
+      if(data.ok && data.reply){
+        state.noviMsgs.push({role:"assistant", content:data.reply});
+      } else if(data.error === "tutor_not_connected"){
+        state.noviMsgs.push({role:"assistant", content:"Novi isn't connected right now — the live tutor needs an API key. You can still use the hint."});
+      } else {
+        state.noviMsgs.push({role:"assistant", content:data.message || data.error || "Sorry — I couldn't reach Novi just now. You can still use the hint."});
+      }
+      renderNoviMsgs();
+    });
+});
+
+/* ---------- Boot ---------- */
+
+renderDomainGrid();
+if(state.token){
+  loadHome();
+} else {
+  showView("auth");
+}
+</script>
+</body>
+</html>
