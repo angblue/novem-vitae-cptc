@@ -559,13 +559,16 @@ async def tutor(request: Request, authorization: str = Header(None)):
         f"Socratic hint for this question: {q.get('hint', '')}\n"
         "Help them work through it Socratically. Do not reveal the answer."
     )
-    # Fold the context into the first user message so the conversation
-    # stays natural.
+    # Fold the context into the first USER message so the conversation
+    # stays natural. (The client seeds the chat with an assistant message
+    # holding the hint, so the first user message is not index 0.)
     claude_messages = []
-    for i, m in enumerate(messages):
+    context_added = False
+    for m in messages:
         content = m["content"]
-        if i == 0 and m["role"] == "user":
+        if not context_added and m["role"] == "user":
             content = context + "\n\nLearner: " + content
+            context_added = True
         claude_messages.append({"role": m["role"], "content": content})
 
     try:
