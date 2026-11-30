@@ -6,7 +6,7 @@ services:
     name: novem-vitae-cptc
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    startCommand: ln -sf /var/data/cptc.db cptc.db && uvicorn server:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: ANTHROPIC_API_KEY
         sync: false
