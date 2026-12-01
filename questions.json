@@ -325,10 +325,10 @@
   "diff": "Medium",
   "q": "Two patients are referred the same night. Patient A has been declared brain dead per hospital policy, but the family has not yet been approached about donation. Patient B is in a deep coma with brainstem reflexes still present, and the family is eager to donate. Which patient meets the definition of an eligible death, and why?",
   "opts": [
-   "Any death that occurs in a hospital",
-   "Any patient whose family agrees to donation, regardless of medical suitability",
-   "A brain-dead patient who meets the criteria",
-   "A patient who dies in the operating room"
+   "Any death that occurs in a hospital, as long as the family agrees to donate",
+   "Any patient whose family agrees to donation, regardless of the medical findings",
+   "A patient who meets the brain-death criteria, with no absolute exclusion",
+   "A patient who dies in the operating room, where the recovery team is already present"
   ],
   "a": 2,
   "why": "Eligible death is a defined term: a patient declared brain dead per hospital policy and state law, with no condition that absolutely excludes donation. It is a medical determination, not a family decision and not a location. Patient A meets it — brain death has been declared, and the family's decision about authorization comes next. Patient B does not — a coma with intact brainstem reflexes is not brain death, no matter how much the family wants to donate. Family wishes decide authorization, not eligibility.",
@@ -451,7 +451,7 @@
   "id": "D2.10",
   "d": 2,
   "diff": "Medium",
-  "q": "A deceased donor's infectious disease results are back: HIV antibody negative, hepatitis B surface antigen negative and total anti-HBc negative, hepatitis C antibody negative, syphilis negative. Nucleic acid testing (NAT) for HIV, hepatitis B, and hepatitis C is still pending, and no cytomegalovirus or Epstein-Barr virus results are in the chart. Which required testing is still outstanding for this donor?",
+  "q": "A deceased donor's infectious disease results are back. The antibody and antigen results are all negative, but two categories of the required testing panel have no results in the chart. Which required testing is still outstanding for this donor?",
   "opts": [
    "None — the antibody results complete the required panel, and no further infectious disease testing is needed",
    "Nucleic acid testing for HIV, hepatitis B, and hepatitis C, plus cytomegalovirus and Epstein-Barr virus testing",
@@ -677,10 +677,10 @@
   "diff": "Medium",
   "q": "A 2-year-old child is being evaluated for brain death. The first clinical examination is consistent with brain death. One physician says the team must wait 12 hours before the second examination; another argues for 24 hours, citing the old rule for young children and saying the shorter interval only applies to older children. How long must the team wait before the second examination?",
   "opts": [
-   "12 hours",
-   "6 hours — not the guideline interval for any age group",
-   "24 hours — the old newborn interval under the 2011 guideline",
-   "No second examination is required for children"
+   "12 hours — the interval the 2023 guideline sets for all children",
+   "6 hours — a shorter interval is allowed when the first examination is conclusive",
+   "24 hours — the interval the 2011 guideline set for young children",
+   "No second examination is required when the first examination is conclusive"
   ],
   "a": 0,
   "why": "Under the 2023 AAN/AAP/CNS/SCCM consensus guideline, children require two independent clinical examinations separated by a minimum observation period of 12 hours — and the 12-hour interval now applies to all children, independent of age. The 24-hour interval for term newborns to 30 days was the 2011 rule and was removed in 2023. A 2-year-old falls in the 12-hour group either way, so the answer is unchanged — but the reasoning is now the current guideline. (Verification correction, Nov 23, 2026.)",
@@ -693,10 +693,10 @@
   "diff": "Medium",
   "q": "A 10-day-old term infant is being evaluated for brain death. How long must the team wait between the two clinical examinations?",
   "opts": [
-   "6 hours",
-   "48 hours — the pre-evaluation observation period for children under 2",
-   "24 hours",
-   "12 hours"
+   "6 hours — the minimum interval when the infant is full-term",
+   "48 hours — the longer interval used for the youngest infants",
+   "24 hours — the interval the 2011 guideline set for newborns",
+   "12 hours — the interval the 2023 guideline sets for all children"
   ],
   "a": 3,
   "why": "Under the 2023 AAN/AAP/CNS/SCCM consensus guideline, the minimum interval between the two pediatric clinical examinations is 12 hours for all children, independent of age — including a 10-day-old term infant. The 24-hour interval for term newborns to 30 days was the 2011 rule and was removed in the 2023 update; ancillary testing must not be used to shorten the interval. (Verification correction, Nov 23, 2026: the draft's 24-hour answer was the superseded 2011 interval.)",
@@ -822,9 +822,9 @@
   "q": "A family has authorized donation after circulatory death (DCD). After withdrawal of life-sustaining treatment, the patient is still alive after the timeframe in the OPO's DCD protocol has expired. What happens?",
   "opts": [
    "Stop the process and return the patient to the ICU for end-of-life care",
-   "The team continues waiting indefinitely — donation must proceed, however long it takes",
-   "The organs are recovered while the patient is still alive",
-   "The coordinator declares brain death instead"
+   "Keep the patient in the operating room for another hour, since the timeframe is a guide rather than a limit",
+   "Return the patient to the ICU but keep the allocation active, in case death follows soon",
+   "Ask the attending to declare brain death, since the patient will not recover"
   ],
   "a": 0,
   "why": "The DCD protocol timeframe exists because warm ischemia time — the time organs go without blood flow after support is withdrawn — determines whether the organs remain transplantable. Once the timeframe expires, the organs are no longer suitable, and continuing to wait only prolongs the family's vigil. The patient returns to the ICU for comfort care, and the coordinator supports the family through a donation that could not happen.",
@@ -901,10 +901,10 @@
   "diff": "Easy",
   "q": "A family asks that specific religious rituals be performed with the body before recovery, and that recovery not begin until the rituals are complete. What should the coordinator do?",
   "opts": [
-   "Refuse — rituals delay recovery",
-   "Proceed with recovery and perform the rituals afterward",
-   "Tell the family donation is no longer possible, since the rituals take too long",
-   "Respect the request and accommodate the rituals"
+   "Accommodate the rituals when they can be finished within one hour",
+   "Proceed with recovery first and perform the rituals afterward",
+   "Decline the donation, explaining that the rituals cannot fit the recovery timeline",
+   "Respect the request and accommodate the rituals before recovery begins"
   ],
   "a": 3,
   "why": "Families' religious and cultural practices are part of the authorization conversation, not an obstacle to it. Most rituals can be accommodated within the clinical timeline with planning and communication to the recovery team. Honoring them builds trust and respects the family's grief — and a family whose beliefs are respected is a family that can make a clear decision about donation.",
@@ -933,10 +933,10 @@
   "diff": "Medium",
   "q": "A brain-dead donor is 12 hours post-declaration. MAP is 58 mmHg, heart rate 92, CVP 8 mmHg, urine output 45 mL/hr, lactate 1.8 mmol/L, extremities warm. The donor is on a low-dose vasopressin infusion. Which MAP range should the team target, and what does this donor's MAP mean?",
   "opts": [
-   "40–60 mmHg — accept the current MAP; the donor is perfusing well",
-   "60–110 mmHg — titrate support into goal range",
-   "110–130 mmHg — raise the MAP well above goal to maximize organ perfusion",
-   "Above 130 mmHg — the higher the pressure, the better the grafts"
+   "55–75 mmHg — accept a lower target, since the donor is already perfused",
+   "60–110 mmHg — titrate support to hold the MAP inside the goal range",
+   "70–120 mmHg — a wider target that covers the goal range with room on both sides",
+   "60–100 mmHg — a tighter target that keeps pressure safely below the goal ceiling"
   ],
   "a": 1,
   "why": "The donor management goals bundle targets MAP 60–110 mmHg — high enough to perfuse the kidneys, liver, and heart, low enough to avoid excess afterload. This donor's MAP of 58 is just below the goal: the donor is perfused (warm extremities, urine output 45 mL/hr, lactate 1.8), but the goal still matters — titrate the low-dose vasopressin to hold MAP inside 60–110. Accepting 58 leaves organs at the edge of hypoperfusion; driving MAP above 110 adds afterload without improving perfusion and can reflect an unresolved catecholamine storm rather than good perfusion.",
@@ -965,10 +965,10 @@
   "diff": "Medium",
   "q": "Why is vasopressin the first-line treatment for diabetes insipidus in a brain-dead organ donor?",
   "opts": [
-   "It is the only vasopressor that raises heart rate",
+   "It raises heart rate through beta-receptor stimulation, supporting cardiac output, which improves perfusion to the organs",
    "It provides vasoconstriction through V1 receptors while also replacing the antidiuretic hormone the donor has lost",
-   "It dilates the coronary arteries and increases cardiac output, improving coronary blood flow and contractility in the stunned donor heart",
-   "It lowers serum sodium directly"
+   "It dilates the coronary arteries and increases cardiac output and contractility in the stunned donor heart",
+   "It lowers serum sodium directly over several hours, correcting the hypernatremia that diabetes insipidus causes"
   ],
   "a": 1,
   "why": "Brain death destroys the posterior pituitary, so ADH (vasopressin) is lost — that is why diabetes insipidus develops. A low-dose vasopressin infusion replaces the missing hormone and constricts vessels through V1 receptors, raising MAP without the catecholamine load that high-dose norepinephrine or dopamine would add. One drug treats the hypotension and the DI together.",
@@ -1013,10 +1013,10 @@
   "diff": "Easy",
   "q": "What is the donor management goal range for central venous pressure (CVP)?",
   "opts": [
-   "0–2 mmHg, an empty circulation with almost no filling pressure",
-   "4–12 mmHg",
-   "15–20 mmHg",
-   "Greater than 20 mmHg"
+   "0–2 mmHg, keeping filling pressure as low as possible",
+   "4–12 mmHg, enough filling pressure for preload without overload",
+   "15–20 mmHg, keeping the circulation well filled at all times",
+   "Above 20 mmHg, maximizing filling pressure to protect the kidneys"
   ],
   "a": 1,
   "why": "The donor management goals bundle targets CVP 4–12 mmHg — enough filling pressure for adequate preload without overloading the circulation. A CVP below 4 suggests under-resuscitation; above 12 suggests volume overload, which worsens pulmonary edema and lung function. CVP is a guide, not a perfect measure, and is read together with urine output, MAP, and echocardiography.",
@@ -1158,9 +1158,9 @@
   "q": "What is the purpose of positive end-expiratory pressure (PEEP) in a brain-dead donor, and what range is typically used?",
   "opts": [
    "To prevent alveolar collapse and improve oxygenation — typically 5–8 cmH2O",
-   "To increase tidal volume — typically 15–20 cmH2O",
-   "To lower PaCO2 — typically 0–2 cmH2O",
-   "To reduce the need for sedation — typically 20–25 cmH2O, keeping the donor comfortable on the ventilator"
+   "To prevent alveolar collapse and improve oxygenation — typically 10–12 cmH2O",
+   "To prevent alveolar collapse and improve oxygenation — typically 3–5 cmH2O",
+   "To reduce the work of breathing — typically 8–10 cmH2O"
   ],
   "a": 0,
   "why": "PEEP holds alveoli open at the end of exhalation, preventing atelectasis and keeping more lung units participating in gas exchange, which improves oxygenation. The typical range in donors is 5–8 cmH2O. Too little PEEP allows repeated collapse and reopening injury; too much PEEP impedes venous return and can drop blood pressure.",
@@ -1203,12 +1203,12 @@
   "id": "D3.18",
   "d": 3,
   "diff": "Easy",
-  "q": "Why is hydroxyethyl starch (HES) avoided for volume resuscitation in organ donors?",
+  "q": "What is the concern with using hydroxyethyl starch (HES) for volume resuscitation in an organ donor?",
   "opts": [
-   "It is the fluid of choice for donors, with better volume expansion than crystalloids",
-   "It prevents diabetes insipidus",
-   "It corrects hypernatremia",
-   "It is avoided — it causes acute kidney injury"
+   "It expands volume effectively and is preferred when crystalloids alone cannot maintain pressure",
+   "It reduces urine output, which helps control the polyuria of diabetes insipidus",
+   "It lowers serum sodium, which helps correct the hypernatremia donors often develop",
+   "It causes acute kidney injury and coagulopathy, which threaten the kidneys and the graft"
   ],
   "a": 3,
   "why": "Hydroxyethyl starch solutions are associated with acute kidney injury, coagulopathy, and worse outcomes in kidney transplantation. In a donor, protecting the kidneys is the priority, so starches are not used for resuscitation — balanced crystalloids are. This is one of the clearest \"do not use\" items in donor management.",
@@ -1557,10 +1557,10 @@
   "diff": "Easy",
   "q": "Why should blood products be given only to a target in organ donors, rather than liberally?",
   "opts": [
-   "Blood products are never useful in donors, so transfusion should always be avoided entirely, even at low thresholds",
-   "Transfusion always improves graft outcomes, so it should be given freely to normal values",
-   "Crossmatching is impossible in donors, so blood products cannot be given safely at all",
-   "Transfusion risks TRALI, volume overload, and immunomodulation — give products only to a target"
+   "Transfusion improves graft outcomes, so blood products should be given freely to bring values back to normal",
+   "Transfusion reactions happen during the infusion, so products are safe once the first minutes pass without one",
+   "A negative crossmatch makes transfusion safe, so products can be given whenever the crossmatch is clear",
+   "Transfusion risks TRALI, volume overload, and immunomodulation — use products to reach a target, then stop"
   ],
   "a": 3,
   "why": "Every transfusion carries risk: transfusion-related acute lung injury (TRALI) can destroy the lungs, volume overload (TACO) worsens pulmonary edema, and donor blood modulates the recipient's immune system. In donors the goal is to transfuse to a defined target — hemoglobin, platelet count, INR, fibrinogen — and stop there, not to normalize every number. Unnecessary transfusion trades one problem for another.",
@@ -1638,9 +1638,9 @@
   "q": "Which set of values is the donor management goals bundle?",
   "opts": [
    "MAP 60–110, CVP 4–12, EF ≥50%, P/F ≥300, pH 7.3–7.5, Na 135–155, glucose ≤180, UOP ≥0.5 mL/kg/hr",
-   "MAP above 130 mmHg, CVP above 20 mmHg, ejection fraction above 70%, glucose above 300 mg/dL — all well outside goal ranges",
-   "pH below 7.20, sodium above 170 mEq/L, and urine output below 0.2 mL/kg/hr",
-   "MAP below 50 mmHg, CVP 0–2 mmHg, and ejection fraction below 30%"
+   "MAP 60–110, CVP 4–12, EF ≥50%, P/F ≥300, pH 7.3–7.5, Na 135–155, glucose ≤250, UOP ≥0.5 mL/kg/hr",
+   "MAP 60–110, CVP 4–12, EF ≥50%, P/F ≥200, pH 7.3–7.5, Na 135–155, glucose ≤180, UOP ≥0.5 mL/kg/hr",
+   "MAP 60–110, CVP 4–12, EF ≥40%, P/F ≥300, pH 7.3–7.5, Na 135–155, glucose ≤180, UOP ≥0.5 mL/kg/hr"
   ],
   "a": 0,
   "why": "These are the donor management goals — a bundle of physiologic targets (blood pressure, filling pressure, cardiac function, oxygenation, acid-base, sodium, glucose, urine output) that together describe a well-resuscitated donor. Donors who meet more of these goals yield more transplantable organs with better function. Each target is a range, not a single number, and the bundle is worked toward as a whole.",
@@ -1669,9 +1669,9 @@
   "diff": "Medium",
   "q": "Why does meeting donor management goals matter for transplant outcomes?",
   "opts": [
-   "The goals are paperwork only and do not affect outcomes or organ utilization",
-   "The goals only matter for the heart",
-   "Meeting goals reduces the number of organs that can be used by over-managing the donor",
+   "Meeting goals improves the donor's appearance on paper but does not change how organs function after transplant",
+   "Meeting goals matters mainly for the heart, with little effect on other organs",
+   "Aggressive management to meet goals risks harming organs, so fewer organs end up usable",
    "Donors who meet more goals yield more organs transplanted per donor"
   ],
   "a": 3,
@@ -1717,9 +1717,9 @@
   "diff": "Easy",
   "q": "What is the donor management goal for blood glucose, and why does it matter?",
   "opts": [
-   "250–300 mg/dL — higher glucose protects the organs by providing extra metabolic fuel for stressed tissue during the management phase",
-   "Below 60 mg/dL — lower is always better for graft function, infection risk, healing, and organ preservation",
-   "Glucose does not matter in donors",
+   "250–300 mg/dL — higher glucose provides extra metabolic fuel for stressed tissue during the management phase",
+   "Below 100 mg/dL — keeping glucose low reduces infection risk, improves healing, and preserves organ function",
+   "200–250 mg/dL — moderate hyperglycemia is expected and safe in brain-dead donors and does not need treatment",
    "180 mg/dL or below — hyperglycemia worsens outcomes, impairs immune function, and causes osmotic diuresis"
   ],
   "a": 3,
@@ -1733,10 +1733,10 @@
   "diff": "Easy",
   "q": "What infection screening is required during donor evaluation?",
   "opts": [
-   "No screening is required before recovery — the donor can proceed without any cultures, serologies, NAT testing, imaging, or exam",
+   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), NAT for HIV/HBV/HCV, chest X-ray, and a full physical exam",
    "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, West Nile NAT, chest X-ray, and exam",
-   "White blood cell count alone, as a single marker of infection, to screen the donor for all transmissible disease",
-   "Temperature alone, since fever is the only reliable sign of infection in a donor and no other testing is needed"
+   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, chest X-ray, and a full physical exam",
+   "Serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, West Nile NAT, chest X-ray, and a full physical exam"
   ],
   "a": 1,
   "why": "Donor infection screening is comprehensive: cultures from blood, urine, and respiratory sources identify active bacterial infection; serologies detect transmissible viral infections; OPTN Policy 2.10 also requires Toxoplasma IgG and NAT for HIV, hepatitis B, and hepatitis C, plus seasonal West Nile virus NAT and blood and urine cultures. Chest X-ray and examination look for pneumonia and other sources. Transplant centers need all of it to judge risk for their recipient, and missing a screen means a transmissible infection can reach an immunosuppressed recipient.",
@@ -1797,10 +1797,10 @@
   "diff": "Medium",
   "q": "How does the HOPE Act affect organ donation from an HIV-positive donor?",
   "opts": [
-   "Kidneys and livers from HIV-positive donors to HIV-positive recipients as standard practice (no IRB protocol since Nov 2024); other organs under NIH research criteria",
-   "HIV-positive donors are always ruled out, with no pathway for any organ to any recipient under the HOPE Act",
-   "HIV-positive organs can go to any recipient, regardless of the recipient's HIV status or consent",
-   "HIV testing is not required in donors, so HIV status need not be known before recovery"
+   "Kidneys and livers to HIV-positive recipients as standard practice, no IRB protocol since Nov 2024; other organs under NIH research criteria",
+   "Kidneys and livers from HIV-positive donors to HIV-positive recipients under an IRB-approved research protocol, with outcomes reported to the NIH",
+   "HIV-positive organs can go to any recipient, regardless of the recipient's HIV status or consent, and no special consent is needed",
+   "HIV-positive donors are excluded from donation, since the HOPE Act applies to research transplants and standard transplants are not permitted"
   ],
   "a": 0,
   "why": "The HIV Organ Policy Equity (HOPE) Act (2013) allows organs from HIV-positive donors to be transplanted into HIV-positive recipients. Originally every HOPE transplant required an IRB-approved research protocol. The HHS final rule of November 27, 2024 removed the clinical research and IRB requirements for kidney and liver transplants from donors with HIV to recipients with HIV — those are now standard clinical practice under OPTN safety and quality standards. NIH revised its research criteria on December 30, 2024 to cover the remaining organs, such as hearts and lungs. HIV infection is therefore not an automatic rule-out — it is a condition that routes organs to matched recipients, with informed consent and accurate testing, documentation, and communication with centers.",
@@ -1829,10 +1829,10 @@
   "diff": "Easy",
   "q": "Which malignancy is an absolute rule-out for organ donation?",
   "opts": [
-   "Basal cell carcinoma treated 5 years ago with no recurrence",
-   "A benign colon polyp removed 10 years ago",
-   "Thyroid cancer treated and cured 15 years ago with no recurrence",
-   "Metastatic melanoma"
+   "Prostate cancer treated with surgery 12 years ago, with no recurrence since",
+   "Breast cancer treated 8 years ago, with no evidence of disease since",
+   "Thyroid cancer treated and cured 15 years ago, with no recurrence since",
+   "Metastatic melanoma, with disease spread beyond the primary site"
   ],
   "a": 3,
   "why": "Metastatic melanoma carries one of the highest risks of donor-derived cancer transmission — melanoma can recur in the recipient even years after transplant, and it is an absolute contraindication to donation. By contrast, a treated basal cell carcinoma, a benign polyp, and a remotely cured thyroid cancer with a long disease-free interval do not carry that transmission risk and do not rule out donation.",
@@ -1845,10 +1845,10 @@
   "diff": "Medium",
   "q": "A donor has a low-grade primary brain tumor (grade II astrocytoma) with no evidence of spread outside the central nervous system. How should this be handled?",
   "opts": [
-   "Only the corneas can be used, since all solid organs are unsafe with any brain tumor",
+   "Decline the solid organs and offer tissues instead, since a brain tumor makes the organs unsafe for transplant",
    "It may be considered with staging, neurosurgery/oncology input, and center acceptance",
-   "It is always ruled out, no matter what the grade, staging, or specialist input shows",
-   "It can be used without any workup or disclosure, since low-grade tumors never spread"
+   "Rule the donor out without further workup, since the tumor grade alone settles suitability",
+   "Proceed to recovery and offer the organs without staging or disclosure to the centers"
   ],
   "a": 1,
   "why": "Low-grade primary brain tumors rarely metastasize outside the central nervous system, so organs from these donors are often transplantable — but only with proper evaluation: staging to confirm no systemic spread, neurosurgery and oncology input, and full disclosure to the transplant centers, which make the final decision. The key is confirming the tumor is truly confined to the CNS; a tumor that has spread, or a history of systemic cancer, changes the answer. High-grade tumors such as glioblastoma are a different case — the Donor Suitability Tool grades them Group 3 / Grade IV and generally does not proceed.",
@@ -2229,10 +2229,10 @@
   "diff": "Medium",
   "q": "A donor is blood type O. The kidney match run ranks a type A candidate first, a type B candidate second, and a type O candidate third. The type A candidate's center calls and asks whether their patient can receive this kidney. What should the coordinator tell them?",
   "opts": [
-   "No — an O kidney can only go to an O recipient, so the type A candidate cannot receive it",
+   "No — O organs are reserved for O recipients, so the type A candidate cannot receive this kidney, regardless of the match-run order",
    "Yes — a type O donor's organs can go to a recipient of any blood type, so the type A candidate is compatible on blood type",
-   "Only if no O candidate will take it — O organs go to O recipients first, and to other blood types only when no O candidate is available",
-   "Only if the type A candidate's Rh factor matches the donor's, since Rh mismatch causes rejection"
+   "Yes, but after the O candidates are offered first — O organs go to O recipients before other blood types",
+   "Yes, if the type A candidate's Rh factor matches the donor's and the crossmatch is negative, since Rh mismatch causes rejection"
   ],
   "a": 1,
   "why": "Blood type O is the universal donor type: O organs carry neither A nor B antigens, so an O kidney can go to a recipient of any ABO type. The type A candidate is compatible on blood type — that is why the match run ranked them first. The coordinator's job is to confirm compatibility, not to re-rank the list: there is no rule that O organs go to O recipients first, and Rh factor does not affect organ compatibility. (Organ-specific allocation policy may still prefer ABO-identical allocation for certain organs — blood type compatibility is the floor, not the whole policy.)",
@@ -2309,9 +2309,9 @@
   "diff": "Easy",
   "q": "A recipient is blood type AB. Which donors can provide organs to this recipient, based on blood type alone?",
   "opts": [
-   "Only blood type AB donors, since AB is the universal recipient type",
-   "Only blood type O donors, since O is the universal donor type",
-   "Only blood type A or B donors, not O, since O recipients can only receive O organs",
+   "AB donors, since AB recipients must receive ABO-identical organs",
+   "O donors, since O is the universal donor type",
+   "A or B donors, since AB recipients cannot receive O organs",
    "Donors of any blood type — O, A, B, or AB"
   ],
   "a": 3,
@@ -2486,9 +2486,9 @@
   "q": "For every organ offer, what must the coordinator document?",
   "opts": [
    "The center and candidate offered to, the time of the offer, whether it was accepted or declined, and the reason for a decline",
-   "Only the offers that were accepted — declines do not need to be recorded",
-   "The coordinator's personal opinion about whether the center made the right decision, so the record shows what the coordinator thought at the time",
-   "Only the final recipient's name and the time of transplant"
+   "The center and candidate offered to and the time of the offer, without recording declines, since declines do not change the allocation record",
+   "The center and candidate offered to, the time of the offer, and the coordinator's assessment of the decision",
+   "The final recipient's name and the time of transplant, once the organ is placed, and the receiving center's acceptance"
   ],
   "a": 0,
   "why": "The allocation record must show the whole story: who was offered, when, what they decided, and why. That record is what makes allocation auditable — it proves the match run was followed in order and that every decision had a reason. Recording only acceptances would hide the path the organ took to its recipient, and personal opinions have no place in the record.",
@@ -2518,14 +2518,14 @@
   "q": "Once a heart is accepted by a transplant center, who arranges transportation of the heart from the donor hospital to the receiving center?",
   "opts": [
    "The OPO coordinator arranges the organ's transport, coordinating timing with the recovery team and the receiving center",
-   "The donor hospital's transport department arranges it, since the hospital owns the ambulances and the helipad and already moves patients every day",
-   "The recipient's family arranges it, choosing the flight or courier they trust most and paying for the transport themselves",
-   "The airline arranges it automatically when the match run is generated, booking the next flight out and notifying the receiving center"
+   "The donor hospital arranges transport, coordinating timing with the recovery team and the receiving center",
+   "The receiving center arranges transport, coordinating timing with the recovery team, the OPO, and the donor hospital",
+   "A medical courier arranges transport, coordinating timing with the recovery team, the receiving center, and the OPO"
   ],
   "a": 0,
   "why": "Organ transport is the OPO coordinator's responsibility. The coordinator works out how the organ travels — ground courier, commercial flight, or charter — and times it against the cross-clamp, the recovery, and the recipient's surgery, keeping the receiving center updated. The donor hospital does not arrange it, the family has no role in it, and no one arranges it automatically.",
   "src": "42 CFR 121.7(c)(1) — \"The OPTN member that procures a donated organ shall arrange for transportation of the organ to the transplant hospital.\" (Non-renal transport costs fall to the member receiving the organ, OPTN Policy 16.7.D; kidneys shipped alone, 16.7.B.) Corrected Nov 28, 2026.",
-  "hint": "The coordinator runs the case from referral to recovery — so who would be the one to make sure the organ actually gets to the center that accepted it?"
+  "hint": "Whose job is the case from referral through recovery — and who does the regulation hold responsible for getting the organ to the center?"
  },
  {
   "id": "D4.36",
@@ -2662,9 +2662,9 @@
   "q": "A kidney is packaged for transport. The coordinator is checking the label before the package leaves the donor hospital. What information must be on that label?",
   "opts": [
    "The donor's UNOS donor ID, the organ and laterality (left or right kidney), the donor's ABO blood type, and the cross-clamp date and time",
-   "The recipient's name and the recipient's transplant center, so the package goes to the right person and the right hospital without any confusion about who it belongs to",
-   "The coordinator's personal phone number only",
-   "The price of the organ and the billing code"
+   "The recipient's name, medical record number, and transplant center, so the package reaches the right person",
+   "The coordinator's name and phone number, so the receiving center can call with questions about the donor or the organ",
+   "The organ's preservation solution and cold ischemia time, so the center knows how it was stored and the time the organ was recovered"
   ],
   "a": 0,
   "why": "The label is how the receiving center verifies it has the right organ for the right donor. It must identify the donor (UNOS donor ID), the organ and which side it came from, the donor's blood type, and the cross-clamp date and time — so the center can check the package against the donor record before transplanting. The recipient's name does not go on the organ label, and organs are never priced or billed by the unit.",
@@ -2677,10 +2677,10 @@
   "diff": "Hard",
   "q": "A liver is being shipped to the receiving center, and a segment of donor iliac artery is packed in the same shipper for vessel reconstruction. How must the vessel be identified?",
   "opts": [
-   "It does not need to be labeled — it is inside the same shipper as the liver, so it is covered by the liver's label and the receiving center will know what it is without needing a second label",
-   "It should be labeled with the recipient's name",
+   "It is covered by the liver's label, since it travels in the same shipper as the organ, and the receiving center can identify it from the liver's paperwork",
+   "It should be labeled with the recipient's name and the recipient's transplant center, so the center matches it to the right patient",
    "It must be labeled with the donor's ID and identified as a vessel for that organ, so the receiving center knows what it is and which donor it came from",
-   "It should be shipped in a separate vehicle from the organ"
+   "It should be shipped in a separate container from the organ, to avoid confusion at the receiving center, and labeled with the organ it accompanies"
   ],
   "a": 2,
   "why": "Vessels are tracked like organs. OPTN Policy 16.3.D requires vessels to be labeled with the standardized internal vessel label: recovery date, donor ABO, all serology results, container contents, UNOS Donor ID, \"for use in organ transplantation only,\" and a high-risk indicator if applicable — inside a triple sterile barrier with a rigid container. A vessel from the wrong donor — or an unidentified vessel — used in a transplant would be a serious safety error. Sharing the shipper does not make the vessel self-identifying; it needs its own label.",
