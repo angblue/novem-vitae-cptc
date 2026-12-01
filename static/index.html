@@ -129,6 +129,7 @@
           <input type="email" id="signin-email" required autocomplete="email">
           <label for="signin-password">Password</label>
           <input type="password" id="signin-password" required autocomplete="current-password">
+          <button type="button" class="btn-ghost" id="toggle-signin-pw" style="padding:4px 0">Show password</button>
           <button type="submit" class="btn-primary btn-block">Sign in</button>
         </form>
       </div>
@@ -140,6 +141,9 @@
           <input type="email" id="signup-email" required autocomplete="email">
           <label for="signup-password">Password</label>
           <input type="password" id="signup-password" required autocomplete="new-password">
+          <button type="button" class="btn-ghost" id="toggle-signup-pw" style="padding:4px 0">Show password</button>
+          <label for="signup-password2">Confirm password</label>
+          <input type="password" id="signup-password2" required autocomplete="new-password" placeholder="Type it again">
           <label for="signup-seat">Seat code</label>
           <input type="text" id="signup-seat" required autocomplete="off" placeholder="Your seat code">
           <button type="submit" class="btn-primary btn-block">Create account</button>
@@ -387,12 +391,26 @@ $("form-signup").addEventListener("submit", function(e){
   var email = $("signup-email").value.trim();
   var password = $("signup-password").value;
   var seatCode = $("signup-seat").value.trim();
+  if (password !== $("signup-password2").value) {
+    setAuthError("Passwords don't match — type them again.");
+    return;
+  }
   api("/api/signup", {method:"POST", body:{email:email, password:password, seatCode:seatCode}})
     .then(function(data){
       if(data.ok){ afterLogin(data); }
       else { setAuthError(data.error || data.message || "Could not create your account. Check your seat code and try again."); }
     });
 });
+
+function bindPwToggle(btnId, inputIds){
+  $(btnId).addEventListener("click", function(){
+    var showing = $(inputIds[0]).type === "text";
+    inputIds.forEach(function(id){ $(id).type = showing ? "password" : "text"; });
+    $(btnId).textContent = showing ? "Show password" : "Hide password";
+  });
+}
+bindPwToggle("toggle-signin-pw", ["signin-password"]);
+bindPwToggle("toggle-signup-pw", ["signup-password", "signup-password2"]);
 
 $("btn-signout").addEventListener("click", function(){
   var t = state.token;
