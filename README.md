@@ -94,9 +94,13 @@ It prints the code. (Or `POST /api/admin/issue-code` with
 - `GET /api/questions` (Bearer, active seat) → questions **without**
   answers, rationales, or sources
 - `POST /api/answer {questionId, pick, attempt}` (Bearer, active seat) →
-  attempt 1 wrong reveals nothing and records nothing; attempt 1 right
-  or any attempt 2 reveals the correct index, rationale, and source and
-  records progress
-- `GET /api/progress` (Bearer) → totals and per-domain answered/correct
+  scoring is first-attempt only: attempt 1 records the result (right =
+  correct, wrong = a miss counted toward cram mode) and reveals nothing
+  if wrong; attempt 2 reveals the correct index, rationale, and source
+  but never changes the score — a correct retry still counts as a miss
+- `GET /api/progress` (Bearer) → totals, per-domain answered/first-try
+  correct, and `missedQuestions` (every question ever missed on a first
+  attempt, with per-question `misses`/`attempts`, most-missed first) for
+  the missed-questions cram mode
 - `POST /api/tutor {questionId, messages}` (Bearer, active seat) → Novi,
   the Socratic tutor cat (Claude). Never reveals the answer or rationale.
