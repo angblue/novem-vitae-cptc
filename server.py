@@ -107,6 +107,25 @@ def init_db():
         );
         """
     )
+    # Scoring is first-attempt only (Jack's feedback, Dec 9, 2026): a
+    # question missed first and fixed on retry counts as a miss. Track
+    # cumulative first-attempt misses/attempts per question so the
+    # missed-questions cram mode can surface frequently missed items.
+    # `correct` = whether the most recent FIRST attempt was correct.
+    cols = {
+        row[1] for row in conn.execute("PRAGMA table_info(progress)").fetchall()
+    }
+    if "misses" not in cols:
+        conn.execute(
+            "ALTER TABLE progress ADD COLUMN misses INTEGER NOT NULL DEFAULT 0"
+        )
+        # Backfill: rows already recorded as incorrect were misses.
+        conn.execute("UPDATE progress SET misses = 1 WHERE correct = 0")
+    if "attempts" not in cols:
+        conn.execute(
+            "ALTER TABLE progress ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0"
+        )
+        conn.execute("UPDATE progress SET attempts = 1")
     conn.commit()
     conn.close()
 
@@ -465,21 +484,47 @@ async def answer(request: Request, authorization: str = Header(None)):
         return JSONResponse({"ok": False, "error": "attempt must be 1 or 2."})
 
     correct = pick == q["a"]
-    if attempt == 1 and not correct:
-        # First miss: no reveal, record nothing.
-        return {"ok": True, "correct": False, "reveal": False}
-
-    # attempt 1 correct, or attempt 2 either way: reveal + record.
     conn = get_db()
     try:
-        conn.execute(
-            "INSERT INTO progress (user_id, question_id, correct, updated_at) "
-            "VALUES (?, ?, ?, ?) "
-            "ON CONFLICT(user_id, question_id) DO UPDATE SET "
-            "correct = excluded.correct, updated_at = excluded.updated_at",
-            (user["id"], question_id, 1 if correct else 0, now_iso()),
-        )
-        conn.commit()
+        if attempt == 1:
+            # First attempt decides the score, right or wrong. A first
+            # miss is recorded as a miss (and counted for cram mode)
+            # even if the retry that follows is correct; the retry is
+            # positive reinforcement, not a score change.
+            conn.execute(
+                "INSERT INTO progress "
+                "(user_id, question_id, correct, misses, attempts, updated_at) "
+                "VALUES (?, ?, ?, ?, 1, ?) "
+                "ON CONFLICT(user_id, question_id) DO UPDATE SET "
+                "correct = excluded.correct, "
+                "misses = progress.misses + excluded.misses, "
+                "attempts = progress.attempts + 1, "
+                "updated_at = excluded.updated_at",
+                (
+                    user["id"],
+                    question_id,
+                    1 if correct else 0,
+                    0 if correct else 1,
+                    now_iso(),
+                ),
+            )
+            conn.commit()
+            if not correct:
+                # First miss: no reveal yet, retry still offered.
+                return {"ok": True, "correct": False, "reveal": False}
+        else:
+            # Attempt 2: reveal only. The score was settled on attempt 1,
+            # so a correct retry never flips a miss to a correct. The
+            # INSERT OR IGNORE covers a client that somehow reaches
+            # attempt 2 with no recorded first attempt — reaching a
+            # retry implies a first miss, so record it as one.
+            conn.execute(
+                "INSERT OR IGNORE INTO progress "
+                "(user_id, question_id, correct, misses, attempts, updated_at) "
+                "VALUES (?, ?, 0, 1, 1, ?)",
+                (user["id"], question_id, now_iso()),
+            )
+            conn.commit()
     finally:
         conn.close()
     return {
@@ -498,7 +543,8 @@ def progress(authorization: str = Header(None)):
     conn = get_db()
     try:
         rows = conn.execute(
-            "SELECT question_id, correct FROM progress WHERE user_id = ?",
+            "SELECT question_id, correct, misses, attempts FROM progress "
+            "WHERE user_id = ?",
             (user["id"],),
         ).fetchall()
     finally:
@@ -512,12 +558,27 @@ def progress(authorization: str = Header(None)):
             "answered": len(d_rows),
             "correct": sum(1 for r in d_rows if r["correct"]),
         }
+    # Missed-questions cram mode: every question ever missed on a first
+    # attempt, most-missed first.
+    missed = [
+        {
+            "questionId": r["question_id"],
+            "misses": r["misses"],
+            "attempts": r["attempts"],
+            "correct": bool(r["correct"]),
+        }
+        for r in rows
+        if r["misses"] and r["question_id"] in BY_ID
+    ]
+    missed.sort(key=lambda m: (-m["misses"], m["questionId"]))
     return {
         "ok": True,
         "total": len(QUESTIONS),
         "answered": answered,
         "correct": correct_n,
         "byDomain": by_domain,
+        "missedCount": len(missed),
+        "missedQuestions": missed,
     }
 
 
