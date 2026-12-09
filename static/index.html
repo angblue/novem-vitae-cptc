@@ -181,6 +181,15 @@
       </button>
     </div>
 
+    <div class="card" style="padding:0;border:none;background:none">
+      <button class="domain-box" id="btn-cram" style="width:100%">
+        <h3>Missed questions — cram mode</h3>
+        <div class="count" id="cram-count">Only the questions you've missed, most-missed first. Built for cramming before the exam.</div>
+        <span class="go" id="cram-go">Start cram mode &rarr;</span>
+      </button>
+    </div>
+    <p class="muted small">Scoring counts your first try only — like the real exam. If you miss and then get it on the retry, that's good learning, but it still counts as a miss.</p>
+
     <footer>© 2026 Blue Cat Consulting LLC d/b/a Novem Vitae Consulting. All rights reserved. This content is proprietary. Your license is access, not ownership — no copying, redistribution, or extraction.</footer>
   </section>
 
@@ -190,6 +199,7 @@
     <div id="q-expired-banner" class="error hidden">Your seat has ended. Your progress is saved — renew to keep learning.</div>
     <div class="qmeta">
       <span id="q-counter">Question 1 of 175</span>
+      <span id="q-score"></span>
       <span id="q-domain">Domain 1</span>
     </div>
     <p class="qtext" id="q-text"></p>
@@ -257,7 +267,7 @@ var state = {
   me: null,
   progress: null,
   questions: null,      // full bank from /api/questions (no answers included)
-  run: null,            // {label, domain, list, idx, results:{id:{correct, firstTry}}}
+  run: null,            // {label, domain, mode, list, idx, results:{id:{correct, firstTry, secondTry}}} — correct = first-try correct only
   attempt: 1,
   wrongPicked: [],
   revealed: false,
@@ -467,16 +477,31 @@ function renderProgress(){
   var answered = p.answered || 0;
   var correct = p.correct || 0;
   $("progress-summary").textContent =
-    answered + " of " + (p.total || TOTAL) + " answered · " + correct + " correct" +
-    (answered ? (" (" + Math.round(100 * correct / answered) + "% correct)") : "");
+    answered + " of " + (p.total || TOTAL) + " answered · " + correct + " correct on first try" +
+    (answered ? (" (" + Math.round(100 * correct / answered) + "% first-try)") : "");
   $("progress-fill").style.width = ((p.total || TOTAL) ? Math.round(100 * answered / (p.total || TOTAL)) : 0) + "%";
   var html = "";
   [1,2,3,4].forEach(function(d){
     var bd = (p.byDomain && p.byDomain[String(d)]) || {answered:0, correct:0};
     html += '<div class="stat"><b>' + (bd.correct || 0) + " / " + (bd.answered || 0) +
-      '</b><span>Domain ' + d + " correct / answered</span></div>";
+      '</b><span>Domain ' + d + " first-try correct / answered</span></div>";
   });
   $("domain-stats").innerHTML = html;
+  renderCramButton();
+}
+
+function renderCramButton(){
+  var btn = $("btn-cram");
+  if(!btn) return;
+  var missed = (state.progress && state.progress.missedQuestions) || [];
+  var n = (state.progress && typeof state.progress.missedCount === "number")
+    ? state.progress.missedCount : missed.length;
+  btn.disabled = !!state.seatExpired || n === 0;
+  $("cram-count").textContent = n === 0
+    ? "Only the questions you've missed, most-missed first. Nothing here yet — miss a question and it lands in cram mode."
+    : (n + (n === 1 ? " missed question" : " missed questions") +
+       ", most-missed first. Built for cramming before the exam.");
+  $("cram-go").textContent = n === 0 ? "No missed questions yet" : "Start cram mode →";
 }
 
 function renderDomainGrid(){
@@ -496,9 +521,11 @@ function renderDomainGrid(){
     });
   });
   $("btn-fullrun").disabled = !!state.seatExpired;
+  renderCramButton();
 }
 
 $("btn-fullrun").addEventListener("click", function(){ startRun(null); });
+$("btn-cram").addEventListener("click", function(){ startCram(); });
 
 /* ---------- Runs & questions ---------- */
 
@@ -540,6 +567,7 @@ function startRun(domain){
     state.run = {
       label: domain ? ("Domain " + domain) : "Full run — all 175",
       domain: domain,
+      mode: domain ? "domain" : "full",
       list: shuffle(list),
       idx: 0,
       results: {}
@@ -559,9 +587,70 @@ function startRun(domain){
   });
 }
 
+function startCram(){
+  if(state.seatExpired){
+    setSeatExpired(true);
+    return;
+  }
+  setQError("");
+  // Refresh progress first so the missed list is current, then build
+  // the run from it — most-missed first, no shuffle, nothing else.
+  api("/api/progress").then(function(data){
+    if(handleAuthFailure(data)) return null;
+    if(data.ok){ state.progress = data; renderProgress(); }
+    return ensureQuestions();
+  }).then(function(qs){
+    if(!qs) return;
+    var byId = {};
+    qs.forEach(function(q){ byId[q.id] = q; });
+    var missed = (state.progress && state.progress.missedQuestions) || [];
+    var list = missed
+      .map(function(m){ return byId[m.questionId]; })
+      .filter(function(q){ return !!q; });
+    if(!list.length){
+      showView("home");
+      $("home-notice").textContent = "No missed questions yet — cram mode fills up as you miss questions.";
+      renderCramButton();
+      return;
+    }
+    state.run = {
+      label: "Missed questions — cram mode",
+      domain: null,
+      mode: "cram",
+      list: list,
+      idx: 0,
+      results: {}
+    };
+    showView("question");
+    renderQuestion();
+  }).catch(function(err){
+    if(err && err.message === "seat_expired"){
+      showView("home");
+      setSeatExpired(true);
+    } else if(err && err.message === "auth"){
+      // already redirected to auth
+    } else {
+      showView("home");
+      $("home-notice").textContent = (err && err.message) || "Could not start cram mode. Please try again.";
+    }
+  });
+}
+
 function currentQ(){
   if(!state.run) return null;
   return state.run.list[state.run.idx];
+}
+
+function renderRunScore(){
+  // Running score, first try only: a miss fixed on retry stays a miss.
+  var el = $("q-score");
+  if(!el || !state.run){ if(el) el.textContent = ""; return; }
+  var answered = 0, correct = 0;
+  Object.keys(state.run.results).forEach(function(id){
+    answered += 1;
+    if(state.run.results[id].correct) correct += 1;
+  });
+  el.textContent = answered ? ("Score: " + correct + "/" + answered + " first try") : "";
 }
 
 function renderQuestion(){
@@ -573,7 +662,16 @@ function renderQuestion(){
   state.busy = false;
   setQError("");
   $("q-counter").textContent = "Question " + (state.run.idx + 1) + " of " + state.run.list.length;
-  $("q-domain").textContent = "Domain " + q.d + (q.diff ? (" · " + q.diff) : "");
+  var domainText = "Domain " + q.d + (q.diff ? (" · " + q.diff) : "");
+  if(state.run.mode === "cram" && state.progress && state.progress.missedQuestions){
+    var entry = null;
+    state.progress.missedQuestions.forEach(function(m){
+      if(m.questionId === q.id) entry = m;
+    });
+    if(entry) domainText += " · missed " + entry.misses + (entry.misses === 1 ? " time" : " times");
+  }
+  $("q-domain").textContent = domainText;
+  renderRunScore();
   $("q-text").textContent = q.q;
   var box = $("q-options");
   box.innerHTML = "";
@@ -632,10 +730,10 @@ function pickOption(i){
 function handleAnswerResult(q, picked, data){
   var letters = ["A","B","C","D"];
   var fb = $("q-feedback");
-  var res = state.run.results[q.id] || {correct:false, firstTry:false};
+  var res = state.run.results[q.id] || {correct:false, firstTry:false, secondTry:false};
 
   if(data.correct && state.attempt === 1){
-    res.correct = true; res.firstTry = true;
+    res.correct = true; res.firstTry = true; res.secondTry = false;
     state.run.results[q.id] = res;
     state.revealed = true;
     var html = '<div class="feedback correct"><h3>Correct.</h3>';
@@ -646,14 +744,17 @@ function handleAnswerResult(q, picked, data){
     html += "</div>";
     fb.innerHTML = html;
     markOptions(picked, data.reveal ? data.correctIndex : null);
+    renderRunScore();
     $("btn-next").classList.remove("hidden");
     return;
   }
 
   if(!data.correct && state.attempt === 1){
-    // First miss: keep the question open, disable only the wrong option.
-    res.correct = false; res.firstTry = false;
+    // First miss: the score counts this as a miss no matter how the
+    // retry goes. Keep the question open, disable only the wrong option.
+    res.correct = false; res.firstTry = false; res.secondTry = false;
     state.run.results[q.id] = res;
+    renderRunScore();
     state.wrongPicked.push(picked);
     state.attempt = 2;
     var wrongBtn = optionButtons()[picked];
@@ -677,12 +778,15 @@ function handleAnswerResult(q, picked, data){
     return;
   }
 
-  // Second attempt: always reveal.
+  // Second attempt: always reveal. Keep the green light — getting it
+  // on the retry is good learning — but the score stays a miss,
+  // because the first try is what counts.
   state.revealed = true;
   if(data.correct){
-    res.correct = true; res.firstTry = false;
+    res.correct = false; res.firstTry = false; res.secondTry = true;
     state.run.results[q.id] = res;
-    var html2 = '<div class="feedback correct"><h3>That\u2019s it — got it on the second try.</h3>';
+    var html2 = '<div class="feedback correct"><h3>That\u2019s it — got it on the second try.</h3>' +
+      '<p class="muted">Nice recovery. For scoring this counts as a miss — the exam gives you one try — and it stays in your missed-questions cram list.</p>';
     if(data.reveal){
       if(data.why) html2 += '<p class="why">' + esc(data.why) + "</p>";
       if(data.src) html2 += '<p class="src">Source: ' + esc(data.src) + "</p>";
@@ -690,7 +794,7 @@ function handleAnswerResult(q, picked, data){
     html2 += "</div>";
     fb.innerHTML = html2;
   } else {
-    res.correct = false; res.firstTry = false;
+    res.correct = false; res.firstTry = false; res.secondTry = false;
     state.run.results[q.id] = res;
     var html3 = '<div class="feedback wrong"><h3>Not quite — the correct answer is ' +
       (data.reveal && typeof data.correctIndex === "number"
@@ -704,6 +808,7 @@ function handleAnswerResult(q, picked, data){
     fb.innerHTML = html3;
   }
   markOptions(picked, data.reveal ? data.correctIndex : null);
+  renderRunScore();
   $("btn-next").classList.remove("hidden");
 }
 
@@ -734,28 +839,33 @@ $("btn-quit-run").addEventListener("click", function(){
 function showResults(){
   var run = state.run;
   if(!run){ loadHome(); return; }
-  var answered = 0, correct = 0, firstTry = 0;
+  var answered = 0, correct = 0, secondTry = 0;
   var byDomain = {};
   run.list.forEach(function(q){
     var r = run.results[q.id];
     if(!r) return;
     answered += 1;
+    // Score is first-try only; a correct retry is still a miss.
     if(r.correct) correct += 1;
-    if(r.firstTry) firstTry += 1;
+    if(r.secondTry) secondTry += 1;
     var d = String(q.d);
     byDomain[d] = byDomain[d] || {answered:0, correct:0};
     byDomain[d].answered += 1;
     if(r.correct) byDomain[d].correct += 1;
   });
   $("results-title").textContent = run.label + " — complete";
-  $("results-score").textContent = "You got " + correct + " of " + answered + " correct.";
-  $("results-firsttry").textContent = firstTry + " on the first try.";
+  $("results-score").textContent = "You got " + correct + " of " + answered + " correct on the first try.";
+  $("results-firsttry").textContent = secondTry
+    ? (secondTry + (secondTry === 1 ? " more" : " more") +
+       " fixed on the second try — good learning, but counted as " +
+       (secondTry === 1 ? "a miss" : "misses") + " in the score, and saved to cram mode.")
+    : "Score counts first tries only, like the real exam.";
   var dh = "";
   [1,2,3,4].forEach(function(d){
     var bd = byDomain[String(d)];
     if(!bd) return;
     dh += '<div class="stat"><b>' + bd.correct + " / " + bd.answered +
-      '</b><span>Domain ' + d + " correct / answered</span></div>";
+      '</b><span>Domain ' + d + " first-try correct / answered</span></div>";
   });
   $("results-domains").innerHTML = dh || '<p class="muted">No questions answered in this run.</p>';
   var rh = "";
@@ -767,22 +877,25 @@ function showResults(){
     } else {
       rh += '<li><span class="mark ' + (r.correct ? "ok" : "no") + '">' +
         (r.correct ? "✓" : "✗") + '</span><span class="qid">' + esc(q.id) + "</span>" +
-        '<span class="muted">' + (r.correct ? (r.firstTry ? "correct, first try" : "correct, second try") : "incorrect") + "</span></li>";
+        '<span class="muted">' + (r.correct ? "correct, first try"
+          : (r.secondTry ? "missed first try, correct second try — counts as a miss" : "incorrect")) + "</span></li>";
     }
   });
   $("results-review").innerHTML = rh;
   showView("results");
   // Refresh saved progress in the background (best effort).
   api("/api/progress").then(function(data){
-    if(data.ok){ state.progress = data; }
+    if(data.ok){ state.progress = data; renderCramButton(); }
   });
 }
 
 $("btn-retry").addEventListener("click", function(){
   if(!state.run) { loadHome(); return; }
+  var mode = state.run.mode;
   var domain = state.run.domain;
   state.run = null;
-  startRun(domain);
+  if(mode === "cram") startCram();
+  else startRun(domain);
 });
 
 $("btn-home").addEventListener("click", function(){
