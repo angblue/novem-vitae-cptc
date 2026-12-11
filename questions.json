@@ -2690,18 +2690,18 @@
  {
   "id": "D4.47",
   "d": 4,
-  "diff": "Medium",
-  "q": "A heart arrives at the receiving transplant center. Before the transplant begins, what must the receiving team do with the package?",
+  "diff": "Hard",
+  "q": "A heart arrives at the receiving transplant center with the recipient already in the OR. The courier hands over the package and the transport paperwork. Before the transplant begins, what verification must the receiving team complete?",
   "opts": [
-   "Open the package and transplant the heart immediately without checking anything, to save cold ischemia time and get the recipient to surgery sooner",
-   "Return the package to the donor hospital for a second label, since the receiving center cannot verify a label it did not create",
-   "Discard the packaging and rely on the courier's word about what is inside, since the courier tracked the organ the whole way",
-   "Verify the label against the donor record — donor ID, organ, blood type, and cross-clamp date and time — and confirm the match before proceeding"
+   "Verify the donor ID and organ on the label against the transport paperwork, since blood type was already confirmed during allocation",
+   "Open the package on the back table first, then verify the label against the donor record while the organ is being inspected",
+   "Verify the package label against the courier's manifest and chain-of-custody form, and document the handoff time and condition",
+   "Verify the label against the donor record and intended recipient — donor ID, organ, blood type, and cross-clamp date and time — before proceeding"
   ],
   "a": 3,
-  "why": "Verification at receipt is the final safety check in the chain: the receiving team confirms the package label matches the donor record and the intended recipient before the organ is transplanted. Skipping verification to save time risks transplanting the wrong organ into the wrong recipient — an error that cannot be undone. The check takes moments; the cost of skipping it is catastrophic.",
+  "why": "Verification at receipt is the final safety check in the chain, and it is a comparison against the donor record and the intended recipient — not just the courier's paperwork, which only proves the package traveled intact, not that it holds the right organ for this recipient. The full check covers donor ID, organ, blood type, and cross-clamp date and time, and it happens before the transplant begins, not after the package is opened on the back table. Blood type being checked during allocation does not replace the receipt check; each handoff is verified independently because a wrong-organ or wrong-recipient error cannot be undone.",
   "src": "OPTN Policy 5.7 — Organ Check-In; OPTN Policy 5.8 — Pre-Transplant Verification. Re-sourced Nov 28, 2026 (was Policy 16).",
-  "hint": "The heart has traveled across the country and changed hands. What final comparison catches a wrong-organ error before the irreversible step?"
+  "hint": "Every option verifies something. Ask two things: verified against what — the courier's forms or the donor record and recipient — and verified when?"
  },
  {
   "id": "D4.48",
