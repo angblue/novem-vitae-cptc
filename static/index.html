@@ -245,7 +245,7 @@
 
 <div id="novi-panel" class="hidden" role="dialog" aria-label="Chat with Novi">
   <div class="novi-head">
-    <div><b>Novi</b><span>Novi's hint for this question</span></div>
+    <div><b>Novi</b><span>Your Socratic tutor</span></div>
     <button id="novi-close" aria-label="Close chat">&times;</button>
   </div>
   <div id="novi-msgs"></div>
@@ -910,7 +910,7 @@ function openNovi(){
   if(!q) return;
   if(state.noviQid !== q.id){
     state.noviQid = q.id;
-    state.noviMsgs = [{role:"assistant", content: q.hint || "Think through what this question is really asking — what would you rule in or out first, and why?"}];
+    state.noviMsgs = [{role:"assistant", content: "Hi, I'm Novi. How can I help with this question? Tell me where you're stuck or walk me through your thinking."}];
   }
   renderNoviMsgs();
   $("novi-panel").classList.remove("hidden");
