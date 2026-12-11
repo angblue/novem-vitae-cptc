@@ -639,9 +639,9 @@ async def tutor(request: Request, authorization: str = Header(None)):
         f"Question {q['id']} (Domain {q['d']}, {q['diff']}): {q['q']}\n"
         f"Options:\n{options_text}\n"
         f"Socratic hint for this question: {q.get('hint', '')}\n"
-        "That hint has already been shown to the learner as your first "
-        "message, so do not repeat it; build on it with the next rung of "
-        "help. Help them work through it Socratically, teaching the "
+        "The learner may have seen that hint via the hint button, so do "
+        "not repeat or paraphrase it; take a different angle and build "
+        "from where the learner says they are stuck. Help them work through it Socratically, teaching the "
         "underlying principle concretely. Do not reveal the answer."
     )
     # Fold the context into the first USER message so the conversation
