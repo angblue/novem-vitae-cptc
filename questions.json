@@ -23,7 +23,7 @@
   "opts": [
    "A federal agency inside the Department of Health and Human Services that operates the network, keeps the waiting list, and allocates organs to recipients",
    "A professional membership organization for transplant coordinators, OPOs, and centers that sets clinical standards for its members",
-   "A single national waiting list maintained by one designated hospital that matches organs and tells centers what to do",
+   "A private nonprofit contractor that independently owns the waiting list, sets allocation policy, and directs transplant centers",
    "A public-private partnership linking OPOs, transplant centers, and professionals to run the national system for organ allocation"
   ],
   "a": 3,
@@ -69,10 +69,10 @@
   "diff": "Medium",
   "q": "A new procurement coordinator wants to join the professional association for coordinators — for education, networking, and practice resources. Which organization is NATCO?",
   "opts": [
-   "The federal agency that funds the OPTN through an HRSA contract",
-   "The organization that accredits OPOs and sets their standards",
+   "The National Association of Transplant Coordinators and Organizers, a federal advisory body for procurement practice",
+   "The North American Transplant Center Organization, an accrediting body for transplant programs and OPOs",
    "The North American Transplant Coordinators Organization",
-   "The company that operates the donor registry for the OPTN system"
+   "The National Alliance of Transplant Coordinators and OPOs, a registry operator for donor referrals"
   ],
   "a": 2,
   "why": "NATCO is the professional home for procurement and transplant coordinators and other clinicians — education, networking, and professional development. It is a member of the OPTN and a voice for the coordinator workforce, but it is not a regulator, an accreditor, or a funder.",
@@ -104,7 +104,7 @@
    "UNOS operates the OPTN under a single contract, and the OPTN Board is the UNOS Board, with UNOS holding the OPTN contract and setting OPTN policy for all centers",
    "The OPTN Board is a separately incorporated, independent board (INVEST), supported by AIR under an HRSA Board Support contract, with multiple vendors handling operations",
    "HRSA operates the OPTN directly with its own federal staff, holding the board support contract and the operations contracts itself, with no independent board",
-   "The OPTN was dissolved in 2024 and replaced by a new federal agency that now allocates organs and runs the national waiting list for transplant centers"
+   "The OPTN Board merged into HRSA in 2024, with federal staff setting allocation policy and vendors only maintaining the waiting list"
   ],
   "a": 1,
   "why": "The 2024 modernization (P.L. 118-14, the Securing the U.S. OPTN Act) ended the single-contract model. The OPTN Board of Directors is now a separately incorporated, independent board — the corporation INVEST (The Independent Network of Volunteers for Equitable and Safe Transplants, Inc.), designated by HRSA as the OPTN Board of Directors. HRSA awarded the OPTN Board Support contract to the American Institutes for Research (AIR) on August 29, 2024 (five-year contract), and multiple vendors handle OPTN operations under HRSA contracts (for example, GDIT for IT modernization, Arbor Research for patient safety). UNOS no longer operates the OPTN; it retains the matching-system/data work. \"UNOS operates the OPTN\" was true before P.L. 118-14 and is wrong for the current structure.",
@@ -134,7 +134,7 @@
   "q": "It is 2 a.m. on a Sunday. An ICU calls with a referral for a patient who has just been declared brain dead. The nurse asks whether anyone from the OPO is available at this hour. What does CMS require of your OPO regarding availability to hospitals?",
   "opts": [
    "Coverage around the clock, but only for hospitals holding a written donation agreement with the OPO",
-   "Availability during normal business hours, Monday through Friday, with no on-call or weekend coverage",
+   "Availability around the clock to screen referrals, with evaluation beginning only after brain death is declared",
    "Sufficient coverage, directly or by contract, to screen referrals and evaluate potential donors promptly",
    "Availability around the clock to screen referrals, with donor evaluation deferred to the next business day"
   ],
@@ -184,7 +184,7 @@
    "Contact the family first and obtain authorization before calling the OPO",
    "Notify the designated OPO in a timely manner when the referral trigger is met",
    "Wait until brain death is declared before notifying the OPO",
-   "Notify the transplant center that performed the patient’s last surgery"
+   "Notify the hospital ethics committee first, and contact the OPO after it reviews the case"
   ],
   "a": 1,
   "why": "The hospital Conditions of Participation require hospitals to notify the designated OPO in a timely manner of individuals whose death is imminent or who have died, and to cooperate with the OPO. Timely referral is the point — late notification loses donors.",
@@ -214,9 +214,9 @@
   "q": "A registered organ donor dies. The family objects to donation. What governs?",
   "opts": [
    "The donor’s documented gift stands — a registered gift is legally binding and the family cannot revoke it",
-   "The hospital’s ethics committee decides by majority vote, weighing the family’s objection against the registry entry",
+   "The ethics committee can set the gift aside if honoring it would cause the family severe distress",
    "The family’s objection — the family has the final say, even over a documented gift",
-   "The OPO director decides, based on which organs the transplant centers need most urgently"
+   "The OPO may honor the family’s objection to preserve trust, documenting the registry entry as declined"
   ],
   "a": 0,
   "why": "Under the UAGA, a first-person authorization — a donor registry entry, a driver's license designation, or another documented gift — is legally binding. The family cannot revoke it. The coordinator's job is to explain that to the family with care and respect, not to ask them to re-decide it.",
@@ -232,7 +232,7 @@
    "A model state law defining death as irreversible cessation of circulatory and respiratory functions, or of all functions of the entire brain, including the brain stem",
    "A federal definition of brain death that applies in all states without adoption, with federal officials determining death under a single national standard in all hospitals",
    "A hospital protocol for the apnea test, including prerequisites, carbon dioxide targets, and how to interpret absent respiratory effort",
-   "A rule allowing organs to be recovered before death is declared, when the family consents and the patient is imminently dying"
+   "A model state law defining death only by irreversible cessation of circulatory and respiratory functions, leaving brain death to hospital policy"
   ],
   "a": 0,
   "why": "The UDDA is a model act that states adopt into their own law. It gives two ways a person may be determined dead — circulatory/respiratory criteria, or whole-brain criteria — and both must be irreversible. It does not itself declare anyone dead; physicians apply it under state law and accepted medical standards.",
@@ -247,7 +247,7 @@
   "opts": [
    "The OPO must wait 24 hours after the declaration of death before recovering organs",
    "Donors must be declared dead by two physicians before the OPO is notified of the death",
-   "Organs may be recovered from living donors with court approval and a second medical opinion",
+   "Organs may be recovered only from brain-dead donors, so donation after circulatory death is not permitted",
    "Organs may be recovered only after the donor has been declared dead, by accepted medical standards"
   ],
   "a": 3,
@@ -261,10 +261,10 @@
   "diff": "Hard",
   "q": "A 19-year-old is declared brain dead. There is no donor registry entry and no advance directive. Who is authorized to make the donation decision under the UAGA priority order?",
   "opts": [
-   "Anyone present in the hospital at the time — first come, first served — so any visitor, friend, or distant relative at the bedside could authorize donation",
+   "The closest relative physically present, regardless of relationship class, so the family member at the bedside can authorize donation",
    "The person highest in the UAGA priority order — agent under a health care power of attorney first, then spouse, adult child, parent, adult sibling, and so on",
-   "The OPO coordinator, who decides based on medical suitability and which organs the centers need, documenting the decision afterwards",
-   "The attending physician, who declares death and cares for the patient and therefore decides about donation, with the ethics committee"
+   "The OPO coordinator, who obtains authorization from the family and documents which class the authorizing person belongs to",
+   "The attending physician, who identifies the legal next of kin and confirms that person’s authority before the coordinator approaches"
   ],
   "a": 1,
   "why": "When there is no first-person authorization, the UAGA sets a priority order of persons authorized to make an anatomical gift on the decedent's behalf. The coordinator works down that hierarchy and documents who authorized and their relationship. Medical suitability never decides authorization, and the attending physician does not authorize donation. The UAGA §9(a) order has 10 classes: (1) agent of the decedent under a health care power of attorney, (2) spouse, (3) adult children, (4) parents, (5) adult siblings, (6) adult grandchildren, (7) grandparents, (8) an adult who exhibited special care and concern, (9) guardians of the person at the time of death, (10) any other person having authority to dispose of the body. \"Spouse first\" is only the shorthand when no agent exists.",
@@ -296,7 +296,7 @@
    "Yes — donor information is shared with transplant centers for allocation, limited to what is needed to evaluate offers",
    "No — donor information stays in the hospital until the family authorizes donation",
    "Yes — the coordinator may share the full medical record with the transplant center, since the center needs the complete picture",
-   "No — information may be shared after the organs are recovered and the case is closed"
+   "No — only de-identified donor information may be shared before authorization, with identified records released after recovery"
   ],
   "a": 0,
   "why": "Allocation cannot happen without information. OPTN policy requires the OPO to transmit the donor information transplant centers need to evaluate offers — ABO, serologies, labs, hemodynamics, and the rest — and the OPO shares the minimum necessary for that purpose. \"No information ever leaves the hospital\" would make allocation impossible.",
@@ -325,7 +325,7 @@
   "diff": "Hard",
   "q": "Two patients are referred the same night. Patient A has been declared brain dead per hospital policy, but the family has not yet been approached about donation. Patient B is in a deep coma with brainstem reflexes still present, and the family is eager to donate. Which patient meets the definition of an eligible death, and why?",
   "opts": [
-   "Patient B — a deep coma with intact brainstem reflexes still counts as brain death",
+   "Patient B — a deep coma with a non-survivable injury counts as an eligible death before brain death is declared",
    "Patient A — once the family has been approached and agrees to donation",
    "Patient A — brain death has been declared, with no absolute exclusion documented",
    "Neither — eligibility also requires the family to have been approached first"
@@ -357,9 +357,9 @@
   "diff": "Hard",
   "q": "A hospital calls the OPO six hours after a patient first met imminent-death criteria. The patient is now hypotensive and oliguric, and the kidneys are showing signs of injury. The family has not yet been approached about donation. What is the consequence of the late referral, and what should the coordinator do?",
   "opts": [
-   "Continue as usual — referral timing does not change what the coordinator does next",
+   "Evaluate the patient at the usual pace and document the delay, since referral timing affects documentation more than organ quality",
    "Evaluate the patient now, but hold off documenting the delay until the family decides",
-   "Decline the referral — a six-hour delay means the organs are no longer recoverable",
+   "Decline the kidneys only — a six-hour delay with hypotension and oliguria means renal recovery is no longer worthwhile",
    "Respond urgently, evaluate the patient, and document the delay for follow-up"
   ],
   "a": 3,
@@ -389,10 +389,10 @@
   "diff": "Hard",
   "q": "A coordinator is administering the UDRAI to a donor's brother. To \"soften\" a question about injection drug use, the coordinator rewords it as, \"He never really got into anything too serious, right?\" The brother answers, \"Right.\" What is the problem?",
   "opts": [
-   "There is no problem — softening the wording helps the brother answer honestly",
-   "The coordinator violated HIPAA by discussing the donor’s drug history with his brother",
+   "The wording is leading, but it is acceptable if the coordinator documents the brother’s answer exactly as given",
+   "The coordinator asked the brother instead of the legal next of kin, so the history must be retaken from the authorized person",
    "The reworded question is leading and does not actually ask about the donor's drug history",
-   "The interview is invalid and must be repeated by a physician, not a coordinator"
+   "The interview must be repeated with the question paraphrased in neutral language, rather than read as written"
   ],
   "a": 2,
   "why": "The coordinator replaced a specific, standardized question with a leading one that invites agreement. \"Never really got into anything too serious\" is not the UDRAI question about injection drug use, and a \"right\" in response tells the coordinator nothing about the donor's actual history. The interview must be re-administered as written, and the coordinator's approach needs coaching.",
@@ -408,7 +408,7 @@
    "Rule out — a history of intravenous drug use with a fatal overdose excludes donation",
    "Record the overdose as the cause of death; the social history adds nothing to the evaluation",
    "Document the history fully, including treatment and timing, and present it for suitability review",
-   "Ask the family about alcohol use, since the methadone program already documents the drug history"
+   "Defer the social history until infectious disease testing returns, since negative results would make the drug history less relevant"
   ],
   "a": 2,
   "why": "Social history is not a yes-or-no screen; it is a timeline. Use two years ago with sustained treatment since then is a different risk picture from active use last week, and the required infectious disease testing (including nucleic acid testing) is what closes the risk window. The coordinator's job is to gather the full history accurately so the suitability review can weigh it — not to rule out on a single historical fact.",
@@ -421,9 +421,9 @@
   "diff": "Hard",
   "q": "A coordinator evaluating a potential donor reviews only the laboratory values, which are normal. The physical examination documents jaundice and a distended abdomen, and the history notes heavy alcohol use. What should the coordinator do next?",
   "opts": [
-   "Proceed to allocation on the strength of the normal labs alone, without reviewing the examination or history",
+   "Proceed to allocation while completing the history and examination review, since normal labs support making offers in parallel",
    "Rule out the donor — jaundice with a distended abdomen means the liver has failed and the other organs are unsuitable",
-   "Ask the family whether the jaundice matters, since they know the donor’s health and can judge suitability",
+   "Ask the family to quantify the alcohol use and judge whether the liver findings should limit which organs are offered",
    "Review history, examination, labs, and imaging, and present the complete evaluation for suitability review"
   ],
   "a": 3,
@@ -438,8 +438,8 @@
   "q": "A 26-year-old woman is brain dead after a motor vehicle collision. Her social history reveals a recent period of incarceration and a new tattoo obtained three weeks ago. What is the coordinator's next step?",
   "opts": [
    "Rule out — a tattoo three weeks ago and recent incarceration make the donor unsuitable for any organ",
-   "Proceed to allocation without additional testing — the donor is young, and trauma deaths rarely carry infection risk",
-   "Document the incarceration but not the tattoo, since a tattoo is cosmetic and does not affect suitability",
+   "Proceed with routine testing only — a young trauma donor with these findings does not need nucleic acid testing before offers",
+   "Document the tattoo but not the incarceration, since incarceration history is social information that does not affect suitability",
    "Document the history, ensure required testing including nucleic acid testing is done, and let results and suitability review decide"
   ],
   "a": 3,
@@ -453,10 +453,10 @@
   "diff": "Hard",
   "q": "A deceased donor's infectious disease results are back. The antibody and antigen results are all negative, but part of the required testing panel has no results in the chart. Which required testing is still outstanding for this donor?",
   "opts": [
-   "None — negative antibody results complete the required panel, so no further testing is needed",
+   "Nucleic acid testing for HIV and hepatitis C only, since hepatitis B is covered by the negative antigen result",
    "Nucleic acid testing for HIV, hepatitis B, and hepatitis C, plus cytomegalovirus and Epstein-Barr virus testing",
    "A complete blood count and basic metabolic panel are still required to confirm organ function before offers",
-   "Nothing further — any additional testing is at each transplant center’s discretion, not required by policy"
+   "Cytomegalovirus and Epstein-Barr virus testing only, since negative antibody results cover HIV and hepatitis"
   ],
   "a": 1,
   "why": "OPTN policy requires a defined panel of infectious disease testing for every deceased donor: HIV antibody + NAT, hepatitis B surface antigen + total anti-HBc + NAT, hepatitis C antibody + NAT, syphilis, cytomegalovirus, and Epstein-Barr virus. Antibody tests alone can miss recent infections, which is why NAT is required — and CMV and EBV are part of the panel, not optional extras. The panel is not complete until every element is resulted, and the full panel is part of the donor record that transplant centers use to evaluate every offer.",
@@ -469,10 +469,10 @@
   "diff": "Hard",
   "q": "A potential donor's testing returns positive for hepatitis C by nucleic acid testing. What happens next?",
   "opts": [
-   "Discard all organs and close the case — a positive hepatitis C nucleic acid test means no organ can be used",
+   "Offer organs only to candidates already infected with hepatitis C, since uninfected candidates cannot consent to the risk",
    "Document the result, inform the centers, and offer organs to centers whose candidates consent to a hepatitis C–positive organ",
    "Repeat the test and hold offers until a second result confirms the first, since a single positive may be a laboratory error",
-   "Offer the liver, since hepatitis C affects the liver and the other organs are therefore unsuitable for transplant"
+   "Offer the non-liver organs, since hepatitis C affects the liver and the other organs carry no transmission risk"
   ],
   "a": 1,
   "why": "A positive hepatitis C nucleic acid test does not end the case. Hepatitis C–positive organs are transplanted with recipient consent and effective antiviral treatment available, and the decision depends on the organ, the candidate, and the center. The coordinator's job is accurate documentation and transparent communication — not a unilateral discard decision.",
@@ -485,9 +485,9 @@
   "diff": "Hard",
   "q": "A donor's blood type is reported as O, and a transplant center asks whether the kidneys can go to a blood type A candidate. What is the coordinator's responsibility regarding the donor's ABO type?",
   "opts": [
-   "Confirm the allocation with the center, since the coordinator assigns organs to candidates",
-   "Update the blood type in the record if the center reports a different result",
-   "Tell the center yes — O is the universal donor, so the A candidate can receive the kidney",
+   "Verify the ABO from one current sample plus a historical blood type in the chart, and report both results",
+   "Verify the ABO from two samples drawn at the same time, and report the verified result to the center",
+   "Confirm the ABO with the transplant center’s laboratory, which repeats the typing before accepting the offer",
    "Verify the ABO from two separate samples and report the verified result"
   ],
   "a": 3,
@@ -501,10 +501,10 @@
   "diff": "Hard",
   "q": "During the donor physical examination, the coordinator finds track marks on the donor's arms and a large, irregular pigmented lesion on the donor's back. The donor’s laboratory values are normal. What should the coordinator do?",
   "opts": [
-   "Note the findings mentally and move on — the examination is a formality once the labs are in",
+   "Record the pigmented lesion in detail and leave the track marks to the social history interview, where drug use is already covered",
    "Rule out the donor on the spot, since track marks and a suspicious lesion together exclude donation",
    "Record both findings in detail in the donor record and present them for suitability review",
-   "Record the track marks and leave the skin lesion for the recovery surgeon to assess"
+   "Photograph and measure the lesion for suitability review, and defer the track marks until infectious disease results return"
   ],
   "a": 2,
   "why": "The physical examination exists to find things the chart does not show. Track marks corroborate a drug-use history that affects infectious risk; an irregular pigmented lesion raises a malignancy question. Both findings belong in the donor record in detail, and both need suitability review — the coordinator documents and escalates, and the medical team weighs the risk.",
@@ -517,7 +517,7 @@
   "diff": "Hard",
   "q": "A coordinator is reviewing a donor chart. The labs are normal, but the bedside examination documents jaundice and a distended abdomen, and the history notes heavy alcohol use. The medical director asks why the examination findings must be recorded when the labs look fine. What is the best explanation?",
   "opts": [
-   "So the hospital can bill for the evaluation — the record supports the charge",
+   "Because transplant centers require a complete examination section before they will review offers, regardless of the findings",
    "To create a legal record, in case the evaluation is questioned later",
    "Because examination findings shape the suitability decision, and normal labs do not cancel them",
    "Findings are recorded when they rule the donor out; normal or minor findings need not be written down"
@@ -534,7 +534,7 @@
   "q": "A coordinator documents \"examination performed\" in the donor chart, but the record shows the donor's back and lower extremities were never examined. What is the problem?",
   "opts": [
    "An incomplete examination can miss findings that change suitability",
-   "No problem — once the chart states the examination was performed, it counts as complete",
+   "No problem if the limitation is documented — labs and imaging cover the areas the examination did not reach",
    "The recovery surgeon examines the donor, so the coordinator’s examination adds nothing",
    "The full examination matters for tissue donors; organ donors are assessed mainly by labs and imaging"
   ],
@@ -551,8 +551,8 @@
   "opts": [
    "Rule out — a history of prostate cancer, even treated, carries a recurrence risk that excludes donation",
    "Document the cancer history fully and present it for suitability review — remote treated cancer is evaluated case by case",
-   "Present the case without the cancer history, so the centers judge suitability on the current clinical picture",
-   "Proceed to allocation without documenting it — eight years disease-free means the history no longer affects suitability"
+   "Present the case first and disclose the cancer history once a center expresses interest, so the history does not bias initial review",
+   "Document the history but skip oncology records — eight years disease-free means the details no longer affect suitability"
   ],
   "a": 1,
   "why": "\"History of cancer\" is not one risk — it depends on the type, stage, treatment, and time since treatment. A remote, treated, low-risk cancer with clean surveillance is a different picture from recent or metastatic disease. The coordinator gathers the full history so the suitability review can weigh it; hiding it or ruling out on the word \"cancer\" both fail the evaluation.",
@@ -565,10 +565,10 @@
   "diff": "Hard",
   "q": "A 45-year-old woman is brain dead after an anoxic injury. Her history includes melanoma, stage pT2a, treated six years ago. Which statement correctly describes how this history should be evaluated?",
   "opts": [
-   "Melanoma treated six years ago is no longer a concern — the treatment resolved it",
+   "Melanoma treated six years ago carries low enough risk that it is handled as routine history in suitability review",
    "A skin examination with no new lesion visible removes the need for further melanoma workup",
    "Melanoma carries a high risk of occult metastasis and late recurrence, even years after treatment",
-   "Proceed to allocation — six years without recurrence means the melanoma no longer affects suitability"
+   "Proceed to allocation if dermatology review of the scar and skin examination shows no evidence of recurrence"
   ],
   "a": 2,
   "why": "Melanoma is different from most other skin cancers: it metastasizes widely, can recur years after treatment, and can be present without visible disease. A pT2a melanoma six years ago is not a remote, low-risk history — it is a serious suitability concern that the medical director must weigh, and it is commonly an exclusion for most organs.",
@@ -583,8 +583,8 @@
   "opts": [
    "Meningitis excludes all organs — an infected donor cannot be used, even when treated and stable",
    "Treated bacterial meningitis does not automatically exclude donation — disclose it and confirm antibiotic coverage",
-   "Stop the antibiotics first, so the infection clears before the organs are offered to the centers",
-   "Recover the corneas — meningitis rules out the solid organs but not the tissues, since the corneas are not affected"
+   "Continue antibiotics and delay offers until repeat cultures are negative, so centers are not asked to accept an infected donor",
+   "Offer the kidneys only — meningitis threatens organs with heavy blood flow, so other organs should not be offered"
   ],
   "a": 1,
   "why": "Treated bacterial meningitis is a known, evaluated scenario: the infection is being treated, the donor is stable, and the organs can be offered with full disclosure so the transplant center can weigh the risk and continue antibiotics in the recipient. What matters is whether the infection is controlled and disclosed — not the name of the infection alone.",
@@ -597,7 +597,7 @@
   "diff": "Hard",
   "q": "A potential donor is febrile, hypotensive on two vasopressors, with a lactate of 6 mmol/L, blood cultures pending, and no clear source of infection. What is the coordinator's next step?",
   "opts": [
-   "Proceed to allocation — the laboratory values look acceptable, and the fever and pending cultures can be disclosed to centers as they decide",
+   "Notify the centers of the fever and pending cultures and proceed with offers, letting each center weigh the infection risk",
    "Escalate urgently to the medical director and administrator on call, document the clinical picture, and hold allocation pending medical review",
    "Rule out the donor and close the case — an uncontrolled infection means no organ can be offered, so documentation can wait",
    "Start broad-spectrum antibiotics and proceed — once antibiotics are running, the infection is covered and offers can go out"
@@ -616,7 +616,7 @@
    "Document the history, including the treatment course, and consult the medical director",
    "Rule out — a positive tuberculosis skin test means the donor carries tuberculosis and cannot donate",
    "Note it and move on — treated latent tuberculosis is not transmissible and needs no further action",
-   "Order a chest radiograph and decide on suitability once the film is back"
+   "Request sputum testing for active tuberculosis and hold suitability review until the result returns"
   ],
   "a": 0,
   "why": "Latent tuberculosis that was treated is not active tuberculosis. The distinction matters: active tuberculosis is a serious transmissible risk, while treated latent infection is evaluated with the full history, current imaging, and medical director review. Ignoring the history skips the evaluation; ruling out on the words \"tuberculosis\" skips the distinction.",
@@ -631,8 +631,8 @@
   "opts": [
    "Honor the documented refusal — a donor’s refusal is legally binding and the family cannot override it",
    "Honor the family’s request — the family at the bedside takes priority after death",
-   "Ask the hospital ethics committee to decide between the advance directive and the family’s request",
-   "Proceed with donation of the organs the family specifically requests, since the family is present and the directive is old"
+   "Ask the ethics committee whether the refusal covers all organs or only the organs the family is requesting",
+   "Honor the refusal for organs not specifically requested, and proceed with the organs the family asks to donate"
   ],
   "a": 0,
   "why": "Under the UAGA, a person's documented decision about donation stands — whether it is a gift or a refusal. A refusal recorded in an advance directive is legally binding, and the family cannot override it, just as they cannot override a signed donor designation. The coordinator's job is to explain this to the family with compassion and support them, and not proceed with donation.",
@@ -645,7 +645,7 @@
   "diff": "Hard",
   "q": "A coordinator is reviewing a brain death examination. The chart documents coma with no response to pain, and absent pupillary, corneal, gag, and cough reflexes. The apnea test was started but stopped early when the patient's oxygen saturation fell, before the carbon dioxide target was reached. The attending asks the coordinator to proceed with the declaration of death by neurologic criteria. What is missing?",
   "opts": [
-   "Nothing — coma and absent brainstem reflexes are sufficient to declare death",
+   "Nothing further if the cause of injury is known — coma and absent brainstem reflexes can substitute for a completed apnea test",
    "A valid apnea test — the interrupted test does not count as the third component",
    "An electroencephalogram showing no activity, to confirm the examination",
    "A second independent examination confirming a Glasgow Coma Scale score of 3"
@@ -663,8 +663,8 @@
   "opts": [
    "Follow the current consensus guideline as the clinical standard and raise the conflict with the attending and medical director",
    "Order the EEG as the attending requested — the hospital’s own protocol governs its practice",
-   "Declare brain death on the examination alone, since the clinical examination is already documented and complete",
-   "Tell the family the guidelines are the law, so they replace state law and the hospital protocol does not apply in this case"
+   "Use the EEG only if the attending documents a hospital-protocol exception, and proceed with the declaration either way",
+   "Escalate to hospital administration to override the attending, since the guideline supersedes hospital protocol"
   ],
   "a": 0,
   "why": "The AAN guidelines (2023 consensus guideline) are the accepted clinical standard for determining brain death. They define the prerequisites, the components of the clinical examination, and the circumstances in which ancillary testing is appropriate — and under the 2023 guideline EEG is no longer an accepted ancillary test. They are clinical standards applied under state law (the UDDA) — they do not replace the law, and a hospital protocol that conflicts with the current standard does not override it. The coordinator follows the current standard and raises the conflict with the attending and the medical director.",
@@ -680,7 +680,7 @@
    "12 hours — the 2023 guideline sets one interval for all children, regardless of age",
    "6 hours — a shorter interval is allowed when the first examination is conclusive and the cause is known",
    "24 hours — the 2011 interval for young children still applies to a 2-year-old",
-   "No second examination is required — one conclusive examination is enough to declare death"
+   "No fixed interval — the second examination can follow ancillary testing whenever the team is ready"
   ],
   "a": 0,
   "why": "Under the 2023 AAN/AAP/CNS/SCCM consensus guideline, children require two independent clinical examinations separated by a minimum observation period of 12 hours — and the 12-hour interval now applies to all children, independent of age. The 24-hour interval for term newborns to 30 days was the 2011 rule and was removed in 2023.",
@@ -710,9 +710,9 @@
   "q": "A patient appears brain dead, but the core temperature is 34°C and the patient received a large dose of sedative four hours ago. What should happen before the brain death examination?",
   "opts": [
    "Correct the confounders first — rewarm and allow the sedative to clear before examining",
-   "Proceed — temperature and sedation do not affect the brainstem reflexes being tested",
-   "Skip the clinical examination and go straight to ancillary testing, which is not affected by sedation",
-   "Declare brain death on the CT scan alone, since imaging shows the extent of the injury"
+   "Rewarm the patient first, then examine while the sedative clears, repeating any reflexes that sedation may have suppressed",
+   "Proceed to ancillary blood-flow testing now, since it can support the determination while confounders are corrected",
+   "Examine now and document the confounders, then repeat the examination once temperature and sedation have cleared"
   ],
   "a": 0,
   "why": "Hypothermia and sedatives both suppress brainstem reflexes and respiratory drive — the very things the examination tests. An examination performed under those conditions cannot distinguish brain death from drug effect or cold. The prerequisites exist precisely to prevent a false determination, so the team corrects temperature, clears sedatives, and stabilizes blood pressure before examining.",
@@ -725,8 +725,8 @@
   "diff": "Hard",
   "q": "A patient has severe facial trauma. The brainstem reflex examination cannot be completed because the eyes and face cannot be assessed. What is the next step?",
   "opts": [
-   "Declare brain death anyway — the facial trauma explains why the reflexes cannot be tested",
-   "Ask the family to decide whether the patient is brain dead, since they know the patient’s wishes",
+   "Declare brain death if the remaining testable reflexes are absent and the apnea test supports the determination",
+   "Obtain family agreement to ancillary testing, since the incomplete examination makes the determination a family decision",
    "Wait 48 hours and repeat the same examination, in case the swelling subsides enough to test the reflexes",
    "Use ancillary testing, such as a cerebral blood flow study, to support the determination"
   ],
@@ -743,7 +743,7 @@
   "opts": [
    "Yes — the prerequisites are close enough, and delaying the test to chase perfect numbers risks losing the donor",
    "No — correct the confounders first: rewarm to 36°C or higher, stabilize blood pressure, and wait out the sedative effect",
-   "Yes — skip the prerequisites and confirm brain death with an electroencephalogram, which can establish brain death without an apnea test",
+   "Delay only for rewarming — the blood pressure and recent fentanyl are acceptable if the apnea test is closely monitored",
    "No — the apnea test cannot be done while the patient is on a vasopressor, so wait until norepinephrine is stopped"
   ],
   "a": 1,
@@ -757,10 +757,10 @@
   "diff": "Hard",
   "q": "The team is preparing the apnea test. The patient's PaCO2 is 52 mmHg, pH is 7.28, and systolic blood pressure is 88 mmHg. What should the coordinator expect the team to do?",
   "opts": [
-   "Proceed — the numbers are close enough to the targets to test",
+   "Correct the blood pressure first, then proceed — the elevated carbon dioxide makes the apnea test easier to interpret",
    "Delay the apnea test until the carbon dioxide, pH, and blood pressure are corrected",
    "Perform the apnea test with a shorter observation time, since the carbon dioxide is already high",
-   "Skip the apnea test and declare brain death on the reflex examination alone"
+   "Correct the carbon dioxide and pH first, then proceed even if systolic pressure remains in the high 80s"
   ],
   "a": 1,
   "why": "The apnea test requires a normal starting PCO2 (35–45 mmHg), a normal pH (7.35–7.45), and stable blood pressure. This patient is already hypercapnic and acidotic with low blood pressure — the test's starting conditions are wrong, so any result would be uninterpretable, and disconnecting the ventilator in a hypotensive patient is unsafe. The team corrects the physiology first, then tests.",
@@ -773,10 +773,10 @@
   "diff": "Hard",
   "q": "A patient is unresponsive after a severe brain injury. The examination shows no pupillary response and no corneal reflex, but the patient coughs when suctioned and breathes over the ventilator. The family asks whether this is brain death or a coma. Which statement correctly distinguishes brain death from a coma or a persistent vegetative state?",
   "opts": [
-   "It does not — they are the same thing, and both mean the whole brain has stopped working",
-   "Brain death is temporary and coma is permanent, so a brain-dead patient may recover",
+   "Coma and persistent vegetative state also involve irreversible loss of the entire brain, but the declaration process differs",
+   "Brain death is loss of cortical function with brainstem reflexes preserved, while coma involves the whole brain",
    "Brain death is the irreversible loss of all functions of the entire brain, including the brainstem",
-   "Brain death affects the cortex — the brainstem keeps working, which is why the patient breathes"
+   "Brain death affects the cortex first — the brainstem keeps working, which is why some patients breathe"
   ],
   "a": 2,
   "why": "The distinction is the whole brain, including the brainstem. A patient in a coma or vegetative state retains some brain function — brainstem reflexes, sleep-wake cycles, breathing. This patient still coughs and breathes over the ventilator, so brainstem function remains and this is not brain death. A brain-dead patient has lost all of it, irreversibly. That is why brain death is death, and coma is not.",
@@ -805,10 +805,10 @@
   "diff": "Hard",
   "q": "A family has authorized donation after circulatory death (DCD). Life-sustaining treatment is withdrawn in the operating room. The patient dies 35 minutes later, and death is declared after the required hands-off observation period. What happens next?",
   "opts": [
-   "The organs are discarded — 35 minutes of warm ischemia is too long for recovery",
+   "Recover the kidneys only — 35 minutes of warm ischemia is too long for the other organs to be usable",
    "The team asks the family to confirm the authorization again before recovery begins",
    "Recovery proceeds — death has been declared and the authorization already covers it",
-   "The patient is returned to the intensive care unit, since 35 minutes suggests the withdrawal did not go as planned"
+   "Delay recovery for a repeat neurologic examination, since death after withdrawal must be confirmed twice"
   ],
   "a": 2,
   "why": "The DCD sequence is: authorization, withdrawal of support, death, declaration after the hands-off period, then recovery. Once death is declared, recovery proceeds — the authorization was already given and does not need to be repeated. Thirty-five minutes within the protocol window is a successful DCD course.",
@@ -824,7 +824,7 @@
    "Stop the process and return the patient to the ICU for end-of-life care",
    "Keep the patient in the operating room for another hour — the timeframe is a guide, and death may still follow",
    "Return the patient to the ICU but keep the allocation active, in case death follows soon after",
-   "Ask the attending to declare brain death, since the injury is non-survivable and the patient will not recover"
+   "Extend the timeframe if the family requests more time, since the protocol window can be adjusted at the bedside"
   ],
   "a": 0,
   "why": "The DCD protocol timeframe exists because warm ischemia time — the time organs go without blood flow after support is withdrawn — determines whether the organs remain transplantable. Once the timeframe expires, the organs are no longer suitable, and continuing to wait only prolongs the family's vigil. The patient returns to the ICU for comfort care, and the coordinator supports the family through a donation that could not happen.",
@@ -838,8 +838,8 @@
   "q": "What is the key difference between a brain-dead donor and a donation after circulatory death (DCD) donor?",
   "opts": [
    "Neurologic criteria for brain-dead donors; circulatory and respiratory criteria for DCD donors",
-   "No difference — both are brain dead and are declared dead by the same criteria",
-   "Tissue donation for DCD donors, because withdrawal damages the organs",
+   "Brain-dead donors are declared by neurologic criteria; DCD donors are declared by the same criteria after withdrawal",
+   "DCD donors are declared by circulatory criteria, so only tissues and kidneys can be recovered from them",
    "Neurologic criteria for DCD donors once the brain injury is confirmed non-survivable"
   ],
   "a": 0,
@@ -854,9 +854,9 @@
   "q": "A 40-year-old man dies without a donor registry entry. His wife and his mother both want to decide about donation, and they disagree. Who has priority under the UAGA hierarchy?",
   "opts": [
    "The mother — parents outrank spouses under the UAGA hierarchy, so the mother decides",
-   "Whoever arrived at the hospital first — the person present at the bedside decides, regardless of relationship",
+   "The wife and mother hold equal priority, so donation requires agreement between them before proceeding",
    "The spouse — the wife outranks the mother under the UAGA priority order, where the spouse is class 2 and a parent is class 4",
-   "The OPO coordinator decides, weighing medical suitability against which family member feels most strongly"
+   "Ask the hospital ethics committee to break the tie, weighing each family member’s relationship to the decedent"
   ],
   "a": 2,
   "why": "The UAGA sets a priority order for who may authorize an anatomical gift when there is no first-person authorization: the agent under a health care power of attorney is class 1, then spouse (class 2), adult child, parent, adult sibling, and so on down the hierarchy (10 classes). The wife outranks the mother, regardless of who arrived first or who feels more strongly. The coordinator's job is to explain the hierarchy with care and work with the person the law names.",
@@ -872,7 +872,7 @@
    "Accept the authorization from the child who said yes — one yes from the class is enough to proceed",
    "Accept the objection — one objection from the class blocks the gift",
    "Donation generally cannot proceed — two children split one-to-one, with no majority in the class",
-   "Ask the hospital ethics committee to vote on whether donation should proceed"
+   "Look to the next class in the priority order to break the tie between the two children"
   ],
   "a": 2,
   "why": "The UAGA gives the adult children equal standing in the same priority class, and UAGA (2006) §9(b) supplies the tie-breaker: a gift may be made by a member of the class unless an objection by another member is known — and if an objection is known, the gift may be made only by a majority of the members of the class who are reasonably available. Two children split one-to-one have no majority, so this authorization cannot proceed. But the rule is majority, not unanimity: if three children split two-to-one, the majority could authorize. The coordinator documents exactly who said what, escalates to the administrator on call, and follows OPO policy and state law.",
@@ -885,8 +885,8 @@
   "diff": "Hard",
   "q": "A 28-year-old man dies from a gunshot wound. The medical examiner has jurisdiction over the case. What is the coordinator's role?",
   "opts": [
-   "Proceed with recovery without notifying the medical examiner, and let the investigation follow the recovery",
-   "Ask the family to overrule the medical examiner, since their authorization for donation takes precedence over the investigation",
+   "Notify the medical examiner after authorization is obtained, and proceed unless that office objects before recovery",
+   "Proceed once the family authorizes and hospital administration releases the case, notifying the medical examiner afterward",
    "Notify the medical examiner or coroner, obtain release, document restrictions, and coordinate recovery within them",
    "Decline the case and notify the family, because medical examiner jurisdiction prevents donation"
   ],
@@ -902,8 +902,8 @@
   "q": "A family asks that specific religious rituals be performed with the body before recovery, and that recovery not begin until the rituals are complete. What should the coordinator do?",
   "opts": [
    "Accommodate the rituals when they can be finished within one hour, so the recovery timeline is protected",
-   "Proceed with recovery first and perform the rituals afterward, so the organs are not delayed",
-   "Decline the donation, explaining that the rituals cannot fit the recovery timeline",
+   "Accommodate rituals that do not involve touching or moving the body, so recovery preparation is not delayed",
+   "Delay the decision until the recovery team assesses whether the rituals fit the timeline, then inform the family",
    "Respect the request and accommodate the rituals before recovery begins, with the recovery team notified"
   ],
   "a": 3,
@@ -918,9 +918,9 @@
   "q": "A potential donor's initial evaluation is complete and offers have already gone out. The ICU nurse then reports a new fever of 39.2°C and thick purulent sputum that was not present before. What should the coordinator do?",
   "opts": [
    "Update the evaluation with the new finding, notify the medical director and the centers holding offers, and reassess suitability",
-   "Continue with the offers as they stand — the evaluation is complete, and the new fever and sputum can be added at the next update",
+   "Notify the centers holding offers, but keep the offers unchanged until culture results confirm whether infection is present",
    "Cancel all offers and rule out the donor immediately, closing the case without further evaluation",
-   "Note it and wait for the next scheduled reassessment, leaving the centers to decide on the information they already have"
+   "Update the chart now and notify the centers at acceptance, when the new finding can be reviewed with the final evaluation"
   ],
   "a": 0,
   "why": "Evaluation is continuous, not a one-time event. A new fever with purulent sputum changes the infection picture, and the centers holding offers are deciding with information that is now out of date. The coordinator updates the record, tells the medical director, and tells the centers — so the suitability decision is made on current information, by the people who own that decision.",
@@ -952,7 +952,7 @@
    "Start norepinephrine first, then give fluid once the MAP is above 65 mmHg",
    "Give a bolus of balanced crystalloid and reassess volume status",
    "Give a 500 mL bolus of 5% albumin to expand volume faster than crystalloid",
-   "Start vasopressin first, since raising MAP now matters more than finding why it is low"
+   "Start vasopressin first to prevent diabetes insipidus, then reassess volume status"
   ],
   "a": 1,
   "why": "The picture is hypovolemia on top of vasodilation after loss of sympathetic tone: low CVP, tachycardia, low urine output, and cool extremities. Volume comes first — a balanced crystalloid bolus, then reassessment of MAP, CVP, urine output, and perfusion. Starting a pressor into an empty circulation squeezes a depleted tank and worsens organ perfusion. Vasopressin is for diabetes insipidus, not a substitute for finding and treating the cause of a low MAP.",
@@ -1141,9 +1141,9 @@
   "diff": "Hard",
   "q": "A donor's peak airway pressures are rising, plateau pressure is 34 cmH2O, oxygen saturation is falling, breath sounds are diminished on the right side, and the capnography waveform is dampened. What is the best FIRST step?",
   "opts": [
-   "Increase the tidal volume to overcome the resistance and force air past the obstruction",
+   "Give a bronchodilator and increase sedation, since bronchospasm and ventilator dyssynchrony raise pressures",
    "Increase PEEP to 12 cmH2O to recruit collapsed alveoli and improve saturation",
-   "Give a bronchodilator and a fluid bolus to treat bronchospasm and hypotension",
+   "Order a stat chest X-ray and blood gas before touching the airway, to localize the problem first",
    "Suction the airway and check endotracheal tube position, then reassess pressures"
   ],
   "a": 3,
@@ -1158,9 +1158,9 @@
   "q": "A brain-dead donor's oxygenation is borderline (PaO2 82 mmHg on FiO2 0.40) with PEEP 5 cmH2O. What is the purpose of positive end-expiratory pressure (PEEP) in a brain-dead donor, and what range is typically used?",
   "opts": [
    "To prevent alveolar collapse and improve oxygenation — typically 5–8 cmH2O, enough to hold alveoli open without impeding venous return",
-   "To prevent alveolar collapse and improve oxygenation — typically 10–12 cmH2O, enough to maximize recruitment of collapsed alveolar units",
-   "To prevent alveolar collapse and improve oxygenation — typically 3–5 cmH2O, enough to protect venous return and cardiac output fully",
-   "To prevent alveolar collapse and improve oxygenation — typically 8–10 cmH2O, enough to keep more alveoli open for longer periods"
+   "To prevent alveolar collapse and improve oxygenation — typically 10–12 cmH2O, enough to recruit collapsed units without impeding venous return",
+   "To prevent alveolar collapse and improve oxygenation — typically 3–5 cmH2O, enough to protect venous return while holding alveoli open",
+   "To prevent alveolar collapse and improve oxygenation — typically 8–10 cmH2O, enough to keep alveoli open without reducing cardiac output"
   ],
   "a": 0,
   "why": "PEEP holds alveoli open at the end of exhalation, preventing atelectasis and keeping more lung units participating in gas exchange, which improves oxygenation. The typical range in donors is 5–8 cmH2O. Too little PEEP allows repeated collapse and reopening injury; too much PEEP impedes venous return and can drop blood pressure.",
@@ -1205,10 +1205,10 @@
   "diff": "Hard",
   "q": "A brain-dead donor's kidneys have been offered, creatinine is 1.1 mg/dL and rising, and the team is choosing a resuscitation fluid. What is the concern with using hydroxyethyl starch (HES) for volume resuscitation in this organ donor?",
   "opts": [
-   "It increases intracranial pressure, worsening cerebral edema in the brain-dead donor",
-   "It expands volume effectively and remains first-line when crystalloids cannot maintain pressure",
+   "It interferes with blood typing and crossmatching, delaying transfusion if the donor bleeds",
+   "It is acceptable in limited volume when crystalloids cannot maintain pressure, with renal monitoring",
    "It causes acute kidney injury and coagulopathy, which threaten the kidneys and the graft",
-   "It lowers serum sodium by diluting the blood, which helps correct the hypernatremia donors develop"
+   "It produces an osmotic diuresis that worsens free-water loss and accelerates hypernatremia"
   ],
   "a": 2,
   "why": "Hydroxyethyl starch solutions are associated with acute kidney injury, coagulopathy, and worse outcomes in kidney transplantation. In a donor, protecting the kidneys is the priority, so starches are not used for resuscitation — balanced crystalloids are. This is one of the clearest \"do not use\" items in donor management.",
@@ -1222,7 +1222,7 @@
   "q": "A donor has received 6 liters of crystalloid. CVP is 13 mmHg, there are crackles on exam, PaO2/FiO2 is 210, urine output is 35 mL/hr, and MAP is 66 mmHg on low-dose vasopressin. What is the best next step?",
   "opts": [
    "Hold further fluids and reassess volume status with exam and imaging",
-   "Give another 2-liter fluid bolus to increase urine output and restore perfusion",
+   "Give a furosemide bolus now to remove fluid and improve the PaO2/FiO2 ratio",
    "Start norepinephrine to raise the MAP and restore organ perfusion",
    "Continue fluids at a slower rate to protect the kidneys while monitoring lung sounds"
   ],
@@ -1237,10 +1237,10 @@
   "diff": "Hard",
   "q": "Which approach best guides fluid resuscitation in a brain-dead donor?",
   "opts": [
-   "CVP, urine output trend, and daily weight, reassessed each shift to guide fluids",
+   "CVP, urine output trend, exam, and daily weight, reassessed each shift to guide fluids",
    "A combination of exam, echocardiography, urine output trend, MAP, and lactate",
-   "Serum sodium, serum osmolality, and urine osmolality, tracked hourly to guide fluids",
-   "Echocardiography and MAP alone, since filling and pressure show whether fluid helped"
+   "Serum sodium, serum osmolality, urine osmolality, and urine output, tracked hourly to guide fluids",
+   "Echocardiography, MAP, CVP, and central venous oxygen saturation, reassessed after each bolus"
   ],
   "a": 1,
   "why": "No single number captures volume status in a donor. CVP is a static pressure influenced by intrathoracic pressure, right-heart function, and PEEP, so it misleads on its own. The reliable approach combines the exam (edema, lung sounds), echocardiography (filling, contractility), urine output trend, MAP, and perfusion markers such as lactate clearance to judge whether fluids are helping or harming.",
@@ -1288,7 +1288,7 @@
    "Nephrogenic diabetes insipidus — start vasopressin, since the kidneys are not responding to ADH",
    "Central diabetes insipidus — start a vasopressin infusion to replace ADH",
    "Osmotic diuresis from hyperglycemia — start an insulin infusion to stop the glucose spill",
-   "Diabetes insipidus — start high-dose vasopressin to replace ADH and control the polyuria"
+   "Central diabetes insipidus — start desmopressin as first-line therapy to replace ADH"
   ],
   "a": 1,
   "why": "Massive polyuria with dilute urine (osmolality 150, specific gravity 1.003) against a high serum osmolality (325) and rising sodium (158) is central DI from loss of ADH. Treatment replaces what is missing — vasopressin — and replaces the free water being lost, using free water via NG/OG tube (½ NS, ¼ NS, and water are never given IV), while monitoring sodium so it falls gradually.",
@@ -1303,7 +1303,7 @@
   "opts": [
    "High sodium worsens liver outcomes, including primary nonfunction — target sodium below 155 mEq/L",
    "High sodium worsens kidney outcomes, including delayed graft function — target sodium below 155 mEq/L",
-   "High sodium improves liver perfusion by raising osmolality and drawing water into the vessels",
+   "High sodium worsens liver outcomes, including primary nonfunction — target sodium below 145 mEq/L",
    "Sodium needs correction once it exceeds 170 mEq/L, so a sodium of 162 needs no correction"
   ],
   "a": 0,
@@ -1317,7 +1317,7 @@
   "diff": "Hard",
   "q": "A donor's serum sodium is 168 mEq/L from diabetes insipidus. The liver has been offered and the team wants sodium below 155 mEq/L before recovery. How fast should the sodium be corrected?",
   "opts": [
-   "Give a large bolus of hypertonic saline to reset sodium quickly before recovery",
+   "Correct it at 2.0 mEq/L per hour with free water, since the liver offer makes speed the priority",
    "Correct it at 1.0 mEq/L per hour, since donors tolerate faster correction than living patients",
    "Gradually — about 0.5 mEq/L per hour, no more than 10–12 mEq/L in 24 hours",
    "Rapidly — drop it 25 mEq/L in 4 hours with aggressive free-water replacement"
@@ -1365,10 +1365,10 @@
   "diff": "Hard",
   "q": "A donor's potassium has risen from 4.2 to 6.1 mEq/L over 6 hours. Blood gas shows pH 7.22 and HCO3 16 mEq/L. Creatinine has risen from 1.0 to 2.3 mg/dL, urine output is 15 mL/hr, and the donor suffered extensive tissue injury in the event that caused the brain death. Temperature is 35.8°C. Which mechanisms explain the hyperkalemia, and why does it matter?",
   "opts": [
-   "Hypothermia alone — the donor's temperature of 35.8°C shifted potassium out of the cells",
-   "Tissue injury and renal failure, without acidosis — the pH of 7.22 is too mild to shift potassium",
+   "Tissue injury, metabolic acidosis, and hypothermia — it risks lethal arrhythmia",
+   "Tissue injury and renal failure, with respiratory acidosis — it risks lethal arrhythmia",
    "Tissue injury, metabolic acidosis, and renal failure — it risks lethal arrhythmia",
-   "Metabolic acidosis and renal failure, without tissue injury — the injury was too remote to release potassium"
+   "Metabolic acidosis, renal failure, and hypothermia — it risks lethal arrhythmia"
   ],
   "a": 2,
   "why": "Three mechanisms are acting together, and the labs show all three: the extensive tissue injury releases potassium from damaged cells; the acidosis (pH 7.22, HCO3 16) shifts potassium out of cells into the blood; and the rising creatinine with oliguria means the kidneys cannot excrete it. Together they can push potassium to lethal levels — peaked T waves, widened QRS, cardiac arrest — so it must be recognized and corrected before recovery. Mild hypothermia at 35.8°C does not cause a potassium of 6.1.",
@@ -1430,7 +1430,7 @@
   "q": "A donor received 8 units of packed red blood cells during resuscitation and is now hypotensive with ionized calcium 0.85 mmol/L (low) and a prolonged QT interval. What is the cause, and the best treatment?",
   "opts": [
    "Citrate overload causing metabolic alkalosis — give sodium bicarbonate to correct the pH",
-   "Calcium should be withheld, since giving calcium would worsen hypotension in this donor",
+   "Hypocalcemia from hypoalbuminemia after resuscitation — give albumin to restore bound calcium",
    "Citrate in blood products binds calcium, causing hypocalcemia — give calcium (gluconate or chloride)",
    "The donor needs more red blood cells — transfuse 4 more units to restore blood pressure and perfusion"
   ],
@@ -1447,7 +1447,7 @@
   "opts": [
    "Lactic acidosis from sepsis — give a sodium bicarbonate bolus to correct the low pH",
    "Respiratory acidosis from hypoventilation — increase the ventilator rate to blow off CO2",
-   "Hyperchloremic acidosis from saline — continue normal saline, since the chloride will dilute out over time",
+   "Hyperchloremic acidosis from saline — give furosemide to excrete the excess chloride load",
    "Hyperchloremic metabolic acidosis from large-volume normal saline — switch to a balanced crystalloid"
   ],
   "a": 3,
@@ -1462,7 +1462,7 @@
   "q": "A brain-dead donor's temperature is 34.5°C and falling. The INR has risen to 1.9, platelets are 120,000, and there is oozing from IV line sites. Heart rate is 48 with a widened QRS. Recovery is planned in 3 hours. Why does the temperature matter, and what should be done?",
   "opts": [
    "Hypothermia impairs coagulation and provokes arrhythmias — rewarm actively to 36–37.5°C with warmed fluids and blankets",
-   "Cooling preserves the organs, so allow the temperature to keep falling to protect the grafts from injury",
+   "Hypothermia impairs coagulation and provokes arrhythmias — rewarm passively with blankets alone to avoid vasodilation",
    "Hypothermia is expected after brain death and mainly slows metabolism, so focus on the INR and heart rate and recheck temperature later",
    "Give fresh frozen plasma now to correct the INR and stop the oozing, then rewarm gradually once bleeding is controlled"
   ],
@@ -1541,10 +1541,10 @@
   "diff": "Hard",
   "q": "A donor with major bleeding has received 6 units of packed red blood cells with no plasma or platelets. Now the INR is 2.4, platelets are 55,000/µL, ionized calcium is low, and temperature is 35.2°C. What is the best next step?",
   "opts": [
-   "Give vitamin K and calcium now, since the liver can rebuild factors while calcium corrects the citrate effect",
-   "Give FFP and platelets in balanced ratio with red cells, but hold calcium and rewarming until the INR improves",
+   "Give FFP and platelets in balanced ratio with red cells, plus calcium, and rewarm after recovery",
+   "Give FFP and platelets in balanced ratio with red cells, plus rewarming, and replace calcium after recovery",
    "Give FFP and platelets in balanced ratio with red cells, plus calcium and active rewarming",
-   "Give 6 more units of packed red blood cells with FFP, since volume replacement is the priority in major bleeding"
+   "Give FFP and platelets in balanced ratio with red cells, plus calcium, and keep the donor cool to protect organs"
   ],
   "a": 2,
   "why": "Red cells alone dilute clotting factors and platelets — this is dilutional coagulopathy, and it is why balanced resuscitation replaces what is actually being lost: red cells, plasma, and platelets together in a balanced 1:1:1 ratio (1 unit of packed red cells : 1 unit of plasma : 1 unit of platelets). The low calcium (from citrate) and hypothermia are also driving the coagulopathy and must be corrected at the same time, because clotting factors do not work well when the donor is cold and calcium-depleted.",
@@ -1557,9 +1557,9 @@
   "diff": "Medium",
   "q": "Why should blood products in organ donors be given only to reach a defined target, rather than liberally?",
   "opts": [
-   "Transfusion improves graft outcomes, so blood products should be given freely to bring values back to normal",
-   "Transfusion reactions occur during the infusion, so a unit that runs without a reaction proves the transfusion is safe",
-   "A negative crossmatch rules out immune-mediated reactions, so products can be given freely once the crossmatch is clear",
+   "Blood products are a scarce resource, so they should be reserved for recipients rather than used in donors",
+   "Transfusion raises donor sodium and potassium, so products should be limited to protect graft function",
+   "Transfusion dilutes donor blood samples, so products should be limited to preserve infectious-disease testing",
    "Transfusion risks TRALI, volume overload, and immunomodulation — use products to reach a target, then stop"
   ],
   "a": 3,
@@ -1590,7 +1590,7 @@
   "q": "Why is thyroid hormone (T4) given to brain-dead organ donors?",
   "opts": [
    "It replaces the antidiuretic hormone lost after brain death, controlling urine output",
-   "It prevents infection by supporting immune function after brain death",
+   "It replaces the cortisol lost after brain death, supporting vascular tone and blood pressure",
    "It restores thyroid hormone lost after brain death and improves myocardial function",
    "It lowers blood pressure by reducing vascular tone and cardiac afterload, protecting the heart"
   ],
@@ -1607,7 +1607,7 @@
   "opts": [
    "A single oral dose, absorbed through the gut once the donor is stabilized",
    "A single intramuscular injection into the deltoid, repeated every 6 hours",
-   "A last resort, started only after the heart has been declined by all centers",
+   "A continuous IV infusion without a loading bolus, titrated slowly over 24 hours",
    "An IV bolus followed by a continuous IV infusion to load quickly and maintain levels"
   ],
   "a": 3,
@@ -1671,7 +1671,7 @@
   "opts": [
    "Meeting more goals increases the number of organs transplanted per donor, but does not change how well they function afterward",
    "Meeting goals matters mainly for the heart, with little effect on whether other organs can be used",
-   "Aggressive management to meet goals risks harming organs, so the safest course is minimal intervention",
+   "Meeting goals is mainly a documentation and quality-reporting exercise, with little effect on organ yield",
    "Donors who meet more goals yield more organs transplanted per donor, and those organs function better"
   ],
   "a": 3,
@@ -1701,7 +1701,7 @@
   "diff": "Medium",
   "q": "What is the donor management goal range for core temperature?",
   "opts": [
-   "38–39°C — a febrile range that raises metabolic demand and oxygen consumption",
+   "37.5–38.5°C — a mildly elevated range that improves enzyme function and clotting",
    "No scored range — temperature is not a donor management goal, so warming can wait",
    "36–37.5°C — normothermia that protects clotting and cardiac rhythm",
    "32–34°C — the therapeutic hypothermia range that protects organs from injury"
@@ -1733,10 +1733,10 @@
   "diff": "Medium",
   "q": "What infection screening is required during donor evaluation?",
   "opts": [
-   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), NAT for HIV/HBV/HCV, West Nile NAT, chest X-ray, and a full physical exam",
+   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, Strongyloides serology, chest X-ray, and exam",
    "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, West Nile NAT, chest X-ray, and exam",
-   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, chest X-ray, and a full physical exam",
-   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, West Nile NAT, and chest X-ray, without a full physical exam"
+   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, CMV NAT, chest X-ray, and a full physical exam",
+   "Cultures (blood, urine, respiratory), serologies (HIV, HBV, HCV, CMV, EBV, syphilis), Toxoplasma IgG, NAT for HIV/HBV/HCV, West Nile NAT, and a full physical exam"
   ],
   "a": 1,
   "why": "Donor infection screening is comprehensive: cultures from blood, urine, and respiratory sources identify active bacterial infection; serologies detect transmissible viral infections; OPTN Policy 2.10 also requires Toxoplasma IgG and NAT for HIV, hepatitis B, and hepatitis C, plus seasonal West Nile virus NAT and blood and urine cultures. Chest X-ray and examination look for pneumonia and other sources. Transplant centers need all of it to judge risk for their recipient, and missing a screen means a transmissible infection can reach an immunosuppressed recipient.",
@@ -1765,8 +1765,8 @@
   "diff": "Hard",
   "q": "A donor has uncontrolled sepsis with hemodynamic instability despite broad-spectrum antibiotics, source control attempts, and full resuscitation. What is the correct determination?",
   "opts": [
-   "Use the liver, since the liver filters bacteria and tolerates infection better than other organs",
-   "Wait for the family to decide suitability, since they know the donor's wishes best",
+   "Recover the kidneys only, since renal grafts tolerate bloodstream infection better than other organs",
+   "Delay recovery 24 hours on broader antibiotics and reassess, since source control may still succeed",
    "Rule out — uncontrolled sepsis makes the organs unsuitable, and the decision is documented",
    "Proceed with recovery, since the organs are urgently needed and the recipient can be treated with antibiotics after transplant"
   ],
@@ -1782,8 +1782,8 @@
   "q": "A donor has pneumococcal meningitis, has received appropriate antibiotics for 48 hours, is improving, and has no other infection. What is the best approach?",
   "opts": [
    "Rule out the donor — meningitis involves the central nervous system, so the risk is too high regardless of treatment",
-   "Stop the antibiotics now — 48 hours of treatment and clinical improvement mean the infection has cleared",
-   "Proceed with recovery and let the centers learn of the meningitis from the chart, since the infection is treated",
+   "Delay recovery until 72 hours of antibiotics and a negative repeat culture confirm the infection has cleared",
+   "Proceed with recovery, disclose fully, and stop donor antibiotics at recovery since the course is complete",
    "Proceed with recovery — treated bacterial meningitis can be acceptable; disclose fully and confirm antibiotic coverage"
   ],
   "a": 3,
@@ -1813,7 +1813,7 @@
   "diff": "Hard",
   "q": "A donor is hepatitis C antibody positive and nucleic acid testing (NAT) is positive, indicating active infection. What is the best approach?",
   "opts": [
-   "Offer the organs without emphasizing the NAT result, since the antibody result already tells centers what they need to know",
+   "Offer the organs only to hepatitis C-positive recipients, since NAT-positive organs cannot go to negative recipients",
    "Treat the donor with antivirals before recovery to clear the infection, delaying recovery until the NAT turns negative",
    "Offer the organs with full disclosure of the NAT result; centers decide by recipient status and antiviral treatment",
    "Rule out the donor, since a positive NAT means active infection that cannot be safely transplanted"
@@ -1829,9 +1829,9 @@
   "diff": "Medium",
   "q": "Which malignancy is an absolute rule-out for organ donation?",
   "opts": [
-   "Prostate cancer treated with surgery 4 years ago, with no recurrence since",
-   "Breast cancer treated 6 years ago, with no evidence of disease since",
-   "Thyroid cancer treated and cured 10 years ago, with no recurrence since",
+   "Prostate cancer on active surveillance, with localized disease and no spread",
+   "Breast cancer treated 2 years ago, with no evidence of disease since",
+   "Colon cancer resected 5 years ago, with no recurrence since",
    "Metastatic melanoma, with disease spread beyond the primary site"
   ],
   "a": 3,
@@ -1863,7 +1863,7 @@
   "opts": [
    "It does not rule out donation — this skin cancer essentially never metastasizes",
    "It rules out all organs, since a cancer history means transmission risk cannot be excluded",
-   "It rules out the liver, since the liver is the most likely site for metastatic spread",
+   "It rules out skin and tissue donation only, while solid organs may still be recovered",
    "It requires a 10-year disease-free interval before any organs can be considered"
   ],
   "a": 0,
@@ -1878,7 +1878,7 @@
   "q": "A donor had breast cancer treated 8 years ago with no known recurrence, but the oncology records are incomplete. The transplant center is asking whether to keep the heart offer open. What is the best action?",
   "opts": [
    "Rule out the donor, since an incomplete history means the transmission risk cannot be assessed",
-   "Ask the family to decide whether the organs can be used, since they know the donor's history and values best",
+   "Interview the family for the oncology history and rely on their account to judge suitability",
    "Obtain the oncology records (stage, treatment, disease-free interval) and disclose them to the centers",
    "Proceed without the records, since 8 years disease-free is reassuring enough to judge suitability"
   ],
@@ -1911,8 +1911,8 @@
   "opts": [
    "Low-dose vasopressor requirement, hormonal resuscitation, and a repeat echocardiogram",
    "High-dose norepinephrine to drive blood pressure up, since perfusion pressure is what the heart needs to recover",
-   "A large fluid bolus alone to optimize preload and cardiac output before recovery",
-   "No optimization — the heart's function is fixed at brain death, and management cannot change whether it is usable"
+   "Dobutamine infusion to support contractility, hormonal resuscitation, and a repeat echocardiogram",
+   "Acceptance based on the first echocardiogram and troponin trend, without repeat imaging"
   ],
   "a": 0,
   "why": "The heart is the most management-sensitive organ. Low pressor requirements, hormonal resuscitation (T4, steroids, vasopressin), adequate perfusion, and time allow stunned myocardium to recover — and a repeat echo documents that recovery for the transplant center. High-dose catecholamines worsen myocardial function, and volume alone does not fix a hormonal or stunning problem.",
@@ -1925,10 +1925,10 @@
   "diff": "Hard",
   "q": "Which combination of management strategies best supports utilization of the donor lungs?",
   "opts": [
-   "Fluid overload to raise filling pressures and improve lung perfusion and oxygenation",
-   "No ventilator changes, since the lungs are either suitable or not and the ventilator cannot improve them",
+   "Conservative fluids with diuresis, bronchoscopy with suctioning, and PEEP 10–12 cmH2O",
+   "Bronchoscopy with suctioning, high tidal volumes for recruitment, and PEEP 5–8 cmH2O",
    "Bronchoscopy with suctioning, recruitment maneuvers, and PEEP 5–8 cmH2O",
-   "High tidal volumes with no PEEP to maximize ventilation and keep the airways open"
+   "Liberal fluids to support perfusion, recruitment maneuvers, and PEEP 5–8 cmH2O"
   ],
   "a": 2,
   "why": "Lung optimization is hands-on: bronchoscopy clears secretions and mucus plugs and assesses the airways, recruitment maneuvers reopen atelectatic lung, PEEP keeps alveoli open, and avoiding fluid overload prevents pulmonary edema. Together these routinely raise the P/F ratio and convert lungs initially thought unsuitable into transplantable ones. High tidal volumes injure lungs, and fluid overload drowns them.",
@@ -1941,9 +1941,9 @@
   "diff": "Hard",
   "q": "Which combination of management strategies best supports utilization of the donor liver?",
   "opts": [
-   "High sodium and high-dose vasopressors to maximize perfusion pressure to the liver",
-   "Trend liver function tests, since the labs determine whether the liver is usable",
-   "Accept prolonged hypotension, since the liver tolerates low blood flow better than other organs",
+   "Serum sodium below 160 mEq/L, stable hemodynamics, and assessment for steatosis",
+   "Serum sodium below 155 mEq/L, MAP above 80 mmHg on vasopressors, and assessment for steatosis",
+   "Serum sodium below 155 mEq/L, stable hemodynamics, and trending liver function tests alone",
    "Serum sodium below 155 mEq/L, stable hemodynamics, and assessment for steatosis"
   ],
   "a": 3,
@@ -1960,7 +1960,7 @@
    "Use hydroxyethyl starch to boost blood pressure and improve renal perfusion pressure",
    "Optimize perfusion, avoid nephrotoxins, and offer the kidneys with full disclosure",
    "Rule out the kidneys, since a creatinine rise from 1.1 to 2.4 means the kidneys are injured and cannot recover",
-   "Give large-dose NSAIDs for pain control, since adequate analgesia supports stable hemodynamics"
+   "Start low-dose dopamine to improve renal blood flow and protect the kidneys"
   ],
   "a": 1,
   "why": "Acute kidney injury in a donor does not automatically rule out the kidneys — many AKI kidneys recover and function well after transplant. What matters is the trajectory and the cause: perfusion is optimized, nephrotoxins (starch solutions, excess contrast, NSAIDs) are avoided, creatinine is trended, and the centers are told the full picture, including urine output and any biopsy findings, so they can decide for their recipients.",
@@ -1975,8 +1975,8 @@
   "opts": [
    "A ranked list of potential recipients for a specific organ, generated by the transplant centers from their own waiting lists",
    "A ranked list of potential recipients for a specific organ, generated by the OPTN system from the donor's information",
-   "A laboratory report that matches donor and recipient blood samples and ranks them by compatibility for the organ",
-   "A list of transplant centers that have requested organs this week, ranked by how many organs each received last year"
+   "A ranked list of potential recipients for a specific organ, generated by the OPO coordinator from centers' requests",
+   "A ranked list of potential recipients for a specific organ, generated by the donor hospital from its referral records"
   ],
   "a": 1,
   "why": "A match run is generated in UNet once the OPO enters the donor's information. The system ranks candidates according to the allocation policy for that organ — medical urgency, waiting time, blood type, sensitization, distance, and the other policy factors. The coordinator works down that ranked list rather than ranking candidates by hand, and a surgeon cannot bypass the system by calling a candidate directly. That system-generated ranking is what makes allocation fair and policy-driven, even when time is short.",
@@ -2006,12 +2006,12 @@
   "q": "A coordinator is about to generate the match run for a deceased donor's kidneys. Which of the following must already be entered in UNet before the match run can be created?",
   "opts": [
    "The donor's ABO blood type, height and weight, and infectious disease serology results — the donor facts that drive ranking",
-   "The name of the recovery surgeon, the scheduled OR time, and which surgical team is assigned to each organ for recovery",
-   "The family's written authorization form, with the names of everyone present when it was signed and the organs authorized for recovery",
-   "The receiving centers' travel plans, including flight numbers, arrival times, and ground transport for each recovery team"
+   "The donor's ABO blood type, height and weight, and HLA typing results — with serologies entered once offers begin",
+   "The donor's ABO blood type, cause of death, and infectious disease serology results — with size entered at recovery",
+   "The donor's height and weight, infectious disease serology results, and organ function tests — with ABO confirmed at offer"
   ],
   "a": 0,
-  "why": "The system cannot rank candidates without the donor facts that drive allocation: ABO determines who is compatible, size determines who the organ fits, and serologies determine infectious risk. Those data elements have to be in the system before the match run is generated. OR logistics and travel plans happen around the match run, not before it.",
+  "why": "The system cannot rank candidates without the donor facts that drive allocation: ABO determines who is compatible, size determines who the organ fits, and serologies determine infectious risk. Those data elements have to be in the system before the match run is generated. Substituting a different donor fact for one of these leaves the ranking built on incomplete data.",
   "src": "OPTN Policy — Allocation of Organs; donor information required for match run — VERIFY SECTION — Angela to confirm",
   "hint": "What does the computer need to know about the donor before it can rank anyone — and what can wait until later?"
  },
@@ -2022,9 +2022,9 @@
   "q": "Who generates the match run, and how?",
   "opts": [
    "The OPO coordinator enters the donor's information into UNet, and the OPTN computer system generates the ranked list",
-   "The transplant center's coordinator builds the list by ranking its own candidates and sharing it with the OPO",
-   "The OPO medical director ranks the candidates by hand and faxes the list to the centers, using judgment of who needs the organ most",
-   "The hospital's attending physician selects the recipients before the OPO is involved, based on the patients the hospital knows best"
+   "The transplant center's coordinator enters its candidates into UNet, and the OPTN computer system generates the ranked list",
+   "The OPO coordinator enters the donor's information into UNet, and the OPO medical director generates the ranked list",
+   "The donor hospital enters the donor's information into UNet, and the OPTN computer system generates the ranked list"
   ],
   "a": 0,
   "why": "The coordinator's job is to enter complete, accurate donor data. The ranking is done by the system, applying the allocation policy for that organ. No person hand-ranks candidates, and the hospital and the transplant centers do not build the list — the system does, from the data the OPO enters.",
@@ -2038,12 +2038,12 @@
   "q": "A heart match run ranks the first candidate at a transplant center 5 hours away by ground. The second candidate is at a center 45 minutes away. The coordinator is worried about cold ischemia time. What should she do?",
   "opts": [
    "Skip the first candidate and offer to the closer center, since a shorter transport protects the organ and the closer center has a team ready now",
-   "Hold the heart and wait for a new match run that ranks a closer candidate first, since the system re-ranks as the donor's data changes",
+   "Offer to the first candidate, but set a shortened response deadline because the transport distance leaves less margin for delay",
    "Offer the heart to the first candidate in match-run order, and arrange the fastest transport available if they accept",
-   "Offer to both centers at the same time and give the heart to whichever answers first, so no time is lost waiting on one center"
+   "Offer to the first candidate and provisionally to the closer center at the same time, so a backup is ready if transport fails"
   ],
   "a": 2,
-  "why": "Offers follow match-run order — the coordinator cannot skip a higher-ranked candidate because a lower-ranked one is closer. Distance is already a factor in how the system ranks candidates, and the coordinator's job is to protect the organ through fast transport planning (often a charter flight for a heart), not by reordering the list. Skipping or offering to two centers at once breaks the allocation order.",
+  "why": "Offers follow match-run order — the coordinator cannot skip a higher-ranked candidate because a lower-ranked one is closer. Distance is already a factor in how the system ranks candidates, and the coordinator's job is to protect the organ through fast transport planning (often a charter flight for a heart), not by reordering the list. Shortening a response window or running parallel provisional offers does not change who is offered first.",
   "src": "OPTN Policy — Allocation of Organs; heart allocation — VERIFY SECTION — Angela to confirm",
   "hint": "What protects the organ here — changing who gets offered first, or changing how fast it travels?"
  },
@@ -2071,7 +2071,7 @@
   "opts": [
    "Offer to the next candidate on the list, in order, and document the first center's reason for declining",
    "Hold the liver for the first candidate while the center reassesses, since a declined offer can be reopened if the candidate improves",
-   "Call the OPO medical director and ask which candidate to pick next, since the director outranks the match run",
+   "Offer to the next candidate on the list, in order, and document the decline once the liver is placed",
    "Re-run the match run without the first candidate so the order starts over, generating a fresh ranked list for the remaining candidates"
   ],
   "a": 0,
@@ -2085,10 +2085,10 @@
   "diff": "Hard",
   "q": "A kidney match run is generated and offers are underway. A new laboratory result comes back: the donor is hepatitis C antibody positive, which was not known when the run was created. What should the coordinator do?",
   "opts": [
-   "Continue with the existing match run — the centers will see the result in the donor record when they review it, and they can decide for themselves whether it matters",
+   "Continue with the existing match run and notify centers as offers are made, since the result is visible in the donor record",
    "Update the donor data, re-execute the match run, and report the new result to the first hospital that accepted the organ within one hour",
-   "Remove the kidneys from allocation, since a positive hepatitis C antibody result makes the organs unsuitable for transplant",
-   "Tell the center that currently has the organ on provisional acceptance, and leave the donor data and match run unchanged"
+   "Update the donor data and notify the center with provisional acceptance, keeping the existing match run for backup offers",
+   "Pause offers, update the donor data, and re-execute the match run once the result is confirmed on a repeat sample"
   ],
   "a": 1,
   "why": "A new hepatitis C result changes who is eligible and whether centers will accept. Under OPTN Policy 5.5.B (positive hepatitis B, hepatitis C, or CMV results), the host OPO must report the updated information to the OPTN and then: if the organ has NOT yet been accepted, stop allocation on the original match run, re-execute the match run under the infectious disease screening options, and allocate from the updated run; if the organ HAS already been accepted, report the new result to the first transplant hospital on the match run that accepted the organ as soon as possible, but within one hour of receipt of the new test result, and re-execute the match run for re-allocation or backup offers — and the program must then accept or decline within one hour. Hepatitis C positive kidneys are transplanted regularly to appropriate candidates, so the organs are not automatically discarded; what matters is that decisions are made with the full picture.",
@@ -2101,10 +2101,10 @@
   "diff": "Hard",
   "q": "A coordinator is preparing to generate the match run for a deceased donor's kidneys. The donor's ABO and serologies are in, but HLA typing results are not yet available. What is the problem?",
   "opts": [
-   "There is no problem — HLA typing is optional for kidney allocation, so the coordinator can generate the run and proceed with offers",
-   "The kidneys can be allocated to blood type O recipients, since O is the universal donor type and the run can proceed without HLA",
+   "There is no problem — HLA typing is entered after offers begin, and centers can assess sensitization from the candidate record",
+   "The kidneys can be offered to unsensitized candidates first, since HLA typing matters mainly for highly sensitized recipients",
    "The match run cannot be completed accurately without HLA typing, because kidney allocation depends on HLA matching and sensitization",
-   "The coordinator should generate the run now and add the HLA results later, after the kidneys are recovered and already on their way"
+   "The coordinator should generate the run now and add the HLA results before recovery, so offers are not delayed while typing is pending"
   ],
   "a": 2,
   "why": "Kidney allocation turns on HLA: the system ranks candidates partly by how sensitized they are and whether they have antibodies against this donor, and centers need the HLA type to run a crossmatch. A match run generated without it would rank and offer to candidates who may turn out to be incompatible. The coordinator needs the HLA result before allocation proceeds.",
@@ -2118,12 +2118,12 @@
   "q": "A donor's liver is being evaluated for allocation. Which tests must be complete before the liver match run is generated?",
   "opts": [
    "ABO blood type, infectious disease serologies, liver function tests, and donor size (height and weight)",
-   "The donor's blood type, since the remaining tests can be resulted after the match run, once the liver is already offered to a center",
-   "A full cardiac workup including echocardiogram and coronary angiogram, since the liver run cannot proceed without the donor's cardiac status",
-   "The recipient's MELD score and the recipient's serologies, since the liver match run is built from the recipient's data"
+   "ABO blood type, infectious disease serologies, liver function tests, and donor HLA typing",
+   "ABO blood type, infectious disease serologies, abdominal imaging, and donor size (height and weight)",
+   "ABO blood type, liver function tests, donor size (height and weight), and a liver biopsy result"
   ],
   "a": 0,
-  "why": "The liver match run needs the donor facts that determine compatibility and suitability: ABO for compatibility, serologies for infectious risk, liver function tests to show how the liver is performing, and size so the organ fits the recipient. A cardiac catheterization is not required liver testing, and the recipient's MELD score lives on the recipient's record — it is part of how candidates are ranked, not something the OPO enters for the donor.",
+  "why": "The liver match run needs the donor facts that determine compatibility and suitability: ABO for compatibility, serologies for infectious risk, liver function tests to show how the liver is performing, and size so the organ fits the recipient. Substituting imaging, biopsy, or HLA typing for one of these elements leaves a required donor fact missing.",
   "src": "OPTN Policy 2.10 (infectious disease testing) + Policy 2.12/2.12.B (required donor information; liver: ALT/AST, AlkPhos, bilirubin, INR/PT, PTT within 12 hours of the offer) — Verified Nov 28, 2026",
   "hint": "Which tests describe this liver and this donor, rather than the recipient or another organ system?"
  },
@@ -2133,13 +2133,13 @@
   "diff": "Hard",
   "q": "A heart match run is about to be generated, but no echocardiogram has been done on the donor. The donor is a 52-year-old with a history of hypertension. What should the coordinator do?",
   "opts": [
-   "Generate the match run anyway — the receiving center will perform its own echocardiogram after accepting, and can decide then whether the heart is usable",
+   "Generate the match run and send the echo results to centers as an update once the study is completed and read",
    "Obtain the echocardiogram first, because centers need the heart's function — ejection fraction, wall motion, valve function — to evaluate an offer",
-   "Skip the echo and allocate the heart to the nearest center to save time, since a closer center can assess the heart on arrival",
-   "Rule out the heart, since a heart cannot be allocated without an echocardiogram and offering it would waste the centers' time"
+   "Generate the match run for centers that accept pending echo results, and hold offers to other centers until it is done",
+   "Obtain a chest x-ray and ECG first, because centers can judge heart function from those studies plus the donor history"
   ],
   "a": 1,
-  "why": "A center cannot accept a heart it has not seen function. The echo is the required testing that tells centers the ejection fraction, whether the walls move normally, and whether the valves work — and a 52-year-old with hypertension is exactly the donor where that information matters most. Generating the run without it asks centers to decide blind, and ruling the heart out without the test throws away an organ that may be perfectly usable.",
+  "why": "A center cannot accept a heart it has not seen function. The echo is the required testing that tells centers the ejection fraction, whether the walls move normally, and whether the valves work — and a 52-year-old with hypertension is exactly the donor where that information matters most. Generating the run and updating centers later asks them to decide without the function data the offer depends on.",
   "src": "OPTN Policy 2.12.C (Required Information for Deceased Heart Donors — echocardiogram is item 4) — Verified Nov 28, 2026",
   "hint": "A heart offer asks a center to judge pumping function, not just donor history. What evidence would let the center judge that function before deciding?"
  },
@@ -2149,10 +2149,10 @@
   "diff": "Medium",
   "q": "Which testing is required before a match run can be created for ANY organ?",
   "opts": [
-   "A full-body CT scan of the chest, abdomen, and pelvis with contrast, to confirm no occult malignancy",
-   "A coronary angiogram to assess the donor's coronary arteries before any organ is offered",
+   "ABO blood typing and donor size measurements, which determine compatibility and whether the organ will fit the recipient",
+   "Infectious disease serology testing and donor size measurements, which determine risk and whether the organ will fit",
    "ABO blood typing and infectious disease serology testing, which every allocation decision depends on",
-   "Pulmonary function testing, including spirometry and diffusion results, to establish baseline lung function"
+   "ABO blood typing and organ function testing, which determine compatibility and whether the organ is usable"
   ],
   "a": 2,
   "why": "Every organ allocation starts from the same two facts: the donor's blood type, which determines who is compatible, and the infectious disease serologies, which determine infectious risk. Organ-specific testing (echo for heart, bronchoscopy for lungs, HLA for kidneys) is layered on top of these, but ABO and serologies are required for every organ, every time.",
@@ -2165,13 +2165,13 @@
   "diff": "Hard",
   "q": "A donor's lungs are being evaluated. Before the lung match run is generated, the coordinator notes that the required lung testing is not yet complete. What should she do?",
   "opts": [
-   "Generate the match run now and let the receiving center assess the lungs on arrival, since lung testing can be completed after allocation",
+   "Generate the match run now and update centers with bronchoscopy and blood gas results as they are completed",
    "Arrange the bronchoscopy and obtain a current arterial blood gas first, since centers need to know the airways are clear and how the lungs oxygenate",
-   "Rule out the lungs, since lungs without complete testing cannot be offered and the centers would decline them anyway",
-   "Offer the lungs to centers within driving distance, so the receiving team can assess them on arrival rather than relying on donor-hospital testing"
+   "Obtain a current arterial blood gas and chest x-ray first, since bronchoscopy findings can follow once offers are underway",
+   "Arrange the bronchoscopy first and generate the match run while awaiting the blood gas, since airway findings drive most declines"
   ],
   "a": 1,
-  "why": "Lung centers decide on two things above all: are the airways clear (bronchoscopy shows secretions, aspiration, or anatomic problems) and do the lungs oxygenate (the arterial blood gas, usually the PaO2 on 100% oxygen with a PEEP of 5). The ABG — the challenge gas, PO2/FiO2 at 100% FiO2 — is required donor information under OPTN Policy 2.12.D: a challenge gas must be obtained within 4 hours prior to the initial offer, and a chest x-ray within 3 hours prior to the initial offer. Bronchoscopy results are reported if performed. Without the ABG and bronchoscopy, a center is being asked to accept lungs it cannot evaluate. Getting the testing done is the coordinator's job; ruling the lungs out without it wastes potentially usable organs.",
+  "why": "Lung centers decide on two things above all: are the airways clear (bronchoscopy shows secretions, aspiration, or anatomic problems) and do the lungs oxygenate (the arterial blood gas, usually the PaO2 on 100% oxygen with a PEEP of 5). The ABG — the challenge gas, PO2/FiO2 at 100% FiO2 — is required donor information under OPTN Policy 2.12.D: a challenge gas must be obtained within 4 hours prior to the initial offer, and a chest x-ray within 3 hours prior to the initial offer. Bronchoscopy results are reported if performed. Without the ABG and bronchoscopy, a center is being asked to accept lungs it cannot evaluate. Getting the testing done first is the coordinator's job; generating the run and updating centers later asks them to decide without it.",
   "src": "OPTN Policy 2.12.D — Required Information for Deceased Lung Donors (challenge gas within 4 hours, CXR within 3 hours). Corrected Nov 28, 2026.",
   "hint": "What two questions does a lung surgeon need answered before saying yes — and which tests answer them?"
  },
@@ -2181,10 +2181,10 @@
   "diff": "Hard",
   "q": "A donor's family tells the coordinator they want the donor's kidney to go to a specific person — a family friend who is waiting for a kidney transplant at a center in another state. What should the coordinator do first?",
   "opts": [
-   "Send the kidney to the named person's center right away, since the family directed it and the family's wishes control where the organ goes",
+   "Verify the family's authorization for directed donation in writing, then send the kidney to the named person's center",
    "Decline the request, since directed donation is not permitted under OPTN policy and the kidney must go through the match run",
    "Contact the named person's transplant center to check whether that person is listed and eligible for a directed donation",
-   "Add the named person to the top of the match run, so the family's direction is honored within the allocation system"
+   "Generate the match run first, then contact the named person's center if the kidney is not placed through allocation"
   ],
   "a": 2,
   "why": "A directed donation is a real option under OPTN policy, but it is not automatic and it is not the coordinator's call alone. The named person must be a candidate who is eligible to receive the organ — listed, blood-type compatible, and medically suitable — and only their transplant center can confirm that. The coordinator's first step is to verify eligibility with that center, not to ship the organ and not to dismiss the family's request.",
@@ -2198,12 +2198,12 @@
   "q": "What is a directed donation?",
   "opts": [
    "A donation in which the donor's family directs an organ to a specific named recipient, when that recipient is listed and eligible to receive it",
-   "A donation in which the OPO director chooses the recipient personally, based on which candidate the director believes needs the organ most, and tells the family afterward",
-   "A donation in which the organ is offered to the transplant center closest to the donor hospital, because a short transport protects the organ best",
-   "A donation in which the recipient's family pays the OPO for priority on the waiting list, moving their loved one ahead of candidates who have waited longer"
+   "A donation in which the donor's family directs an organ to a specific transplant center, which then selects the recipient from its list",
+   "A donation in which the donor's family directs an organ to a specific named recipient, whether or not that recipient is listed",
+   "A donation in which the OPO directs an organ to a specific named recipient identified through the match run for that organ"
   ],
   "a": 0,
-  "why": "In a directed donation, the donor's family names a specific person to receive the organ. OPTN policy permits this when the intended recipient is eligible — a listed candidate who is compatible and suitable. It is the family's direction, not the OPO's choice, and no payment is ever involved.",
+  "why": "In a directed donation, the donor's family names a specific person to receive the organ. OPTN policy permits this when the intended recipient is eligible — a listed candidate who is compatible and suitable. It is direction to a named, eligible recipient — not to a center, and not regardless of listing.",
   "src": "OPTN Policy 1 — \"Directed donation\" (allocation of a deceased or living donor organ to a specific candidate named by the person who authorized the donation); OPTN Policy 5.4.E — Allocation to Candidates Not on the Match Run (directed donations are an acceptable reason for allocation to a candidate not on the match run, with the transplant hospital verifying medical suitability including blood type). Verified Nov 28, 2026.",
   "hint": "Directed refers to naming a specific recipient. Who has authority to make that naming, and what eligibility limits still apply?"
  },
@@ -2213,7 +2213,7 @@
   "diff": "Hard",
   "q": "A donor's family asks that the donor's liver go to a named person. The coordinator contacts that person's transplant center and learns the person is not on the waiting list and is blood type incompatible with the donor. What should the coordinator do?",
   "opts": [
-   "Direct the liver to the named person anyway, since the family directed the donation and their wishes control where the organ goes, regardless of listing or blood type",
+   "Ask the center to evaluate the named person for listing, since a directed donation can proceed once listing and compatibility are addressed",
    "Ask the transplant center to list the named person, since listing is the barrier and the directed donation can then proceed once they are on the list",
    "Explain that the named person is not listed and is blood type incompatible — listing can be completed, but incompatibility cannot be fixed — and allocate through the match run",
    "Hold the liver while the named person is evaluated for listing, since the directed donation can proceed once they are on the list and the liver remains available in the meantime"
@@ -2261,10 +2261,10 @@
   "diff": "Hard",
   "q": "A kidney candidate is highly sensitized, with a calculated panel reactive antibody (cPRA) of 98%. The coordinator is reviewing the match run. What does a crossmatch tell the team in this situation?",
   "opts": [
-   "Whether the recipient's blood type is compatible with the donor's, since ABO compatibility is checked before the crossmatch is interpreted",
+   "Whether the recipient has antibodies against this donor's HLA type, predicted from the candidate's listed unacceptable antigens",
    "Whether the recipient has antibodies that would attack this donor's kidney, by testing the recipient's serum against the donor's cells",
-   "Whether the donor's kidney is large enough for the recipient, since size matching determines whether the organ will fit and function",
-   "Whether the recipient has enough insurance coverage for the transplant, since the center must confirm payment before proceeding"
+   "Whether the recipient's cPRA has changed since listing, by comparing current antibody levels with the candidate record",
+   "Whether the donor's cells react against the recipient's serum antigens, by testing donor serum against recipient cells"
   ],
   "a": 1,
   "why": "A crossmatch mixes the recipient's serum — which may contain antibodies from prior transplants, transfusions, or pregnancies — with the donor's cells. If the recipient's antibodies react against this donor, the crossmatch is positive and the kidney would be rejected. For a highly sensitized candidate, this test is the deciding step: a negative crossmatch means this particular donor may work even though the candidate is incompatible with 98% of donors.",
@@ -2278,9 +2278,9 @@
   "q": "A highly sensitized kidney candidate's virtual crossmatch comes back positive against the donor — the candidate has donor-specific antibodies. The transplant center is still interested and asks the coordinator to hold the kidney while they discuss desensitization. What should the coordinator do?",
   "opts": [
    "Hold the kidney while the center discusses desensitization, since a planned desensitization protocol could make this donor work for this candidate",
-   "Offer the kidney to the candidate anyway, since virtual crossmatches are predictions and a positive result may not mean rejection",
+   "Offer the kidney provisionally while a physical crossmatch is run, since the virtual result needs laboratory confirmation before ruling out",
    "Inform the center that a positive virtual crossmatch rules out this donor for this candidate, document it, and offer to the next candidate",
-   "Re-run the match run without the sensitized candidate, removing them from the list entirely so the ranking starts over"
+   "Keep the candidate as primary and offer backups, since the center may accept the risk if no other candidate accepts"
   ],
   "a": 2,
   "why": "A positive virtual crossmatch — donor-specific antibodies identified against this donor's HLA type — means the candidate's immune system would attack this kidney. Desensitization is a planned, weeks-long protocol for a living-donor transplant, not something done while a deceased-donor kidney sits on ice. The coordinator's duty is to the organ and to the next candidate who can use it: document the finding and move on.",
@@ -2294,12 +2294,12 @@
   "q": "What does a candidate's calculated panel reactive antibody (cPRA) measure?",
   "opts": [
    "The percentage of the donor pool the candidate would be incompatible with, because of antibodies against human leukocyte antigens (HLA)",
-   "The candidate's blood pressure response to anti-rejection medication, measured over several clinic visits to see whether the dose needs to change",
-   "The percentage of transplant centers that would accept the candidate, based on how many centers have declined them before",
-   "The candidate's kidney function, measured as a filtration rate, which predicts how long they can wait for a transplant"
+   "The percentage of HLA antigens the candidate has antibodies against, out of all antigens tested on the antibody panel",
+   "The percentage of previous offers the candidate was incompatible with, based on crossmatch results recorded since listing",
+   "The percentage of the donor pool sharing the candidate's blood type, adjusted for antibodies against human leukocyte antigens"
   ],
   "a": 0,
-  "why": "cPRA estimates how much of the donor population a candidate is sensitized against. A cPRA of 98% means the candidate has antibodies that would make them incompatible with about 98% of donors — so finding a compatible donor is hard, and the allocation system gives highly sensitized candidates priority when a compatible donor does appear. It is a measure of immunologic sensitization, not of kidney function, blood pressure, or center acceptance.",
+  "why": "cPRA estimates how much of the donor population a candidate is sensitized against. A cPRA of 98% means the candidate has antibodies that would make them incompatible with about 98% of donors — so finding a compatible donor is hard, and the allocation system gives highly sensitized candidates priority when a compatible donor does appear. It is a measure of immunologic sensitization against the donor pool, not a count of antigens or past offers.",
   "src": "OPTN Policy — Allocation of Organs; sensitization and cPRA — VERIFY SECTION — Angela to confirm",
   "hint": "\"Panel reactive\" — reactive against what, and what does the percentage tell you about how hard it will be to find this candidate a donor?"
  },
@@ -2328,7 +2328,7 @@
    "Move the candidate to the top, since the center's internal policy supports prioritizing its longest-waiting patient",
    "Ask the OPO medical director to re-rank the match run, since the director can weigh the center's request against allocation policy",
    "Follow OPTN policy — the match-run order stands, offers proceed in that order, and no center policy or request overrides it",
-   "Offer the kidney to the director's candidate first anyway, since the team is ready now and a faster transplant protects the organ"
+   "Offer to the first two candidates and let response time decide, since the director's candidate has waited longest at that center"
   ],
   "a": 2,
   "why": "Allocation is governed by OPTN policy — national, binding rules for each organ. The match run already ranks candidates under that policy, including waiting time as the policy weighs it; a single center's internal policy cannot override it, and the coordinator cannot re-rank by request. The OPO medical director does not re-rank a run because a center asks, and a ready team does not change the order — offers go one candidate at a time in match-run order.",
@@ -2391,8 +2391,8 @@
   "opts": [
    "Because children have waited longer than adults on average, so the allocation system ranks pediatric candidates ahead of adults for these kidneys",
    "Because a pediatric kidney fits a pediatric recipient for size and growth, and pediatric candidates have priority for KDPI under 35% kidneys",
-   "Because a kidney from a 9-year-old is sized for a child and cannot be transplanted into an adult recipient",
-   "Because allocation policy lets the coordinator favor pediatric candidates when a pediatric donor kidney becomes available"
+   "Because pediatric candidates are allocated by waiting time alone, and a 7-year-old will usually have waited longer than an adult",
+   "Because pediatric donor kidneys are allocated first within the donor's region, and pediatric candidates are listed regionally"
   ],
   "a": 1,
   "why": "Pediatric donor kidneys are small and grow with the recipient — a kidney from a 9-year-old is sized for a child and will grow as the child grows. Under the current Kidney Allocation System, pediatric candidates — those registered before age 18 — receive priority for kidneys with KDPI under 35%, and that priority persists even after they turn 18, because children benefit most from a kidney that fits and grows, and because a child who loses a transplant faces a lifetime of dialysis starting in childhood. Adults can receive pediatric kidneys in some circumstances (for example, en bloc), but the priority goes to children.",
@@ -2406,9 +2406,9 @@
   "q": "A DCD donor's family has authorized donation, and withdrawal of life-sustaining treatment is planned for this afternoon. The liver team wants the match run generated now so it can be ready; the kidney team says to wait until after death is declared. Once death is declared, time is already limited. When are the match runs generated and offers made for this donor's organs?",
   "opts": [
    "Match runs are generated and offers made before withdrawal, so teams are ready — but only if the donor dies within the acceptable time after withdrawal",
-   "Match runs cannot be generated until after the donor has died and death has been declared, since the match run requires a declared death before it can rank candidates",
-   "Organs from DCD donors are not allocated through match runs at all — the OPO assigns them directly, choosing which center receives which organ",
-   "Offers are made after the organs have been recovered and assessed in the OR, once the surgical team has confirmed they are usable"
+   "Match runs are generated before withdrawal, but offers are made only after death is declared and organ function is reassessed",
+   "Match runs are generated after withdrawal begins, and offers are made once the donor's course shows death is likely within the window",
+   "Offers are made before withdrawal for the liver only, while kidney offers wait until after death because kidneys tolerate longer ischemia"
   ],
   "a": 0,
   "why": "DCD allocation has to happen ahead of time. The match runs are generated and offers are made while the donor is still alive, because once death is declared there is no time to start allocation from scratch — warm ischemia time is already running. Every offer is conditional: the transplant only proceeds if the donor dies within the agreed window after withdrawal of support. If the donor does not die in that window, the donation does not proceed and the offers are withdrawn. Waiting until after death is declared would waste the window the organs need.",
@@ -2437,13 +2437,13 @@
   "diff": "Hard",
   "q": "A transplant center declines a liver offer, stating the donor is too large for their candidate — a size mismatch. What must the coordinator do?",
   "opts": [
-   "Ask the center to reconsider, since the size difference is small and the liver may still fit their candidate",
-   "Remove the liver from allocation, since a size-mismatch decline suggests no candidate on the run will accept it",
+   "Ask the center whether a different candidate at that center could accept, since the size mismatch may be candidate-specific",
+   "Document the decline, then re-offer to the same center for its next candidate before moving down the match run",
    "Offer the liver to the same center again for a different candidate, since the center may have another patient the liver fits",
    "Document the decline and the reason in UNet, then offer to the next candidate on the match run in order"
   ],
   "a": 3,
-  "why": "A decline for size mismatch is a routine, legitimate reason. The coordinator records it — who declined, when, and why — because the allocation record must show every decision, and then moves to the next candidate in order. Arguing with a center about its own candidate's size is not the coordinator's role, and one decline says nothing about the next candidate.",
+  "why": "A decline for size mismatch is a routine, legitimate reason. The coordinator records it — who declined, when, and why — because the allocation record must show every decision, and then moves to the next candidate in order. Re-offering within the same center ahead of the next candidate would break match-run order; one decline says nothing about the next candidate.",
   "src": "42 CFR 121.7(b) — the transplant program shall document the reasons for refusal and provide them to the OPO and the OPTN; OPTN Policy 5.6 — organ offers and documentation requirements",
   "hint": "A decline is information, not a failure — so what does the record need, and what does the next candidate need?"
  },
@@ -2455,11 +2455,11 @@
   "opts": [
    "Wait until the center responds, since the first-ranked candidate should not lose the offer over a slow reply",
    "Document that the offer lapsed without a response, and move to the next candidate on the list",
-   "Call the center's administrator and demand an answer, since the offer cannot move forward without their decision",
-   "Accept the kidney on the center's behalf, since they were first on the list and would likely have accepted it"
+   "Extend the response window once and notify the next candidate provisionally, since the first candidate keeps priority",
+   "Move to the next candidate, but restore the first candidate's priority if the center responds before acceptance"
   ],
   "a": 1,
-  "why": "Offers carry a response deadline — under OPTN Policy 5.6, the transplant hospital must access donor information within 1 hour of the offer notification and respond within 1 hour, so that organs are not held hostage by silence. When the time expires without an answer, the coordinator documents the non-response, the offer lapses, and allocation moves to the next candidate. Waiting indefinitely wastes cold ischemia time, and no one can accept an organ on another center's behalf.",
+  "why": "Offers carry a response deadline — under OPTN Policy 5.6, the transplant hospital must access donor information within 1 hour of the offer notification and respond within 1 hour, so that organs are not held hostage by silence. When the time expires without an answer, the coordinator documents the non-response, the offer lapses, and allocation moves to the next candidate. Extending the window or restoring priority after the lapse would hold the organ past its response deadline.",
   "src": "OPTN Policy 5.6.B (one hour to access donor information and submit a provisional yes or refusal; one hour to respond once all required information is provided) — Verified Nov 28, 2026",
   "hint": "Why would an offer have a deadline at all — and what is the organ doing while the coordinator waits?"
  },
@@ -2470,9 +2470,9 @@
   "q": "A transplant center provisionally accepts a kidney offer, pending the final crossmatch result. The crossmatch will take 3 hours. What should the coordinator do while waiting?",
   "opts": [
    "Hold all further offers until the crossmatch results, since contacting other centers while one has provisionally accepted would be unfair",
-   "Tell the center the provisional acceptance is not valid and offer the kidney to the next candidate now, since a provisional acceptance is not a real acceptance",
+   "Offer the kidney to the next candidate as primary, since a provisional acceptance does not hold the first candidate's place",
    "Document the provisional acceptance, arrange the crossmatch, and offer the kidney provisionally to the next candidates as backups in match-run order",
-   "Cancel the crossmatch and allocate the kidney to the first center that will accept it outright, since a firm acceptance is worth more than a provisional one"
+   "Document the provisional acceptance and arrange the crossmatch, notifying backups only if the result is positive"
   ],
   "a": 2,
   "why": "A provisional acceptance holds the candidate's place while the crossmatch is pending — it does not freeze allocation. The coordinator documents it, gets the crossmatch running, and continues down the list offering the kidney provisionally to backup candidates, so that if the crossmatch comes back positive there is already a next candidate ready. A program with a provisional yes gets 30 minutes to respond once its candidate becomes primary (OPTN Policy 5.6). If the crossmatch is negative, the first center's acceptance stands. This is how allocation protects both the first candidate and the organ's cold ischemia time.",
@@ -2486,12 +2486,12 @@
   "q": "For every organ offer, what must the coordinator document?",
   "opts": [
    "The center and candidate offered to, the time of the offer, whether it was accepted or declined, and the reason for a decline",
-   "The center and candidate offered to, the time of the offer, and whether it was accepted — declines need not be recorded, since acceptances are what change the record",
+   "The center and candidate offered to, the time of the offer, and whether it was accepted or declined, with reasons recorded at placement",
    "The center and candidate offered to, the time of the offer, whether it was accepted or declined, and the coordinator's assessment of the decision",
-   "The final recipient's name and the time of transplant, once the organ is placed, and the receiving center's acceptance"
+   "The center and candidate offered to, the time of the response, whether it was accepted or declined, and the reason for a decline"
   ],
   "a": 0,
-  "why": "The allocation record must show the whole story: who was offered, when, what they decided, and why. That record is what makes allocation auditable — it proves the match run was followed in order and that every decision had a reason. Recording only acceptances would hide the path the organ took to its recipient, and personal opinions have no place in the record.",
+  "why": "The allocation record must show the whole story: who was offered, when, what they decided, and why. That record is what makes allocation auditable — it proves the match run was followed in order and that every decision had a reason. Recording reasons later, or substituting the coordinator's assessment, would leave the path the organ took incomplete; personal opinions have no place in the record.",
   "src": "42 CFR 121.7(b) — reasons for refusal must be documented and provided to the OPO and OPTN; OPTN Policy 5.6 — the OPO must document all organ offers, acceptances, and refusals",
   "hint": "If someone audited this allocation a month later, what would they need to see to know the match run was followed?"
  },
@@ -2502,8 +2502,8 @@
   "q": "A transplant center calls the coordinator and asks her to skip the candidate ranked first on the liver match run and offer the liver to their patient, who is ranked fourth — because their patient is \"a better fit.\" What should the coordinator do?",
   "opts": [
    "Skip the first candidate and offer to the fourth-ranked patient as requested, since the center knows its own patient best",
-   "Offer to both candidates at the same time and let the centers decide between themselves, since they can work it out faster than the coordinator can",
-   "Remove the first candidate from the list so the fourth-ranked patient moves up, since the first candidate's center has not yet responded",
+   "Offer to the first candidate with a shortened response time, then to the fourth-ranked patient if the first center hesitates",
+   "Document the request and ask the OPO medical director whether the better-fit argument justifies an exception to the order",
    "Refuse to skip — offers follow match-run order, and a center's preference for its own patient is not a reason to reorder the list"
   ],
   "a": 3,
@@ -2533,13 +2533,13 @@
   "diff": "Hard",
   "q": "A heart has been accepted by a transplant center 5 hours away by ground. The coordinator knows the heart's cold ischemia time should generally be kept under 4 to 6 hours. What should she do?",
   "opts": [
-   "Send the heart by ground and hope traffic is light, since the 5-hour drive is close enough to the limit that it may still arrive in time",
+   "Send the heart by ground with a police escort, since cutting the drive time keeps it inside the cold ischemia window",
    "Arrange a charter flight so the heart arrives well within acceptable cold ischemia time, and confirm the timing with both teams",
    "Ask the receiving center to send its own team by ground, since a 5-hour drive is within the 4-to-6-hour window and their surgeons can assess the heart on arrival",
-   "Decline the acceptance and offer the heart to a closer center, since a 5-hour drive leaves no margin inside the 4-to-6-hour limit"
+   "Delay cross-clamp until a ground team is positioned closer, so the drive that follows is shorter and leaves more margin"
   ],
   "a": 1,
-  "why": "A 5-hour ground trip for a heart leaves almost no margin — the heart would arrive at or beyond the edge of acceptable cold ischemia time before the recipient's surgery even starts. A charter flight is the standard solution for a time-critical organ over that distance, and the coordinator confirms the plan with the recovery team (so the cross-clamp is timed to the flight) and the receiving center (so the recipient is ready when the heart lands). Sending it by ground and hoping is not a plan.",
+  "why": "A 5-hour ground trip for a heart leaves almost no margin — the heart would arrive at or beyond the edge of acceptable cold ischemia time before the recipient's surgery even starts. A charter flight is the standard solution for a time-critical organ over that distance, and the coordinator confirms the plan with the recovery team (so the cross-clamp is timed to the flight) and the receiving center (so the recipient is ready when the heart lands). Ground transport over that distance, escort or not, does not protect the window the way a flight does.",
   "src": "OPTN Policy — Allocation of Organs; organ transportation and cold ischemia time — VERIFY SECTION — Angela to confirm",
   "hint": "Count the hours — ground time, plus the recipient's surgery time after arrival — and ask what is left of the heart's window."
  },
@@ -2549,10 +2549,10 @@
   "diff": "Hard",
   "q": "A kidney is on a commercial flight to the receiving center when the flight is delayed by 2 hours. What should the coordinator do?",
   "opts": [
-   "Wait for the receiving center to notice the delay from flight tracking, since the center monitors its own incoming organs",
+   "Notify the receiving center once the flight lands, since the arrival time will be certain then and the plan can be adjusted",
    "Ask the airline to rebook the kidney on the next flight and tell the receiving center once the new arrival time is confirmed",
    "Notify the receiving center of the new arrival time, confirm the kidney is cold and tracked, and update the cold ischemia time together",
-   "Tell the receiving center the kidney may no longer be usable after a 2-hour delay, and recommend cancelling the transplant"
+   "Notify the receiving center and the backup candidate, since the delay may require reallocating the kidney closer to the airport"
   ],
   "a": 2,
   "why": "A delay changes the plan, and the receiving center is the one that has to adjust — the recipient's surgery timing, the OR schedule, and the cold ischemia calculation all shift with the new arrival time. The coordinator is the link between the transport and the center: she communicates the delay, confirms the organ is still cold and accounted for, and works the new timeline with the center so they can decide together whether the plan still works.",
@@ -2565,13 +2565,13 @@
   "diff": "Medium",
   "q": "What is the OPO coordinator's role in the organ recovery operating room?",
   "opts": [
-   "To scrub in with the recovery teams and assist with the organ recovery, since she knows the donor's anatomy best",
+   "To verify donor identity and organs, run the huddle, and document times, leaving team communication to the surgeons",
    "To manage the donor's medications and ventilation during the recovery, since she has managed the donor's care throughout",
    "To observe the recovery and record what happens, intervening only if a team asks her a question or needs information",
    "To coordinate the recovery — verify donor identity and organs, run the huddle, communicate between teams, and document times"
   ],
   "a": 3,
-  "why": "The coordinator is the case manager in the OR. The surgeons recover the organs; the coordinator makes sure the right donor, the right organs, and the right paperwork all line up — running the huddle, confirming identity and ABO, keeping the teams communicating, recording the cross-clamp time and other critical times, and documenting what was recovered. The coordinator does not operate and does not give anesthesia, but is far from a silent observer.",
+  "why": "The coordinator is the case manager in the OR. The surgeons recover the organs; the coordinator makes sure the right donor, the right organs, and the right paperwork all line up — running the huddle, confirming identity and ABO, keeping the teams communicating, recording the cross-clamp time and other critical times, and documenting what was recovered. The coordinator does not operate or give anesthesia, and is far from a silent observer — team communication is part of the role, not left to the surgeons.",
   "src": "AOPO standards — coordinator role in organ recovery — VERIFY SECTION — Angela to confirm",
   "hint": "The surgeons do the surgery — so what is left for the person who has run the case from the first phone call?"
  },
@@ -2581,13 +2581,13 @@
   "diff": "Hard",
   "q": "Before organ recovery begins, the coordinator leads the pre-recovery huddle (time-out) in the OR. What must be verified in that huddle?",
   "opts": [
-   "The recipient's name and the recipient's insurance information, so the team knows who the organ is going to and who will pay for the transplant",
-   "The cost of the recovery and who will be billed, so the hospital can confirm payment before the operation begins",
-   "The donor hospital's bed availability for the following day, so the team knows whether the donor can remain in the ICU overnight",
+   "The donor's identity, blood type, and organs authorized for recovery, with laterality confirmed once organs are exposed",
+   "The donor's identity, organs authorized for recovery, and laterality of paired organs, with blood type verified at packaging",
+   "The donor's blood type, organs authorized for recovery, and laterality of paired organs, with identity verified at admission",
    "The donor's identity, blood type, the organs authorized for recovery, and the laterality (left/right) of paired organs"
   ],
   "a": 3,
-  "why": "The huddle is the last safety check before incision. Everyone in the room confirms together: this is the right donor, this is the right blood type, these are the organs the family authorized, and for paired organs (kidneys, lungs) the left and right are identified correctly. Getting any of those wrong would be a catastrophic error — the wrong organ to the wrong recipient, or an unauthorized recovery. Recipient identity is verified at the receiving center, not in the donor OR, and billing and bed availability have no place in a surgical time-out.",
+  "why": "The huddle is the last safety check before incision. Everyone in the room confirms together: this is the right donor, this is the right blood type, these are the organs the family authorized, and for paired organs (kidneys, lungs) the left and right are identified correctly. Getting any of those wrong would be a catastrophic error — the wrong organ to the wrong recipient, or an unauthorized recovery. Deferring any element — identity, blood type, authorization, or laterality — to a later step leaves the time-out incomplete.",
   "src": "AOPO standards — organ recovery verification and time-out — VERIFY SECTION — Angela to confirm",
   "hint": "A time-out exists to catch wrong-donor, wrong-organ, and unauthorized-recovery errors. Which facts must everyone confirm aloud before incision?"
  },
@@ -2597,9 +2597,9 @@
   "diff": "Hard",
   "q": "During a recovery, a surgeon asks to recover the donor's pancreas as well, although the family authorized only the heart, liver, and kidneys and the pancreas was not allocated. He argues that the pancreas would otherwise go to waste. What should the coordinator do?",
   "opts": [
-   "Allow the recovery — the surgeon is in the best position to judge what should be taken, and the pancreas may still help a recipient",
+   "Allow the recovery if the pancreas can be allocated afterward, since the surgeon is in the best position to judge its usability",
    "Recover the pancreas and decide later whether to allocate it, since the organ is already exposed and can be offered once it is out",
-   "Ask the donor hospital's administrator for permission to recover the pancreas, since the hospital oversees what happens in its operating rooms",
+   "Ask the family for additional authorization by phone before recovering the pancreas, since consent can be expanded during the case",
    "Stop and clarify: recovery is limited to organs the family authorized and the system allocated — the pancreas meets neither condition"
   ],
   "a": 3,
@@ -2614,8 +2614,8 @@
   "q": "The cross-clamp has just been applied during a multi-organ recovery. The heart team is rushing to get its organ on ice, the kidney team asks the coordinator to delay documenting the time, and the liver team needs the time now to plan transport. Why does the cross-clamp time matter, and what does the coordinator do with it?",
   "opts": [
    "It marks the start of cold ischemia time, and the coordinator documents it and communicates it to every receiving center",
-   "It marks the end of the recovery, and the coordinator uses it to release the surgical teams and close the case",
-   "It is a billing timestamp, and the coordinator records it for the hospital's invoice and the case charges",
+   "It marks the start of cold ischemia time, and the coordinator documents it once recovery is complete and teams are packing",
+   "It marks the start of warm ischemia time, and the coordinator documents it and communicates it to every receiving center",
    "It matters mainly for the heart, so the coordinator records it for the heart team and lets the other teams track their own times"
   ],
   "a": 0,
@@ -2629,9 +2629,9 @@
   "diff": "Medium",
   "q": "During a multi-organ recovery, the surgical team also recovers segments of the donor's aorta and iliac vessels. Why are these vessels recovered?",
   "opts": [
-   "They are recovered for research purposes, since vessel segments are banked for studies on preservation and rejection",
-   "They are recovered because the family requested it, since the family may direct how the donor's vessels are used",
-   "They are recovered to be discarded with the other surgical waste, since vessels have no use once the organ is out of the donor",
+   "They are recovered for vessel banking, since segments can be stored and matched to future recipients who need reconstruction",
+   "They are recovered with the organs for the receiving center to use or discard, depending on the implanting surgeon's preference",
+   "They are recovered because allocation policy requires vessels to accompany paired organs, whether or not reconstruction is planned",
    "They are recovered so the transplant surgeon can use them to reconstruct blood vessels when implanting the organ"
   ],
   "a": 3,
@@ -2725,7 +2725,7 @@
   "diff": "Hard",
   "q": "A heart's cross-clamp time is 02:00. The receiving center estimates the recipient will be reperfused at 07:30. The coordinator knows hearts are generally kept to under 4 to 6 hours of cold ischemia time. What should she do?",
   "opts": [
-   "Nothing — 5.5 hours is within the general range, and the plan is already set, so there is no reason to raise the number with either team",
+   "Document the projected time and proceed, since 5.5 hours is within the general range and both teams already have the timeline",
    "Recommend the receiving center decline the heart, since 5.5 hours leaves almost no margin and a closer recipient would be safer",
    "Ask the recovery team to delay the cross-clamp by an hour to shorten the cold time, so the heart spends less time on ice before reperfusion",
    "Flag the projected 5.5-hour time to both teams, confirm the fastest transport is in place, and check what in the timeline can be tightened"
@@ -2741,9 +2741,9 @@
   "diff": "Hard",
   "q": "A kidney is on hypothermic machine perfusion rather than in static cold storage, as the receiving center asked the coordinator to confirm. What must she communicate and document about the perfusion?",
   "opts": [
-   "Nothing — the receiving center manages the perfusion machine and will read its own numbers when the kidney arrives, so there is nothing to report",
-   "The color of the kidney when it was placed on the machine, since appearance is the observation the receiving center relies on most for viability",
-   "That machine perfusion keeps the kidney viable, so the center can proceed straight to transplant without further evaluation of the organ",
+   "The preservation method and the cold ischemia time, since perfusion numbers are read from the machine on arrival",
+   "The perfusion parameters at the start of pumping, since the trend during transport does not change the assessment",
+   "That machine perfusion is in use and the kidney is stable on the pump, so the center can plan the transplant timing",
    "The preservation method, the perfusion parameters (flow, pressure, resistance) and their trend, and the cold ischemia time, so the center can assess the kidney"
   ],
   "a": 3,
