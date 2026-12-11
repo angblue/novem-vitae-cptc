@@ -697,7 +697,7 @@ def index():
                 "Frontend (static/index.html) not built yet.",
             }
         )
-    return FileResponse(index_path, media_type="text/html")
+    return FileResponse(index_path, media_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 if os.path.isdir(STATIC_DIR):
