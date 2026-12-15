@@ -33,6 +33,14 @@ CAT_PATH = os.path.join(BASE_DIR, "novi-cat.webp")
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 ANTHROPIC_MODEL = "claude-sonnet-5-5"
 
+# Novi usage cap (Angela + Jack, Dec 15, 2026): Novem Vitae pays for
+# tutor calls out of the seat price, so each seat gets a generous
+# daily allowance that normal studying never hits. It exists to stop
+# runaway/abusive use, not to ration real learners. The counter resets
+# at UTC midnight; a learner who hits it keeps full access to
+# questions, hints, and rationales — only Novi pauses until tomorrow.
+TUTOR_DAILY_CAP = 100
+
 SYSTEM_PROMPT = (
     "You are Novi, the tutor cat for Novem Vitae Consulting, a study partner "
     "helping organ-procurement coordinators prepare for the Certified "
@@ -125,6 +133,12 @@ def init_db():
             correct INTEGER,
             updated_at TEXT,
             PRIMARY KEY (user_id, question_id)
+        );
+        CREATE TABLE IF NOT EXISTS tutor_usage (
+            user_id INTEGER,
+            day TEXT,
+            calls INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (user_id, day)
         );
         """
     )
@@ -320,6 +334,29 @@ def claude_reply(messages):
 
     # (3) Nothing worked.
     raise RuntimeError("tutor_not_connected")
+
+
+def tutor_calls_today(user_id):
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    conn = get_db()
+    row = conn.execute(
+        "SELECT calls FROM tutor_usage WHERE user_id = ? AND day = ?",
+        (user_id, day),
+    ).fetchone()
+    conn.close()
+    return row["calls"] if row else 0
+
+
+def record_tutor_call(user_id):
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    conn = get_db()
+    conn.execute(
+        "INSERT INTO tutor_usage (user_id, day, calls) VALUES (?, ?, 1) "
+        "ON CONFLICT(user_id, day) DO UPDATE SET calls = calls + 1",
+        (user_id, day),
+    )
+    conn.commit()
+    conn.close()
 
 
 def tutor_available():
@@ -613,6 +650,17 @@ async def tutor(request: Request, authorization: str = Header(None)):
     q = BY_ID.get(question_id)
     if not q:
         return JSONResponse({"ok": False, "error": "Question not found."})
+    if tutor_calls_today(user["id"]) >= TUTOR_DAILY_CAP:
+        return JSONResponse(
+            {
+                "ok": False,
+                "error": (
+                    "You've reached today's Novi limit — that's a lot of "
+                    "good studying. Novi will be back tomorrow; your "
+                    "questions, hints, and rationales are all still here."
+                ),
+            }
+        )
     if (
         not isinstance(messages, list)
         or not messages
@@ -662,6 +710,7 @@ async def tutor(request: Request, authorization: str = Header(None)):
         return JSONResponse(TUTOR_NOT_CONNECTED)
     if not reply or not reply.strip():
         return JSONResponse(TUTOR_NOT_CONNECTED)
+    record_tutor_call(user["id"])
     return {"ok": True, "reply": reply}
 
 
