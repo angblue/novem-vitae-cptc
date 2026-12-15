@@ -74,8 +74,10 @@ SYSTEM_PROMPT = (
     "Policies (Nov 18, 2026), AOPO Standards, the Uniform Anatomical Gift "
     "Act (UAGA), the Uniform Determination of Death Act (UDDA), and 42 CFR "
     "486. If a question is outside those sources, say so plainly instead of "
-    "guessing. Be warm, direct, and concise. Short answers, usually two to "
-    "four sentences. Plain language, "
+    "guessing. Be warm, direct, and concise. Keep every reply to two to "
+    "four sentences and under 90 words — if you are running long, cut "
+    "the example, not the ending, and always finish your last sentence. "
+    "Plain language, "
     "no corporate speak. You are not ABTC or NATCO, and never claim to be. "
     "You are a study helper, not the exam board."
 )
@@ -279,7 +281,11 @@ def _anthropic_post(messages, use_surrogate):
     body = json.dumps(
         {
             "model": ANTHROPIC_MODEL,
-            "max_tokens": 1024,
+            # 1536, not 1024: the Dec 15, 2026 A/B test caught one
+            # Sonnet reply truncated mid-sentence at 1024. The brevity
+            # instruction keeps replies short; this headroom means a
+            # learner never sees an unfinished thought.
+            "max_tokens": 1536,
             "system": SYSTEM_PROMPT,
             "messages": messages,
         }
