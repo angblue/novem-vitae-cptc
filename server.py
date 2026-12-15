@@ -39,7 +39,7 @@ ANTHROPIC_MODEL = "claude-sonnet-5-5"
 # runaway/abusive use, not to ration real learners. The counter resets
 # at UTC midnight; a learner who hits it keeps full access to
 # questions, hints, and rationales — only Novi pauses until tomorrow.
-TUTOR_DAILY_CAP = 50
+TUTOR_DAILY_CAP = 25
 
 SYSTEM_PROMPT = (
     "You are Novi, the tutor cat for Novem Vitae Consulting, a study partner "
