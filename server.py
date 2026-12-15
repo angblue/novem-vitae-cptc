@@ -726,6 +726,50 @@ async def admin_issue_code(request: Request):
     return {"ok": True, "code": code}
 
 
+@app.post("/api/admin/tutor-usage")
+async def admin_tutor_usage(request: Request):
+    """Novi usage report (Angela, Dec 15, 2026): per-seat daily call
+    counts so the daily cap can be tuned from real data instead of
+    guesses. Admin-key gated like issue-code; counts only, no
+    message content is stored anywhere."""
+    data = await request.json()
+    admin_key = os.environ.get("ADMIN_KEY")
+    if not admin_key or data.get("adminKey") != admin_key:
+        return JSONResponse(
+            {"ok": False, "error": "admin disabled"}, status_code=403
+        )
+    days = data.get("days") or 30
+    try:
+        days = max(1, min(int(days), 365))
+    except (TypeError, ValueError):
+        days = 30
+    conn = get_db()
+    rows = conn.execute(
+        "SELECT u.email, t.day, t.calls FROM tutor_usage t "
+        "JOIN users u ON u.id = t.user_id "
+        "WHERE t.day >= date('now', ?) "
+        "ORDER BY t.day DESC, t.calls DESC",
+        (f"-{days - 1} days",),
+    ).fetchall()
+    conn.close()
+    per_user = {}
+    for r in rows:
+        entry = per_user.setdefault(
+            r["email"], {"email": r["email"], "total": 0, "maxDay": 0, "days": {}}
+        )
+        entry["total"] += r["calls"]
+        entry["maxDay"] = max(entry["maxDay"], r["calls"])
+        entry["days"][r["day"]] = r["calls"]
+    users = sorted(per_user.values(), key=lambda e: -e["total"])
+    return {
+        "ok": True,
+        "cap": TUTOR_DAILY_CAP,
+        "windowDays": days,
+        "totalCalls": sum(u["total"] for u in users),
+        "users": users,
+    }
+
+
 # ---------------------------------------------------------------- frontend
 
 @app.get("/novi-cat.webp")
