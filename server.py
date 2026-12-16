@@ -411,6 +411,8 @@ def health():
         "ok": True,
         "tutor": "connected" if tutor_available() else "not_connected",
         "questions": len(QUESTIONS),
+        "emailTransport": "resend" if os.environ.get("RESEND_API_KEY") else "smtp" if os.environ.get("SMTP_HOST") else "none",
+        "emailFrom": os.environ.get("EMAIL_FROM", "Novem Vitae <angelablue@bluecatconsulting.onmicrosoft.com>"),
     }
 
 
@@ -832,14 +834,35 @@ def send_seat_email(to_email, code):
     from_addr = os.environ.get("EMAIL_FROM", "Novem Vitae <angelablue@bluecatconsulting.onmicrosoft.com>")
     resend_key = os.environ.get("RESEND_API_KEY")
     if resend_key:
-        req = urllib.request.Request(
-            "https://api.resend.com/emails",
-            data=json.dumps({"from": from_addr, "to": [to_email], "subject": subject, "text": body}).encode(),
-            headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return "sent_resend" if r.status in (200, 201) else f"resend_http_{r.status}"
+        # Dec 16 2026: $1 test webhook delivered but no Resend send recorded.
+        # Likely cause: Resend/Cloudflare rejects urllib's default User-Agent.
+        # Send explicit UA, log status/body, retry once.
+        last = "resend_unknown"
+        for attempt in (1, 2):
+            req = urllib.request.Request(
+                "https://api.resend.com/emails",
+                data=json.dumps({"from": from_addr, "to": [to_email], "subject": subject, "text": body}).encode(),
+                headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json",
+                         "User-Agent": "NovemVitae-CPTC/1.0 (+https://novemvitae.org)"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    resp = r.read()[:300]
+                    print(f"seat email resend attempt={attempt} status={r.status} to={to_email} resp={resp!r}", flush=True)
+                    if r.status in (200, 201):
+                        return "sent_resend"
+                    last = f"resend_http_{r.status}"
+            except urllib.error.HTTPError as e:
+                detail = e.read()[:300]
+                print(f"seat email resend attempt={attempt} HTTP {e.code} to={to_email} from={from_addr} detail={detail!r}", flush=True)
+                last = f"resend_http_{e.code}:{detail.decode('utf-8','replace')[:120]}"
+                if e.code in (400, 401, 403, 422):
+                    break  # config error, retry won't help
+            except Exception as e:
+                print(f"seat email resend attempt={attempt} failed {type(e).__name__}: {e}", flush=True)
+                last = f"resend_error:{type(e).__name__}"
+        return last
     smtp_host = os.environ.get("SMTP_HOST")
     if smtp_host:
         msg = EmailMessage()
@@ -852,6 +875,7 @@ def send_seat_email(to_email, code):
                 smtp.login(os.environ["SMTP_USERNAME"], os.environ.get("SMTP_PASSWORD", ""))
             smtp.send_message(msg)
         return "sent_smtp"
+    print(f"seat email NO TRANSPORT configured (RESEND_API_KEY/SMTP_HOST unset) to={to_email} from={from_addr}", flush=True)
     return "pending_no_transport"
 
 @app.post("/api/stripe/webhook")
@@ -879,6 +903,16 @@ async def stripe_webhook(request: Request):
     try:
         existing = conn.execute("SELECT * FROM stripe_fulfillments WHERE session_id = ?", (session_id,)).fetchone()
         if existing:
+            # Retry email on duplicate delivery if first send never succeeded.
+            if existing["email"] and not str(existing["email_status"]).startswith("sent"):
+                try:
+                    status = send_seat_email(existing["email"], existing["code"])
+                except Exception as e:
+                    status = f"email_failed:{type(e).__name__}"
+                    print(f"seat email retry failed session={session_id} {type(e).__name__}: {e}", flush=True)
+                conn.execute("UPDATE stripe_fulfillments SET email_status=?, updated_at=? WHERE session_id=?",
+                             (status, now_iso(), session_id)); conn.commit()
+                return {"ok": True, "duplicate": True, "emailRetried": True, "emailStatus": status}
             return {"ok": True, "duplicate": True, "emailStatus": existing["email_status"]}
         code = new_seat_code()
         conn.execute("INSERT INTO seat_codes (code, note, created_at) VALUES (?, ?, ?)",
