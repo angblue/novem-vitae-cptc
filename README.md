@@ -104,3 +104,12 @@ It prints the code. (Or `POST /api/admin/issue-code` with
   the missed-questions cram mode
 - `POST /api/tutor {questionId, messages}` (Bearer, active seat) → Novi,
   the Socratic tutor cat (Claude). Never reveals the answer or rationale.
+
+## Stripe seat-code automation (Dec 16, 2026)
+POST /api/stripe/webhook verifies Stripe signature (STRIPE_WEBHOOK_SECRET),
+on checkout.session.completed issues one seat code idempotently by session
+id, records stripe_fulfillments, emails buyer via Resend (RESEND_API_KEY,
+EMAIL_FROM) or SMTP_* env. No transport = pending_no_transport, visible via
+POST /api/admin/fulfillments (ADMIN_KEY). Stripe webhook endpoint:
+https://novem-vitae-cptc.onrender.com/api/stripe/webhook, event
+checkout.session.completed only.
