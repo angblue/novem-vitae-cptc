@@ -10,6 +10,10 @@ connector surrogate (preferred) or the ANTHROPIC_API_KEY env var
 """
 import calendar
 import hashlib
+import hmac
+import smtplib
+import time
+from email.message import EmailMessage
 import json
 import os
 import secrets
@@ -135,6 +139,17 @@ def init_db():
             correct INTEGER,
             updated_at TEXT,
             PRIMARY KEY (user_id, question_id)
+        );
+        CREATE TABLE IF NOT EXISTS stripe_fulfillments (
+            session_id TEXT PRIMARY KEY,
+            email TEXT,
+            code TEXT,
+            amount_total INTEGER,
+            currency TEXT,
+            payment_link TEXT,
+            email_status TEXT,
+            created_at TEXT,
+            updated_at TEXT
         );
         CREATE TABLE IF NOT EXISTS tutor_usage (
             user_id INTEGER,
@@ -774,6 +789,131 @@ async def admin_tutor_usage(request: Request):
         "totalCalls": sum(u["total"] for u in users),
         "users": users,
     }
+
+
+# ---------------------------------------------------------------- stripe
+# Angela approved Dec 16, 2026: pay -> seat code automatically.
+# Stripe sends checkout.session.completed; we verify signature with
+# STRIPE_WEBHOOK_SECRET, issue one seat code idempotently by session id,
+# and email buyer. Email transport: Resend (RESEND_API_KEY) preferred,
+# else SMTP_* env. If neither configured, fulfillment is recorded as
+# email_status='pending_no_transport' for manual send (never lost).
+
+APP_URL = os.environ.get("APP_URL", "https://novem-vitae-cptc.onrender.com")
+
+def verify_stripe_signature(payload: bytes, header: str, secret: str, tolerance=300):
+    if not header or not secret:
+        return False
+    parts = {}
+    for item in header.split(","):
+        if "=" in item:
+            k, v = item.split("=", 1)
+            parts.setdefault(k.strip(), []).append(v.strip())
+    try:
+        ts = int(parts["t"][0])
+    except Exception:
+        return False
+    if abs(time.time() - ts) > tolerance:
+        return False
+    signed = f"{ts}.".encode() + payload
+    expected = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+    return any(hmac.compare_digest(expected, v) for v in parts.get("v1", []))
+
+def send_seat_email(to_email, code):
+    subject = "Your Novem Vitae CPTC Exam Prep seat code"
+    body = (
+        "Welcome to Novem Vitae CPTC Exam Prep.\n\n"
+        f"Your seat code: {code}\n"
+        f"Start here: {APP_URL}\n\n"
+        "Create your account with this email address and enter the seat code. "
+        "Your 4-month seat starts when you sign up.\n\n"
+        "Questions? Reply to this email.\n\n— Angela Blue, BSN, CPTC\nNovem Vitae Consulting"
+    )
+    from_addr = os.environ.get("EMAIL_FROM", "Novem Vitae <angelablue@bluecatconsulting.onmicrosoft.com>")
+    resend_key = os.environ.get("RESEND_API_KEY")
+    if resend_key:
+        req = urllib.request.Request(
+            "https://api.resend.com/emails",
+            data=json.dumps({"from": from_addr, "to": [to_email], "subject": subject, "text": body}).encode(),
+            headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return "sent_resend" if r.status in (200, 201) else f"resend_http_{r.status}"
+    smtp_host = os.environ.get("SMTP_HOST")
+    if smtp_host:
+        msg = EmailMessage()
+        msg["From"] = from_addr; msg["To"] = to_email; msg["Subject"] = subject
+        msg.set_content(body)
+        port = int(os.environ.get("SMTP_PORT", "587"))
+        with smtplib.SMTP(smtp_host, port, timeout=20) as smtp:
+            smtp.starttls()
+            if os.environ.get("SMTP_USERNAME"):
+                smtp.login(os.environ["SMTP_USERNAME"], os.environ.get("SMTP_PASSWORD", ""))
+            smtp.send_message(msg)
+        return "sent_smtp"
+    return "pending_no_transport"
+
+@app.post("/api/stripe/webhook")
+async def stripe_webhook(request: Request):
+    payload = await request.body()
+    secret = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+    if not secret:
+        return JSONResponse({"ok": False, "error": "webhook not configured"}, status_code=503)
+    if not verify_stripe_signature(payload, request.headers.get("stripe-signature", ""), secret):
+        return JSONResponse({"ok": False, "error": "bad signature"}, status_code=400)
+    try:
+        event = json.loads(payload)
+    except Exception:
+        return JSONResponse({"ok": False, "error": "bad json"}, status_code=400)
+    if event.get("type") != "checkout.session.completed":
+        return {"ok": True, "ignored": event.get("type")}
+    session = (event.get("data") or {}).get("object") or {}
+    session_id = session.get("id") or ""
+    if not session_id:
+        return JSONResponse({"ok": False, "error": "no session id"}, status_code=400)
+    if session.get("payment_status") not in ("paid", "no_payment_required"):
+        return {"ok": True, "ignored": "not_paid"}
+    email = ((session.get("customer_details") or {}).get("email") or session.get("customer_email") or "").strip().lower()
+    conn = get_db()
+    try:
+        existing = conn.execute("SELECT * FROM stripe_fulfillments WHERE session_id = ?", (session_id,)).fetchone()
+        if existing:
+            return {"ok": True, "duplicate": True, "emailStatus": existing["email_status"]}
+        code = new_seat_code()
+        conn.execute("INSERT INTO seat_codes (code, note, created_at) VALUES (?, ?, ?)",
+                     (code, f"Stripe {session_id} {email}", now_iso()))
+        conn.execute(
+            "INSERT INTO stripe_fulfillments (session_id,email,code,amount_total,currency,payment_link,email_status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            (session_id, email, code, session.get("amount_total"), session.get("currency"),
+             session.get("payment_link"), "pending", now_iso(), now_iso()))
+        conn.commit()
+    finally:
+        conn.close()
+    status = "pending_no_email"
+    if email:
+        try:
+            status = send_seat_email(email, code)
+        except Exception as e:
+            status = f"email_failed:{type(e).__name__}"
+    conn = get_db()
+    try:
+        conn.execute("UPDATE stripe_fulfillments SET email_status=?, updated_at=? WHERE session_id=?",
+                     (status, now_iso(), session_id)); conn.commit()
+    finally:
+        conn.close()
+    return {"ok": True, "fulfilled": True, "emailStatus": status}
+
+@app.post("/api/admin/fulfillments")
+async def admin_fulfillments(request: Request):
+    data = await request.json()
+    admin_key = os.environ.get("ADMIN_KEY")
+    if not admin_key or data.get("adminKey") != admin_key:
+        return JSONResponse({"ok": False, "error": "admin disabled"}, status_code=403)
+    conn = get_db()
+    rows = conn.execute("SELECT session_id,email,code,amount_total,currency,email_status,created_at FROM stripe_fulfillments ORDER BY created_at DESC LIMIT 100").fetchall()
+    conn.close()
+    return {"ok": True, "fulfillments": [dict(r) for r in rows]}
 
 
 # ---------------------------------------------------------------- frontend
