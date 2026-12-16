@@ -19,6 +19,8 @@ import os
 import secrets
 import sqlite3
 import sys
+import threading
+from collections import defaultdict, deque
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -395,25 +397,99 @@ def tutor_available():
 
 # ---------------------------------------------------------------- app
 
-app = FastAPI(title="Novem Vitae CPTC Exam Prep")
+app = FastAPI(title="Novem Vitae CPTC Exam Prep", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[
+        "https://novem-vitae-cptc.onrender.com",
+        "https://novemvitae.org",
+        "https://www.novemvitae.org",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
+
+# --- hardening Dec 16 2026: security headers + per-IP rate limits ---
+_RATE_BUCKETS = defaultdict(deque)
+_RATE_LOCK = threading.Lock()
+_RATE_RULES = [
+    ("/api/signup", 30, 300),
+    ("/api/signin", 30, 300),
+    ("/api/admin/", 20, 300),
+    ("/api/tutor", 60, 60),
+    ("/api/", 300, 60),
+]
+_SECURITY_HEADERS = {
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; "
+        "media-src 'self' data: blob:; connect-src 'self'; "
+        "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    ),
+}
+
+def _client_ip(request):
+    fwd = request.headers.get("x-forwarded-for", "")
+    if fwd:
+        return fwd.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+def _rate_limited(ip, path):
+    if path == "/api/stripe/webhook":
+        return False  # signature-verified; Stripe retries must not be throttled
+    for prefix, limit, window in _RATE_RULES:
+        if path.startswith(prefix):
+            now = time.time()
+            key = (ip, prefix)
+            with _RATE_LOCK:
+                bucket = _RATE_BUCKETS[key]
+                while bucket and bucket[0] <= now - window:
+                    bucket.popleft()
+                if len(bucket) >= limit:
+                    return True
+                bucket.append(now)
+                if len(_RATE_BUCKETS) > 10000:
+                    _RATE_BUCKETS.clear()
+            return False
+    return False
+
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    max_body = 262144 if request.url.path == "/api/stripe/webhook" else 65536
+    try:
+        if int(request.headers.get("content-length") or 0) > max_body:
+            resp = JSONResponse({"ok": False, "error": "request_too_large"}, status_code=413)
+            for k, v in _SECURITY_HEADERS.items():
+                resp.headers[k] = v
+            return resp
+    except ValueError:
+        pass
+    if _rate_limited(_client_ip(request), request.url.path):
+        resp = JSONResponse({"ok": False, "error": "rate_limited"}, status_code=429)
+        resp.headers["Retry-After"] = "60"
+        for k, v in _SECURITY_HEADERS.items():
+            resp.headers[k] = v
+        return resp
+    resp = await call_next(request)
+    for k, v in _SECURITY_HEADERS.items():
+        resp.headers.setdefault(k, v)
+    if "server" in resp.headers:
+        del resp.headers["server"]
+    return resp
 
 
 @app.get("/api/health")
 def health():
-    return {
-        "ok": True,
-        "tutor": "connected" if tutor_available() else "not_connected",
-        "questions": len(QUESTIONS),
-        "emailTransport": "resend" if os.environ.get("RESEND_API_KEY") else "smtp" if os.environ.get("SMTP_HOST") else "none",
-        "emailFrom": os.environ.get("EMAIL_FROM", "Novem Vitae <angelablue@bluecatconsulting.onmicrosoft.com>"),
-    }
+    return {"ok": True, "questions": len(QUESTIONS)}
 
 
 @app.post("/api/signup")
@@ -741,7 +817,7 @@ async def tutor(request: Request, authorization: str = Header(None)):
 async def admin_issue_code(request: Request):
     data = await request.json()
     admin_key = os.environ.get("ADMIN_KEY")
-    if not admin_key or data.get("adminKey") != admin_key:
+    if not admin_key or not hmac.compare_digest(str(data.get("adminKey") or ""), admin_key):
         return JSONResponse(
             {"ok": False, "error": "admin disabled"}, status_code=403
         )
@@ -757,7 +833,7 @@ async def admin_tutor_usage(request: Request):
     message content is stored anywhere."""
     data = await request.json()
     admin_key = os.environ.get("ADMIN_KEY")
-    if not admin_key or data.get("adminKey") != admin_key:
+    if not admin_key or not hmac.compare_digest(str(data.get("adminKey") or ""), admin_key):
         return JSONResponse(
             {"ok": False, "error": "admin disabled"}, status_code=403
         )
@@ -898,6 +974,18 @@ async def stripe_webhook(request: Request):
         return JSONResponse({"ok": False, "error": "no session id"}, status_code=400)
     if session.get("payment_status") not in ("paid", "no_payment_required"):
         return {"ok": True, "ignored": "not_paid"}
+    # Hardening Dec 16 2026: only fulfill the real CPTC product. A signed
+    # event for any other amount/link/currency must never mint a seat.
+    expected_amount = int(os.environ.get("STRIPE_EXPECTED_AMOUNT_CENTS", "20000"))
+    expected_link = os.environ.get(
+        "STRIPE_PAYMENT_LINK_ID", "plink_1UmlrxBRFnubC55a0DVsrPw0")
+    if (session.get("amount_total") != expected_amount
+            or (session.get("currency") or "").lower() != "usd"
+            or session.get("payment_link") != expected_link):
+        print(f"stripe webhook REJECTED mismatch session={session_id} "
+              f"amount={session.get('amount_total')} currency={session.get('currency')} "
+              f"link={session.get('payment_link')}", flush=True)
+        return {"ok": True, "ignored": "amount_or_link_mismatch"}
     email = ((session.get("customer_details") or {}).get("email") or session.get("customer_email") or "").strip().lower()
     conn = get_db()
     try:
@@ -942,7 +1030,7 @@ async def stripe_webhook(request: Request):
 async def admin_fulfillments(request: Request):
     data = await request.json()
     admin_key = os.environ.get("ADMIN_KEY")
-    if not admin_key or data.get("adminKey") != admin_key:
+    if not admin_key or not hmac.compare_digest(str(data.get("adminKey") or ""), admin_key):
         return JSONResponse({"ok": False, "error": "admin disabled"}, status_code=403)
     conn = get_db()
     rows = conn.execute("SELECT session_id,email,code,amount_total,currency,email_status,created_at FROM stripe_fulfillments ORDER BY created_at DESC LIMIT 100").fetchall()
